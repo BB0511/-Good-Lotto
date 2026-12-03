@@ -10198,5 +10198,2045 @@
       "date": "20261121",
       "sales": 116992886000
     }
+  },
+  {
+    "round": 1210,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1102298407,
+        "winners": 24,
+        "total": 26455161768
+      },
+      "rank2": {
+        "perGame": 28818259,
+        "winners": 153,
+        "total": 4409193627
+      },
+      "rank3": {
+        "perGame": 948418,
+        "winners": 4649,
+        "total": 4409195282
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 211663,
+        "total": 10583150000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 3139766,
+        "total": 15698830000
+      },
+      "auto": 13,
+      "manual": 10,
+      "semi": 1,
+      "date": "20260207",
+      "sales": 123111058000
+    }
+  },
+  {
+    "round": 1209,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1371910466,
+        "winners": 22,
+        "total": 30182030252
+      },
+      "rank2": {
+        "perGame": 68908745,
+        "winners": 73,
+        "total": 5030338385
+      },
+      "rank3": {
+        "perGame": 1601509,
+        "winners": 3141,
+        "total": 5030339769
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 163147,
+        "total": 8157350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2724028,
+        "total": 13620140000
+      },
+      "auto": 13,
+      "manual": 7,
+      "semi": 2,
+      "date": "20260131",
+      "sales": 124040394000
+    }
+  },
+  {
+    "round": 1208,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 5001713625,
+        "winners": 6,
+        "total": 30010281750
+      },
+      "rank2": {
+        "perGame": 73554613,
+        "winners": 68,
+        "total": 5001713684
+      },
+      "rank3": {
+        "perGame": 1705906,
+        "winners": 2932,
+        "total": 5001716392
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 149359,
+        "total": 7467950000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2544535,
+        "total": 12722675000
+      },
+      "auto": 6,
+      "manual": 0,
+      "semi": 0,
+      "date": "20260124",
+      "sales": 120408668000
+    }
+  },
+  {
+    "round": 1207,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1733202949,
+        "winners": 17,
+        "total": 29464450133
+      },
+      "rank2": {
+        "perGame": 57101648,
+        "winners": 86,
+        "total": 4910741728
+      },
+      "rank3": {
+        "perGame": 1459359,
+        "winners": 3365,
+        "total": 4910743035
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 168020,
+        "total": 8401000000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2756042,
+        "total": 13780210000
+      },
+      "auto": 12,
+      "manual": 5,
+      "semi": 0,
+      "date": "20260117",
+      "sales": 122934287000
+    }
+  },
+  {
+    "round": 1206,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1868807000,
+        "winners": 15,
+        "total": 28032105000
+      },
+      "rank2": {
+        "perGame": 63135372,
+        "winners": 74,
+        "total": 4672017528
+      },
+      "rank3": {
+        "perGame": 1403430,
+        "winners": 3329,
+        "total": 4672018470
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 172867,
+        "total": 8643350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2897371,
+        "total": 14486855000
+      },
+      "auto": 7,
+      "manual": 5,
+      "semi": 3,
+      "date": "20260110",
+      "sales": 121012690000
+    }
+  },
+  {
+    "round": 1205,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3226386263,
+        "winners": 10,
+        "total": 32263862630
+      },
+      "rank2": {
+        "perGame": 55436191,
+        "winners": 97,
+        "total": 5377310527
+      },
+      "rank3": {
+        "perGame": 1542545,
+        "winners": 3486,
+        "total": 5377311870
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 174740,
+        "total": 8737000000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2915978,
+        "total": 14579890000
+      },
+      "auto": 9,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260103",
+      "sales": 132670747000
+    }
+  },
+  {
+    "round": 1204,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1661007688,
+        "winners": 18,
+        "total": 29898138384
+      },
+      "rank2": {
+        "perGame": 52452875,
+        "winners": 95,
+        "total": 4983023125
+      },
+      "rank3": {
+        "perGame": 1482602,
+        "winners": 3361,
+        "total": 4983025322
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 164919,
+        "total": 8245950000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2753835,
+        "total": 13769175000
+      },
+      "auto": 14,
+      "manual": 3,
+      "semi": 1,
+      "date": "20251227",
+      "sales": 123758619000
+    }
+  },
+  {
+    "round": 1203,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1368060733,
+        "winners": 21,
+        "total": 28729275393
+      },
+      "rank2": {
+        "perGame": 40578073,
+        "winners": 118,
+        "total": 4788212614
+      },
+      "rank3": {
+        "perGame": 1334508,
+        "winners": 3588,
+        "total": 4788214704
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 171960,
+        "total": 8598000000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2784823,
+        "total": 13924115000
+      },
+      "auto": 12,
+      "manual": 8,
+      "semi": 1,
+      "date": "20251220",
+      "sales": 121655631000
+    }
+  },
+  {
+    "round": 1202,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1920410813,
+        "winners": 14,
+        "total": 26885751382
+      },
+      "rank2": {
+        "perGame": 41109712,
+        "winners": 109,
+        "total": 4480958608
+      },
+      "rank3": {
+        "perGame": 1190478,
+        "winners": 3764,
+        "total": 4480959192
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 180212,
+        "total": 9010600000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2723770,
+        "total": 13618850000
+      },
+      "auto": 8,
+      "manual": 6,
+      "semi": 0,
+      "date": "20251213",
+      "sales": 116954237000
+    }
+  },
+  {
+    "round": 1220,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2114514161,
+        "winners": 14,
+        "total": 29603198254
+      },
+      "rank2": {
+        "perGame": 58045487,
+        "winners": 85,
+        "total": 4933866395
+      },
+      "rank3": {
+        "perGame": 1545698,
+        "winners": 3192,
+        "total": 4933868016
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 161279,
+        "total": 8063950000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2688906,
+        "total": 13444530000
+      },
+      "auto": 10,
+      "manual": 2,
+      "semi": 2,
+      "date": "20260418",
+      "sales": 121958822000
+    }
+  },
+  {
+    "round": 1219,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2508232844,
+        "winners": 12,
+        "total": 30098794128
+      },
+      "rank2": {
+        "perGame": 65148906,
+        "winners": 77,
+        "total": 5016465762
+      },
+      "rank3": {
+        "perGame": 1629252,
+        "winners": 3079,
+        "total": 5016466908
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 150733,
+        "total": 7536650000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2560905,
+        "total": 12804525000
+      },
+      "auto": 10,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260411",
+      "sales": 120945801000
+    }
+  },
+  {
+    "round": 1218,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1714482042,
+        "winners": 18,
+        "total": 30860676756
+      },
+      "rank2": {
+        "perGame": 64293077,
+        "winners": 80,
+        "total": 5143446160
+      },
+      "rank3": {
+        "perGame": 1780356,
+        "winners": 2889,
+        "total": 5143448484
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 150326,
+        "total": 7516300000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2600819,
+        "total": 13004095000
+      },
+      "auto": 15,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260404",
+      "sales": 123335928000
+    }
+  },
+  {
+    "round": 1217,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2179738018,
+        "winners": 14,
+        "total": 30516332252
+      },
+      "rank2": {
+        "perGame": 59835946,
+        "winners": 85,
+        "total": 5086055410
+      },
+      "rank3": {
+        "perGame": 1520950,
+        "winners": 3344,
+        "total": 5086056800
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 163563,
+        "total": 8178150000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2742207,
+        "total": 13711035000
+      },
+      "auto": 12,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260328",
+      "sales": 125155256000
+    }
+  },
+  {
+    "round": 1216,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2148654000,
+        "winners": 14,
+        "total": 30081156000
+      },
+      "rank2": {
+        "perGame": 57626736,
+        "winners": 87,
+        "total": 5013526032
+      },
+      "rank3": {
+        "perGame": 1576085,
+        "winners": 3181,
+        "total": 5013526385
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 168089,
+        "total": 8404450000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2853121,
+        "total": 14265605000
+      },
+      "auto": 8,
+      "manual": 5,
+      "semi": 1,
+      "date": "20260321",
+      "sales": 125556526000
+    }
+  },
+  {
+    "round": 1215,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1998542133,
+        "winners": 16,
+        "total": 31976674128
+      },
+      "rank2": {
+        "perGame": 70124286,
+        "winners": 76,
+        "total": 5329445736
+      },
+      "rank3": {
+        "perGame": 1708156,
+        "winners": 3120,
+        "total": 5329446720
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 153024,
+        "total": 7651200000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2640357,
+        "total": 13201785000
+      },
+      "auto": 12,
+      "manual": 3,
+      "semi": 1,
+      "date": "20260314",
+      "sales": 126977101000
+    }
+  },
+  {
+    "round": 1214,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2431577188,
+        "winners": 12,
+        "total": 29178926256
+      },
+      "rank2": {
+        "perGame": 49122772,
+        "winners": 99,
+        "total": 4863154428
+      },
+      "rank3": {
+        "perGame": 1344156,
+        "winners": 3618,
+        "total": 4863156408
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 177889,
+        "total": 8894450000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2921649,
+        "total": 14608245000
+      },
+      "auto": 7,
+      "manual": 5,
+      "semi": 0,
+      "date": "20260307",
+      "sales": 124815860000
+    }
+  },
+  {
+    "round": 1213,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1740011646,
+        "winners": 18,
+        "total": 31320209628
+      },
+      "rank2": {
+        "perGame": 47454864,
+        "winners": 110,
+        "total": 5220035040
+      },
+      "rank3": {
+        "perGame": 1401728,
+        "winners": 3724,
+        "total": 5220035072
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 180063,
+        "total": 9003150000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2958422,
+        "total": 14792110000
+      },
+      "auto": 15,
+      "manual": 3,
+      "semi": 0,
+      "date": "20260228",
+      "sales": 131111079000
+    }
+  },
+  {
+    "round": 1212,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2654089032,
+        "winners": 12,
+        "total": 31849068384
+      },
+      "rank2": {
+        "perGame": 67192128,
+        "winners": 79,
+        "total": 5308178112
+      },
+      "rank3": {
+        "perGame": 1524463,
+        "winners": 3482,
+        "total": 5308180166
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 175609,
+        "total": 8780450000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2923618,
+        "total": 14618090000
+      },
+      "auto": 11,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260221",
+      "sales": 131727929000
+    }
+  },
+  {
+    "round": 1230,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1771357196,
+        "winners": 16,
+        "total": 28341715136
+      },
+      "rank2": {
+        "perGame": 52484658,
+        "winners": 90,
+        "total": 4723619220
+      },
+      "rank3": {
+        "perGame": 1415953,
+        "winners": 3336,
+        "total": 4723619208
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 168902,
+        "total": 8445100000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2770957,
+        "total": 13854785000
+      },
+      "auto": 15,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260627",
+      "sales": 120177677000
+    }
+  },
+  {
+    "round": 1229,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3519759000,
+        "winners": 8,
+        "total": 28158072000
+      },
+      "rank2": {
+        "perGame": 52730472,
+        "winners": 89,
+        "total": 4693012008
+      },
+      "rank3": {
+        "perGame": 1604449,
+        "winners": 2925,
+        "total": 4693013325
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 152290,
+        "total": 7614500000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2583834,
+        "total": 12919170000
+      },
+      "auto": 5,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260620",
+      "sales": 116155532000
+    }
+  },
+  {
+    "round": 1228,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2698334421,
+        "winners": 11,
+        "total": 29681678631
+      },
+      "rank2": {
+        "perGame": 59601765,
+        "winners": 83,
+        "total": 4946946495
+      },
+      "rank3": {
+        "perGame": 1744340,
+        "winners": 2836,
+        "total": 4946948240
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 147604,
+        "total": 7380200000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2514073,
+        "total": 12570365000
+      },
+      "auto": 10,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260613",
+      "sales": 119052273000
+    }
+  },
+  {
+    "round": 1227,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2674808455,
+        "winners": 11,
+        "total": 29422893005
+      },
+      "rank2": {
+        "perGame": 70054508,
+        "winners": 70,
+        "total": 4903815560
+      },
+      "rank3": {
+        "perGame": 1612037,
+        "winners": 3042,
+        "total": 4903816554
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 151881,
+        "total": 7594050000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2523341,
+        "total": 12616705000
+      },
+      "auto": 8,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260606",
+      "sales": 118882558000
+    }
+  },
+  {
+    "round": 1226,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2815230113,
+        "winners": 10,
+        "total": 28152301130
+      },
+      "rank2": {
+        "perGame": 62560670,
+        "winners": 75,
+        "total": 4692050250
+      },
+      "rank3": {
+        "perGame": 1319104,
+        "winners": 3557,
+        "total": 4692052928
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 171525,
+        "total": 8576250000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2803464,
+        "total": 14017320000
+      },
+      "auto": 8,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260530",
+      "sales": 120259943000
+    }
+  },
+  {
+    "round": 1225,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2228133087,
+        "winners": 13,
+        "total": 28965730131
+      },
+      "rank2": {
+        "perGame": 63521338,
+        "winners": 76,
+        "total": 4827621688
+      },
+      "rank3": {
+        "perGame": 1448432,
+        "winners": 3333,
+        "total": 4827623856
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 161090,
+        "total": 8054500000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2705194,
+        "total": 13525970000
+      },
+      "auto": 12,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260523",
+      "sales": 120402887000
+    }
+  },
+  {
+    "round": 1224,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2414855250,
+        "winners": 12,
+        "total": 28978263000
+      },
+      "rank2": {
+        "perGame": 68995865,
+        "winners": 70,
+        "total": 4829710550
+      },
+      "rank3": {
+        "perGame": 1431874,
+        "winners": 3373,
+        "total": 4829711002
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 166726,
+        "total": 8336300000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2716244,
+        "total": 13581220000
+      },
+      "auto": 11,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260516",
+      "sales": 121110408000
+    }
+  },
+  {
+    "round": 1223,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1857554133,
+        "winners": 16,
+        "total": 29720866128
+      },
+      "rank2": {
+        "perGame": 48092017,
+        "winners": 103,
+        "total": 4953477751
+      },
+      "rank3": {
+        "perGame": 1423005,
+        "winners": 3481,
+        "total": 4953480405
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 161967,
+        "total": 8098350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2716882,
+        "total": 13584410000
+      },
+      "auto": 12,
+      "manual": 4,
+      "semi": 0,
+      "date": "20260509",
+      "sales": 122621163000
+    }
+  },
+  {
+    "round": 1222,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1202986844,
+        "winners": 24,
+        "total": 28871684256
+      },
+      "rank2": {
+        "perGame": 41843021,
+        "winners": 115,
+        "total": 4811947415
+      },
+      "rank3": {
+        "perGame": 1179110,
+        "winners": 4081,
+        "total": 4811947910
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 182844,
+        "total": 9142200000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2896800,
+        "total": 14484000000
+      },
+      "auto": 15,
+      "manual": 8,
+      "semi": 1,
+      "date": "20260502",
+      "sales": 124243558000
+    }
+  },
+  {
+    "round": 1240,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1791817758,
+        "winners": 16,
+        "total": 28669084128
+      },
+      "rank2": {
+        "perGame": 61258727,
+        "winners": 78,
+        "total": 4778180706
+      },
+      "rank3": {
+        "perGame": 1547840,
+        "winners": 3087,
+        "total": 4778182080
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 155202,
+        "total": 7760100000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2619423,
+        "total": 13097115000
+      },
+      "auto": 14,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260905",
+      "sales": 118165321000
+    }
+  },
+  {
+    "round": 1239,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2214789375,
+        "winners": 13,
+        "total": 28792261875
+      },
+      "rank2": {
+        "perGame": 67587470,
+        "winners": 71,
+        "total": 4798710370
+      },
+      "rank3": {
+        "perGame": 1557518,
+        "winners": 3081,
+        "total": 4798712958
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 152825,
+        "total": 7641250000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2570542,
+        "total": 12852710000
+      },
+      "auto": 10,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260829",
+      "sales": 117767285000
+    }
+  },
+  {
+    "round": 1238,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1197258718,
+        "winners": 23,
+        "total": 27536950514
+      },
+      "rank2": {
+        "perGame": 54636807,
+        "winners": 84,
+        "total": 4589491788
+      },
+      "rank3": {
+        "perGame": 1418700,
+        "winners": 3235,
+        "total": 4589494500
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 156141,
+        "total": 7807050000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2549183,
+        "total": 12745915000
+      },
+      "auto": 10,
+      "manual": 12,
+      "semi": 1,
+      "date": "20260822",
+      "sales": 114537798000
+    }
+  },
+  {
+    "round": 1237,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1214932680,
+        "winners": 23,
+        "total": 27943451640
+      },
+      "rank2": {
+        "perGame": 62096560,
+        "winners": 75,
+        "total": 4657242000
+      },
+      "rank3": {
+        "perGame": 1243590,
+        "winners": 3745,
+        "total": 4657244550
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 172132,
+        "total": 8606600000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2663409,
+        "total": 13317045000
+      },
+      "auto": 14,
+      "manual": 9,
+      "semi": 0,
+      "date": "20260815",
+      "sales": 118363161000
+    }
+  },
+  {
+    "round": 1236,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2441919375,
+        "winners": 11,
+        "total": 26861113125
+      },
+      "rank2": {
+        "perGame": 53295860,
+        "winners": 84,
+        "total": 4476852240
+      },
+      "rank3": {
+        "perGame": 1328049,
+        "winners": 3371,
+        "total": 4476853179
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 161927,
+        "total": 8096350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2624850,
+        "total": 13124250000
+      },
+      "auto": 5,
+      "manual": 5,
+      "semi": 1,
+      "date": "20260808",
+      "sales": 114070835000
+    }
+  },
+  {
+    "round": 1235,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3090961625,
+        "winners": 9,
+        "total": 27818654625
+      },
+      "rank2": {
+        "perGame": 56541981,
+        "winners": 82,
+        "total": 4636442442
+      },
+      "rank3": {
+        "perGame": 1621701,
+        "winners": 2859,
+        "total": 4636443159
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 154048,
+        "total": 7702400000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2585719,
+        "total": 12928595000
+      },
+      "auto": 7,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260801",
+      "sales": 115445069000
+    }
+  },
+  {
+    "round": 1234,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1595129563,
+        "winners": 18,
+        "total": 28712332134
+      },
+      "rank2": {
+        "perGame": 67399841,
+        "winners": 71,
+        "total": 4785388711
+      },
+      "rank3": {
+        "perGame": 1603146,
+        "winners": 2985,
+        "total": 4785390810
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 146684,
+        "total": 7334200000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2475581,
+        "total": 12377905000
+      },
+      "auto": 12,
+      "manual": 6,
+      "semi": 0,
+      "date": "20260725",
+      "sales": 115990429000
+    }
+  },
+  {
+    "round": 1233,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 837965396,
+        "winners": 31,
+        "total": 25976927276
+      },
+      "rank2": {
+        "perGame": 56966946,
+        "winners": 76,
+        "total": 4329487896
+      },
+      "rank3": {
+        "perGame": 975550,
+        "winners": 4438,
+        "total": 4329490900
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 185487,
+        "total": 9274350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2833927,
+        "total": 14169635000
+      },
+      "auto": 15,
+      "manual": 13,
+      "semi": 3,
+      "date": "20260718",
+      "sales": 116159776000
+    }
+  },
+  {
+    "round": 1232,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2533260819,
+        "winners": 11,
+        "total": 27865869009
+      },
+      "rank2": {
+        "perGame": 50481647,
+        "winners": 92,
+        "total": 4644311524
+      },
+      "rank3": {
+        "perGame": 1556405,
+        "winners": 2984,
+        "total": 4644312520
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 149349,
+        "total": 7467450000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2539242,
+        "total": 12696210000
+      },
+      "auto": 6,
+      "manual": 2,
+      "semi": 3,
+      "date": "20260711",
+      "sales": 114636304000
+    }
+  },
+  {
+    "round": 1250,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3103164459,
+        "winners": 9,
+        "total": 27928480131
+      },
+      "rank2": {
+        "perGame": 46547467,
+        "winners": 100,
+        "total": 4654746700
+      },
+      "rank3": {
+        "perGame": 1491906,
+        "winners": 3120,
+        "total": 4654746720
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 156721,
+        "total": 7836050000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2658318,
+        "total": 13291590000
+      },
+      "auto": 9,
+      "manual": 0,
+      "semi": 0,
+      "date": "20261114",
+      "sales": 116731227000
+    }
+  },
+  {
+    "round": 1249,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2025045509,
+        "winners": 14,
+        "total": 28350637126
+      },
+      "rank2": {
+        "perGame": 50807594,
+        "winners": 93,
+        "total": 4725106242
+      },
+      "rank3": {
+        "perGame": 1331016,
+        "winners": 3550,
+        "total": 4725106800
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 162101,
+        "total": 8105050000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2634961,
+        "total": 13174805000
+      },
+      "auto": 7,
+      "manual": 7,
+      "semi": 0,
+      "date": "20261107",
+      "sales": 118161409000
+    }
+  },
+  {
+    "round": 1248,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1933658450,
+        "winners": 15,
+        "total": 29004876750
+      },
+      "rank2": {
+        "perGame": 53122485,
+        "winners": 91,
+        "total": 4834146135
+      },
+      "rank3": {
+        "perGame": 1480597,
+        "winners": 3265,
+        "total": 4834149205
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 167745,
+        "total": 8387250000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2723467,
+        "total": 13617335000
+      },
+      "auto": 13,
+      "manual": 2,
+      "semi": 0,
+      "date": "20261031",
+      "sales": 121355508000
+    }
+  },
+  {
+    "round": 1247,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3637439250,
+        "winners": 8,
+        "total": 29099514000
+      },
+      "rank2": {
+        "perGame": 65539446,
+        "winners": 74,
+        "total": 4849919004
+      },
+      "rank3": {
+        "perGame": 1625853,
+        "winners": 2983,
+        "total": 4849919499
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 154703,
+        "total": 7735150000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2591204,
+        "total": 12956020000
+      },
+      "auto": 5,
+      "manual": 3,
+      "semi": 0,
+      "date": "20261024",
+      "sales": 118981044000
+    }
+  },
+  {
+    "round": 1246,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1881025430,
+        "winners": 16,
+        "total": 30096406880
+      },
+      "rank2": {
+        "perGame": 78376060,
+        "winners": 64,
+        "total": 5016067840
+      },
+      "rank3": {
+        "perGame": 1497334,
+        "winners": 3350,
+        "total": 5016068900
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 155108,
+        "total": 7755400000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2608922,
+        "total": 13044610000
+      },
+      "auto": 11,
+      "manual": 4,
+      "semi": 1,
+      "date": "20261017",
+      "sales": 121857105000
+    }
+  },
+  {
+    "round": 1245,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3006515775,
+        "winners": 10,
+        "total": 30065157750
+      },
+      "rank2": {
+        "perGame": 55064392,
+        "winners": 91,
+        "total": 5010859672
+      },
+      "rank3": {
+        "perGame": 1615365,
+        "winners": 3102,
+        "total": 5010862230
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 163177,
+        "total": 8158850000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2786728,
+        "total": 13933640000
+      },
+      "auto": 10,
+      "manual": 0,
+      "semi": 0,
+      "date": "20261010",
+      "sales": 124358734000
+    }
+  },
+  {
+    "round": 1244,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1604686625,
+        "winners": 18,
+        "total": 28884359250
+      },
+      "rank2": {
+        "perGame": 60175749,
+        "winners": 80,
+        "total": 4814059920
+      },
+      "rank3": {
+        "perGame": 1290287,
+        "winners": 3731,
+        "total": 4814060797
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 179216,
+        "total": 8960800000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2848954,
+        "total": 14244770000
+      },
+      "auto": 11,
+      "manual": 7,
+      "semi": 0,
+      "date": "20261003",
+      "sales": 123436098000
+    }
+  },
+  {
+    "round": 1243,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2592525282,
+        "winners": 12,
+        "total": 31110303384
+      },
+      "rank2": {
+        "perGame": 45087397,
+        "winners": 115,
+        "total": 5185050655
+      },
+      "rank3": {
+        "perGame": 1443902,
+        "winners": 3591,
+        "total": 5185052082
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 174306,
+        "total": 8715300000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2853501,
+        "total": 14267505000
+      },
+      "auto": 10,
+      "manual": 2,
+      "semi": 0,
+      "date": "20260926",
+      "sales": 128926419000
+    }
+  },
+  {
+    "round": 1242,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3281029250,
+        "winners": 9,
+        "total": 29529263250
+      },
+      "rank2": {
+        "perGame": 47322538,
+        "winners": 104,
+        "total": 4921543952
+      },
+      "rank3": {
+        "perGame": 1535105,
+        "winners": 3206,
+        "total": 4921546630
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 165377,
+        "total": 8268850000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2729145,
+        "total": 13645725000
+      },
+      "auto": 8,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260919",
+      "sales": 122573852000
+    }
+  },
+  {
+    "round": 1252,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1759099758,
+        "winners": 16,
+        "total": 28145596128
+      },
+      "rank2": {
+        "perGame": 55844437,
+        "winners": 84,
+        "total": 4690932708
+      },
+      "rank3": {
+        "perGame": 1266451,
+        "winners": 3704,
+        "total": 4690934504
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 166907,
+        "total": 8345350000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2692452,
+        "total": 13462260000
+      },
+      "auto": 7,
+      "manual": 8,
+      "semi": 1,
+      "date": "20261128",
+      "sales": 118670143000
+    }
+  },
+  {
+    "round": 1211,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2370956036,
+        "winners": 14,
+        "total": 33193384504
+      },
+      "rank2": {
+        "perGame": 64328265,
+        "winners": 86,
+        "total": 5532230790
+      },
+      "rank3": {
+        "perGame": 1660334,
+        "winners": 3332,
+        "total": 5532232888
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 174056,
+        "total": 8702800000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2902451,
+        "total": 14512255000
+      },
+      "auto": 13,
+      "manual": 1,
+      "semi": 0,
+      "date": "20260214",
+      "sales": 134945802000
+    }
+  },
+  {
+    "round": 1221,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1830801165,
+        "winners": 16,
+        "total": 29292818640
+      },
+      "rank2": {
+        "perGame": 50855588,
+        "winners": 96,
+        "total": 4882136448
+      },
+      "rank3": {
+        "perGame": 1408986,
+        "winners": 3465,
+        "total": 4882136490
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 174082,
+        "total": 8704100000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2745724,
+        "total": 13728620000
+      },
+      "auto": 13,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260425",
+      "sales": 122979623000
+    }
+  },
+  {
+    "round": 1231,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1652990074,
+        "winners": 17,
+        "total": 28100831258
+      },
+      "rank2": {
+        "perGame": 50907303,
+        "winners": 92,
+        "total": 4683471876
+      },
+      "rank3": {
+        "perGame": 1406871,
+        "winners": 3329,
+        "total": 4683473559
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 162821,
+        "total": 8141050000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2686693,
+        "total": 13433465000
+      },
+      "auto": 14,
+      "manual": 2,
+      "semi": 1,
+      "date": "20260704",
+      "sales": 118084580000
+    }
+  },
+  {
+    "round": 1241,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 1628391980,
+        "winners": 18,
+        "total": 29311055640
+      },
+      "rank2": {
+        "perGame": 54279733,
+        "winners": 90,
+        "total": 4885175970
+      },
+      "rank3": {
+        "perGame": 1501284,
+        "winners": 3254,
+        "total": 4885178136
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 165086,
+        "total": 8254300000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2724667,
+        "total": 13623335000
+      },
+      "auto": 13,
+      "manual": 5,
+      "semi": 0,
+      "date": "20260912",
+      "sales": 121918085000
+    }
+  },
+  {
+    "round": 1251,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2026-12-03T18:12:39.600581+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 2068843286,
+        "winners": 14,
+        "total": 28963806004
+      },
+      "rank2": {
+        "perGame": 50284386,
+        "winners": 96,
+        "total": 4827301056
+      },
+      "rank3": {
+        "perGame": 1693196,
+        "winners": 2851,
+        "total": 4827301796
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 146963,
+        "total": 7348150000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 2505977,
+        "total": 12529885000
+      },
+      "auto": 14,
+      "manual": 0,
+      "semi": 0,
+      "date": "20261121",
+      "sales": 116992886000
+    }
   }
 ]
