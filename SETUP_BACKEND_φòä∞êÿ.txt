@@ -1,0 +1,46 @@
+끼끼의 픽 - 백엔드 연결 단계 (2026-12-02)
+
+이번 패키지에서 코드로 준비한 것
+- 사용자 후기 페이지(reviews.html): Firestore에 후기 저장/최근 50개 실시간 표시
+- 휴대폰 푸시 등록 페이지(notification-setup.html): 브라우저 권한 요청, FCM 토큰 발급 및 Firestore 등록
+- Firebase 백그라운드 메시지 서비스워커(firebase-messaging-sw.js)
+- Firebase Cloud Function: 매주 토요일 23:30 한국시간에 등록된 기기 토큰으로 업데이트 푸시 발송
+- Firestore 보안 규칙: 후기 작성 필드/길이 제한, 토큰 비공개
+- 기존 화면 하단에 후기와 알림 설정 진입 링크 추가
+- 기존 ntfy 공개 주제 알림 단계 제거
+
+중요: Firebase 프로젝트의 소유자 권한과 비밀 설정 없이는 외부 서버를 대신 생성/배포할 수 없습니다.
+아래 설정은 프로젝트 소유자가 Firebase Console에서 한 번 해야 합니다.
+
+1) Firebase Console에서 프로젝트 생성
+2) 웹 앱 추가 후 SDK 설정값을 firebase/firebase-config.example.js에 채워 루트의 firebase-config.js로 저장
+   실제 파일명은 반드시 firebase-config.js (index.html과 같은 최상위 폴더)
+3) Firebase 프로젝트에서 Cloud Firestore 생성
+4) Firebase Cloud Messaging의 Web Push certificates에서 VAPID 공개키 발급
+   firebase-config.js의 vapidKey에 공개키 입력
+5) Firebase CLI로 로그인하고 firebase 디렉터리에서 firestore.rules 적용 및 functions 배포
+   npm install -g firebase-tools
+   firebase login
+   cd firebase
+   firebase deploy --only firestore:rules,functions
+6) GitHub 저장소에 변경 파일 업로드/커밋 후 Pages HTTPS 배포 확인
+7) 사이트의 '휴대폰 알림 설정'을 열어 기기마다 알림 켜기 실행
+
+보안 주의
+- firebase-config.js는 웹에서 공개되는 Firebase 웹 설정값만 담습니다. Admin SDK 키, 서비스 계정 JSON, 비공개 VAPID 키를 절대 넣지 마세요.
+- Firestore 규칙은 공개 후기 읽기/작성만 허용합니다. 후기 삭제·수정은 차단됩니다. 악성/도배 후기는 별도 운영자 관리 기능이 필요합니다.
+- 푸시 토큰은 클라이언트에서 생성되므로 스팸 방지를 위해 App Check/인증을 추가하는 것이 운영 전 권장됩니다.
+
+현재 범위/미완료
+- 개인 복권 번호 당첨 알림은 아직 서버에 개인 티켓을 안전하게 동기화하는 인증·저장 흐름이 없어 발송하지 않습니다.
+- 업데이트 푸시는 Firebase 프로젝트/Cloud Functions 배포 후부터 작동합니다.
+- 후기 기능도 Firebase 설정과 Firestore Rules 배포 후부터 작동합니다.
+- 동행복권 API 실호출, 판매점 사이트 실수집, 실기기 QR 인식은 사용자의 실기기/실계정에서 최종 확인이 필요합니다.
+
+2026-12-03 추가 확인사항
+- 1·2등 판매점 수집에는 GitHub Actions Secret `TODAYLOTTO_API_KEY`가 필요합니다. 키가 없으면 수집 스크립트가 성공으로 끝나지 않고 실패합니다.
+- 파트너 API의 판매점 상세는 `stores_12_snapshot.json`에 메타데이터와 함께 원자 발행됩니다. 수집이 일부 실패하면 상태를 기록하고 Actions 작업은 실패로 남깁니다.
+- Firebase 웹 설정 예시의 전역 객체는 Window와 Service Worker 양쪽에서 사용할 수 있도록 `self.KIKKI_FIREBASE_CONFIG`로 작성되어 있습니다.
+- FCM 서비스워커는 PWA 메인 서비스워커와 scope 충돌을 피하도록 `./firebase/` scope로 등록합니다.
+- 현재 Firebase 프로젝트 설정 파일(`firebase-config.js`)은 ZIP에 없습니다. 실제 후기/푸시 서비스는 설정·보안 검토·배포 전까지 작동한다고 간주하면 안 됩니다.
+- 예약 푸시는 매주 토요일 23:30의 확인 알림이며, 실제 데이터 갱신 성공을 검증한 알림이 아닙니다.

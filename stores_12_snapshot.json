@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": null,
+  "meta": {
+    "schemaVersion": 2,
+    "coverageStartRound": 262,
+    "fetchedRounds": [],
+    "latestRound": 0,
+    "lastAttemptAt": null,
+    "lastSuccessAt": null,
+    "roundStatus": {},
+    "lastRun": {
+      "publishedRounds": 0,
+      "unpublishedRounds": 0,
+      "failedRounds": 0
+    }
+  },
+  "rows": []
+}
