@@ -47,18 +47,26 @@ class AttachmentParser(HTMLParser):
 
 
 def request(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/csv,application/octet-stream,*/*",
+        "Accept-Encoding": "identity",
+        "Referer": PAGE_URL,
+        "Connection": "close",
+    }
     last = None
-    for attempt in range(4):
+    for attempt in range(5):
+        req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=45) as response:
+            with urllib.request.urlopen(req, timeout=30) as response:
                 payload = response.read()
                 if not payload:
                     raise RuntimeError("공공데이터포털 응답 파일이 비어 있습니다.")
                 return payload
         except Exception as exc:
             last = exc
-            time.sleep(3 * (attempt + 1))
+            print(f"공식 파일 요청 재시도 {attempt + 1}/5: {type(exc).__name__}: {exc}")
+            time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"공공데이터포털 요청 실패: {last}")
 
 
@@ -175,6 +183,7 @@ def atomic_json(path: Path, value: object) -> None:
 def run(fetch=request) -> dict:
     page = fetch(PAGE_URL)
     download_url = discover_download_url(page)
+    print(f'공식 판매점 CSV 다운로드 주소: {download_url}')
     csv_bytes = fetch(download_url)
     # HTML error/login pages must never be mistaken for CSV.
     if csv_bytes.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<?xml")):
