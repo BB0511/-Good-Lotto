@@ -86,6 +86,48 @@ def build_download_url(metadata: dict) -> str:
     return "https://www.data.go.kr/cmm/cmm/fileDownload.do?" + params
 
 
+def extract_expected_rows(page_html: bytes) -> int:
+    from html.parser import HTMLParser
+
+    class TextOnly(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.parts = []
+        def handle_data(self, data):
+            self.parts.append(data)
+
+    parser = TextOnly()
+    parser.feed(page_html.decode("utf-8", "replace"))
+    plain = re.sub(r"\s+", " ", " ".join(parser.parts))
+    match = re.search(r"전체\s*행\s*[:：]?\s*([0-9][0-9,]*)", plain)
+    if not match:
+        raise RuntimeError("공식 페이지에서 전체 행 수를 확인하지 못했습니다.")
+    rows = int(match.group(1).replace(",", ""))
+    if rows < MIN_TOTAL_ROWS:
+        raise RuntimeError(f"공식 페이지의 전체 행 수가 비정상적으로 적습니다: {rows}")
+    return rows
+
+
+def extract_dataset_name(metadata: dict) -> str:
+    file_info = metadata.get("dataSetFileDetailInfo")
+    file_info = file_info if isinstance(file_info, dict) else {}
+    name = str(file_info.get("dataNm") or metadata.get("dataNm") or "").strip()
+    if not name:
+        raise RuntimeError("파일 메타데이터에 데이터셋 이름(dataNm)이 없습니다.")
+    return name
+
+
+def extract_reference_date(data_name: str) -> str | None:
+    match = re.search(r"(20[0-9]{6})$", data_name)
+    if not match:
+        return None
+    raw = match.group(1)
+    try:
+        return datetime.strptime(raw, "%Y%m%d").date().isoformat()
+    except ValueError:
+        return None
+
+
 def decode_csv(payload: bytes) -> str:
     for encoding in ("utf-8-sig", "cp949", "euc-kr"):
         try:
@@ -95,7 +137,7 @@ def decode_csv(payload: bytes) -> str:
     raise RuntimeError("CSV 문자 인코딩을 판별하지 못했습니다.")
 
 
-def parse_csv(payload: bytes) -> list[dict]:
+def parse_csv(payload: bytes, expected_rows: int = EXPECTED_TOTAL_ROWS) -> list[dict]:
     text = decode_csv(payload)
     reader = csv.DictReader(io.StringIO(text))
     if not reader.fieldnames:
@@ -114,9 +156,9 @@ def parse_csv(payload: bytes) -> list[dict]:
     raw_rows = list(reader)
     if len(raw_rows) < MIN_TOTAL_ROWS:
         raise RuntimeError(f"CSV 행 수가 비정상적으로 적습니다: {len(raw_rows)}")
-    if len(raw_rows) != EXPECTED_TOTAL_ROWS:
+    if len(raw_rows) != expected_rows:
         raise RuntimeError(
-            f"공식 메타데이터 기준 {EXPECTED_TOTAL_ROWS:,}행과 다릅니다: "
+            f"공식 메타데이터 기준 {expected_rows:,}행과 다릅니다: "
             f"{len(raw_rows):,}행. 파일을 교체하지 않습니다."
         )
 
@@ -168,25 +210,28 @@ def run(fetch=request) -> dict:
         metadata = json.loads(metadata_bytes.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise RuntimeError(f"공식 파일 메타데이터 JSON 해석 실패: {exc}")
+    data_name = extract_dataset_name(metadata)
+    expected_rows = extract_expected_rows(page)
+    reference_date = extract_reference_date(data_name)
     download_url = build_download_url(metadata)
-    print("공식 첨부파일 ID 및 데이터셋 이름 확인 완료")
+    print(f"공식 데이터셋 확인: {data_name} · 원본 행 {expected_rows:,}행")
     csv_bytes = fetch(download_url)
     # HTML error/login pages must never be mistaken for CSV.
     if csv_bytes.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<?xml")):
         raise RuntimeError("CSV 대신 HTML 응답을 받았습니다. 기존 파일을 유지합니다.")
-    stores = parse_csv(csv_bytes)
+    stores = parse_csv(csv_bytes, expected_rows=expected_rows)
     payload = {
         "schemaVersion": 1,
-        "source": "기획예산처_복권판매점 목록_20260820",
+        "source": data_name,
         "sourceUrl": PAGE_URL,
-        "referenceDate": "2026-08-20",
+        "referenceDate": reference_date,
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
-        "sourceRows": EXPECTED_TOTAL_ROWS,
+        "sourceRows": expected_rows,
         "onlineLottoStoreCount": len(stores),
         "stores": stores,
     }
     atomic_json(OUT, payload)
-    print(f"공식 판매점 마스터 저장: 전체 {EXPECTED_TOTAL_ROWS:,}행 검증 / 로또 판매점 {len(stores):,}곳")
+    print(f"공식 판매점 마스터 저장: 전체 {expected_rows:,}행 검증 / 로또 판매점 {len(stores):,}곳")
     return payload
 
 
