@@ -767,20 +767,14 @@ useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(null),toast.undo
 useEffect(()=>{setComparison(null);setValidation(null);setExact(null);setPairResult(null);},[data]);
 useEffect(()=>{let live=true;Promise.all([
 fetch('./stores_detail.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
-fetch('./stores_12_detail.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
 fetch('./stores.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
-fetch('./stores_12_snapshot.json').then(r=>r.ok?r.json():null).catch(()=>null),
 fetch('./stores_snapshot.json').then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([legacy,legacyRank12,agg,rankSnapshot,regionSnapshot])=>{if(live){
-const rank12=Array.isArray(rankSnapshot?.rows)?rankSnapshot.rows:legacyRank12;
+]).then(([legacy,agg,regionSnapshot])=>{if(live){
 const legacyRows=Array.isArray(regionSnapshot?.details)?regionSnapshot.details:legacy;
 const regionData=regionSnapshot?.aggregate&&typeof regionSnapshot.aggregate==='object'?regionSnapshot.aggregate:agg;
-const fresh=Array.isArray(rank12)?rank12:[];
-const seen=new Set(fresh.map(x=>`${x.round}|${x.rank||1}|${x.name||''}|${x.address||''}`));
-const old=(Array.isArray(legacyRows)?legacyRows:[]).filter(x=>!seen.has(`${x.round}|${x.rank||1}|${x.name||''}|${x.address||''}`));
-setStoreDetails([...old,...fresh]);
+setStoreDetails(Array.isArray(legacyRows)?legacyRows:[]);
 setStoreAgg(regionData&&typeof regionData==='object'?regionData:{});
-setStoreMeta(rankSnapshot?.meta&&typeof rankSnapshot.meta==='object'?rankSnapshot.meta:{});
+setStoreMeta({});
 }});return()=>{live=false;};},[]);
 useEffect(()=>()=>{cancel.current=true;},[]);
 useEffect(()=>{
