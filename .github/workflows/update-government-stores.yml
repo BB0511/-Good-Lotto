@@ -1,6 +1,11 @@
 name: 공식 정부 로또 판매점 마스터 업데이트
 
 on:
+  push:
+    paths:
+      - 'fetch_all_stores.py'
+      - 'tests/test_fetch_all_stores.py'
+      - '.github/workflows/update-government-stores.yml'
   schedule:
     - cron: '15 19 * * 0'
   workflow_dispatch:
