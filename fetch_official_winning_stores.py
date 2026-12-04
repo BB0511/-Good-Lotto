@@ -65,12 +65,13 @@ def fetch_round_rank(round_no: int, rank: int, opener=None) -> list[dict]:
                 mode = str(row.get("atmtPsvYnTxt") or "").strip()
                 if not mode:
                     mode = {"Q": "자동", "M": "수동", "B": "반자동"}.get(str(row.get("atmtPsvYn") or ""), "정보 없음")
+                region = str(row.get("region") or "").strip()
                 item = {
                     "round": round_no,
                     "rank": rank,
                     "name": name,
                     "address": address,
-                    "sido": str(row.get("region") or ("온라인" if online else address.split()[0])),
+                    "sido": region or ("온라인" if online else (address.split()[0] if address.split() else "기타")),
                     "mode": mode,
                     "storeId": str(row.get("ltShpId") or ""),
                     "winCount": 1,
@@ -180,11 +181,15 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
     for round_no in sorted(done):
         item = cache[str(round_no)]
         for rank in (1, 2):
-            details.extend(item[str(rank)])
+            for row in item[str(rank)]:
+                if not str(row.get("sido") or "").strip():
+                    address_parts = str(row.get("address") or "").split()
+                    row["sido"] = "온라인" if row.get("online") else (address_parts[0] if address_parts else "기타")
+                details.append(row)
         for row in item["1"]:
             if row.get("online"):
                 continue
-            region = str(row.get("sido") or "기타")
+            region = str(row.get("sido") or "기타").strip() or "기타"
             region_aggregate.setdefault(str(round_no), {})
             region_aggregate[str(round_no)][region] = region_aggregate[str(round_no)].get(region, 0) + 1
 
