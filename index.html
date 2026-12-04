@@ -837,7 +837,11 @@ function triggerLetterHaptic(phase,rank=5){
 }
 useEffect(()=>{
   if(letterPhase!=='opening')return;
-  const timer=setTimeout(()=>{triggerLetterHaptic('reveal',celebration?.rank||5);setLetterPhase('revealed');},2600);
+  const timer=setTimeout(()=>{
+    triggerLetterHaptic('reveal',celebration?.rank||5);
+    if(celebration?.seenKey){try{localStorage.setItem(celebration.seenKey,'1');}catch{/* 저장소가 차단되어도 결과 공개는 계속합니다. */}}
+    setLetterPhase('revealed');
+  },2600);
   return ()=>clearTimeout(timer);
 },[letterPhase,celebration?.rank]);
 function openWinningLetter(){
@@ -950,11 +954,10 @@ const ids=winners.map(x=>String(x.record.id)).sort();
 const key=`kk-celebration-v1-${latestRound}-${ids.join('|')}`;
 try{
   if(localStorage.getItem(key))return;
-  localStorage.setItem(key,'1');
 }catch{/* 저장소를 사용할 수 없어도 이번 화면에서는 축하를 표시합니다. */}
 const rank=Math.min(...winners.map(x=>x.result.rank));
 const rankCount=winners.filter(x=>x.result.rank===rank).length;
-setCelebration({rank,round:latestRound,count:rankCount});
+setCelebration({rank,round:latestRound,count:rankCount,seenKey:key});
 setTab('hall');
 window.scrollTo({top:0,behavior:'auto'});
 },[records,recordsBlocked]);
