@@ -80,8 +80,16 @@ def discover_download_url(page_html: bytes) -> str:
     # ordinary HTML attributes. Inspect the full document as well.
     parser.ids.update(re.findall(r"FILE_[A-Za-z0-9_-]{8,}", text))
     parser.details.update(re.findall(r"fileDetailSn[=:][^0-9]{0,10}([0-9]+)", text))
+    # Ignore HTML form placeholders such as "limitAtchFileId"; they are not
+    # actual attachment identifiers and produce misleading download URLs.
     for match in re.finditer(r"(?:atchFileId|fileId|file_id)[^A-Za-z0-9_-]{0,12}([A-Za-z0-9_-]{8,})", text, re.I):
-        parser.ids.add(match.group(1))
+        candidate = match.group(1)
+        if candidate.lower() not in {"limitatchfileid", "atchfileid", "fileid", "file_id"} and "limit" not in candidate.lower():
+            parser.ids.add(candidate)
+    for term in ("atchFileId", "fileDetailSn", "fileDownload", "downloadFile", "FILE_"):
+        positions = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
+        for pos in positions[:8]:
+            print(f"공식 페이지 첨부파일 메타데이터 [{term}]: {text[max(0,pos-140):pos+260]}")
     # Prefer an explicit attachment download link embedded by the portal.
     for link in parser.links:
         decoded = urllib.parse.unquote(link)
