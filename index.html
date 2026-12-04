@@ -83,19 +83,22 @@ input[type=number]{width:100%}
 .kikki-pick-dock-button:active{box-shadow:0 1px 0 #a16207,0 2px 5px rgba(161,98,7,.18),inset 0 1px 2px rgba(120,80,0,.14);}
 .kikki-pick-dock-button:focus-visible{outline:3px solid #2563eb;outline-offset:3px;}
 
-/* 르네상스풍 끼끼의 명단 머리글 */
-.kikki-renaissance{position:relative;isolation:isolate;overflow:hidden;padding:27px 18px 25px;border:1px solid #b98b43;border-radius:20px;background:radial-gradient(ellipse at 50% -15%,rgba(244,211,133,.22),transparent 58%),linear-gradient(145deg,#25151d 0%,#4a202b 48%,#24151d 100%);color:#f8e7bd;box-shadow:inset 0 0 0 4px rgba(215,178,104,.13),inset 0 0 0 7px rgba(215,178,104,.07),0 12px 28px rgba(55,25,31,.15)}
-.kikki-renaissance:before,.kikki-renaissance:after{content:'❧';position:absolute;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-size:clamp(38px,8vw,68px);line-height:1;color:#d9b66e;opacity:.78;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.kikki-renaissance:before{left:12px}.kikki-renaissance:after{right:12px;transform:translateY(-50%) scaleX(-1)}
-.kikki-renaissance .renaissance-kicker{font-family:Georgia,serif;color:#e4c98e;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+/* 르네상스풍 금박 장식 프레임 */
+.kikki-renaissance{position:relative;isolation:isolate;overflow:hidden;padding:34px 22px 30px;border:2px solid #d5b46a;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(255,225,154,.12),transparent 58%),linear-gradient(145deg,#29272a 0%,#444044 52%,#29272a 100%);color:#f8e7bd;box-shadow:inset 0 0 0 2px #6f542b,inset 0 0 0 5px rgba(238,204,125,.5),inset 0 0 0 8px rgba(20,17,18,.72),0 12px 28px rgba(35,25,20,.22)}
+.kikki-renaissance:before,.kikki-renaissance:after{position:absolute;z-index:0;font-family:Georgia,'Noto Serif KR',serif;line-height:1;color:#f1d18a;opacity:.96;pointer-events:none;text-shadow:0 1px 1px #5c421e,0 0 7px rgba(255,224,157,.35)}
+.kikki-renaissance:before{content:'❧';top:2px;left:5px;font-size:clamp(34px,7vw,58px);transform:rotate(-18deg)}
+.kikki-renaissance:after{content:'❧';right:5px;bottom:1px;font-size:clamp(34px,7vw,58px);transform:scaleX(-1) rotate(-18deg)}
+.kikki-renaissance .renaissance-kicker,.kikki-renaissance .renaissance-title,.kikki-renaissance .renaissance-rule,.kikki-renaissance .renaissance-subtitle{position:relative;z-index:1}
+.kikki-renaissance .renaissance-kicker{font-family:Georgia,serif;color:#f0d89f;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
 .kikki-renaissance .renaissance-title{font-family:'Palatino Linotype',Georgia,'Noto Serif KR',serif;font-weight:800;letter-spacing:.08em;color:#fff0c9;text-shadow:0 2px 0 #7b4c35,0 4px 14px rgba(0,0,0,.45)}
-.kikki-renaissance .renaissance-rule{display:flex;align-items:center;justify-content:center;gap:9px;color:#d8b66f;font-size:12px;margin:8px auto 5px}
-.kikki-renaissance .renaissance-rule:before,.kikki-renaissance .renaissance-rule:after{content:'';height:1px;width:min(18vw,70px);background:linear-gradient(90deg,transparent,#cba45d)}
+.kikki-renaissance .renaissance-rule{display:flex;align-items:center;justify-content:center;gap:9px;color:#f0d18b;font-size:13px;margin:9px auto 6px;text-shadow:0 1px 2px #4c371b}
+.kikki-renaissance .renaissance-rule:before,.kikki-renaissance .renaissance-rule:after{content:'';height:1px;width:min(18vw,70px);background:linear-gradient(90deg,transparent,#f4d68f,#a77b36)}
 .kikki-renaissance .renaissance-rule:after{transform:scaleX(-1)}
-.kikki-renaissance .renaissance-subtitle{color:#ead9bb;font-size:12px}
-.prism-text{font-weight:850;background:linear-gradient(100deg,#ff3b30 0%,#ff8a00 17%,#ffe34d 34%,#66df83 51%,#50c9ff 68%,#8175ff 84%,#f06bd8 100%);background-size:220% 100%;background-position:center;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 3px rgba(120,110,255,.16)}
-@media(prefers-reduced-motion:no-preference){.prism-text{animation:prism-flow 5s linear infinite}@keyframes prism-flow{0%{background-position:0% 50%}100%{background-position:220% 50%}}}
-@media(max-width:380px){.kikki-renaissance{padding-left:38px;padding-right:38px}.kikki-renaissance:before{left:5px}.kikki-renaissance:after{right:5px}}
+.kikki-renaissance .renaissance-subtitle{color:#eadfc7;font-size:12px}
+.prism-text{font-weight:850;background:linear-gradient(112deg,#fff0c7 0%,#d8faff 22%,#c8f4ff 40%,#f6d7ff 61%,#ffe8c5 79%,#d8faff 100%);background-size:190% 100%;background-position:center;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 2px rgba(215,237,255,.35))}
+.kikki-prism-card{border:1px solid transparent!important;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(115deg,#f8e8c9 0%,#d7faff 24%,#d4efff 43%,#f2d7fa 65%,#ffe9cc 82%,#d7faff 100%) border-box;box-shadow:0 0 0 1px rgba(232,220,246,.18),0 3px 12px rgba(164,180,205,.08)}
+@media(prefers-reduced-motion:no-preference){.prism-text{animation:prism-flow 7s ease-in-out infinite alternate}@keyframes prism-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}}
+@media(max-width:380px){.kikki-renaissance{padding:31px 18px 28px}.kikki-renaissance:before{left:2px}.kikki-renaissance:after{right:2px}}
 </style>
 <style data-weeai-img>
 img[data-img-query]:not([src]){visibility:hidden}
@@ -1150,7 +1153,7 @@ return <div className="space-y-5">{renderKikkiRecordChart()}{renderRecordCalenda
 <button type="button" className="btn px-3" aria-label="과거 이력을 포함한 기록 내보내기" onClick={exportRecords}><Download className="w-4 h-4"/></button></div></Title>
 {visible.length?<div className="space-y-3">{visible.map(r=>{
 const result=recordResults[r.id],h=historyMap[r.id];
-return <article className="soft rounded-xl p-4 md:p-5" key={r.id}><div className="flex justify-between items-start gap-3 mb-4"><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><b className="text-sm">제 {fmt(r.round)}회</b><span className={`text-[11px] rounded-md px-2 py-1 ${rankStyle(result.rank)}`}>{resultLabel(result)}{result.rank?` · ${rankCharacter(result.rank)}`:''}</span></div><p className={`text-xs mt-1 break-words ${String(r.label||'').includes('끼끼의 픽')?'prism-text':'muted'}`}>메모: {r.label||'없음'}</p><p className="text-[10px] muted mt-1">{r.date||'저장일 미기록'} 저장</p></div><div className="flex items-center gap-2 shrink-0"><button type="button" className={`text-[10px] rounded-lg px-2 py-1 border ${r.purchased?'bg-emerald-600 text-white border-emerald-600':'line muted'}`} aria-pressed={!!r.purchased} onClick={()=>togglePurchased(r)}>{r.purchased?'✓ 구매 완료':'구매 표시'}</button><button type="button" className="p-1 muted" aria-label={`${r.round}회 기록 삭제`} onClick={()=>deleteRecord(r)}><Trash2 className="w-4 h-4"/></button></div></div>
+return <article className={`soft rounded-xl p-4 md:p-5 ${String(r.label||'').includes('끼끼의 픽')?'kikki-prism-card':''}`} key={r.id}><div className="flex justify-between items-start gap-3 mb-4"><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><b className="text-sm">제 {fmt(r.round)}회</b><span className={`text-[11px] rounded-md px-2 py-1 ${rankStyle(result.rank)}`}>{resultLabel(result)}{result.rank?` · ${rankCharacter(result.rank)}`:''}</span></div><p className={`text-xs mt-1 break-words ${String(r.label||'').includes('끼끼의 픽')?'prism-text':'muted'}`}>메모: {r.label||'없음'}</p><p className="text-[10px] muted mt-1">{r.date||'저장일 미기록'} 저장</p></div><div className="flex items-center gap-2 shrink-0"><button type="button" className={`text-[10px] rounded-lg px-2 py-1 border ${r.purchased?'bg-emerald-600 text-white border-emerald-600':'line muted'}`} aria-pressed={!!r.purchased} onClick={()=>togglePurchased(r)}>{r.purchased?'✓ 구매 완료':'구매 표시'}</button><button type="button" className="p-1 muted" aria-label={`${r.round}회 기록 삭제`} onClick={()=>deleteRecord(r)}><Trash2 className="w-4 h-4"/></button></div></div>
 <p className="note mb-2">저장한 번호 · 테두리는 지정 회차 일치 번호</p><Balls nums={r.nums} small draw={data[r.round]}/>
 <div className="surface rounded-lg p-3 mt-4"><DrawResult nums={r.nums} draw={data[r.round]} round={r.round} showOwn={false}/></div>
 <div className="surface rounded-lg p-3 mt-4"><p className="text-xs font-semibold">전체 과거 비교 · {h.checked}회 확인</p><p className="note mt-1">{h.wins.length?`당첨 등위 해당 ${h.wins.length}회 · 최대 ${h.best}개 일치`:`당첨 등위 해당 이력 없음 · 최대 ${h.best}개 일치`}</p>
