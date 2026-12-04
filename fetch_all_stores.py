@@ -68,6 +68,12 @@ def discover_download_url(page_html: bytes) -> str:
         raise RuntimeError("공공데이터포털 페이지에서 데이터셋 ID를 확인하지 못했습니다.")
     parser = AttachmentParser()
     parser.feed(text)
+    # Some portal versions put attachment metadata in inline JavaScript rather than
+    # ordinary HTML attributes. Inspect the full document as well.
+    parser.ids.update(re.findall(r"FILE_[A-Za-z0-9_-]{8,}", text))
+    parser.details.update(re.findall(r"fileDetailSn[=:][^0-9]{0,10}(\\d+)", text))
+    for match in re.finditer(r"(?:atchFileId|fileId|file_id)[^A-Za-z0-9_-]{0,12}([A-Za-z0-9_-]{8,})", text, re.I):
+        parser.ids.add(match.group(1))
     # Prefer an explicit attachment download link embedded by the portal.
     for link in parser.links:
         decoded = urllib.parse.unquote(link)
@@ -81,9 +87,15 @@ def discover_download_url(page_html: bytes) -> str:
         detail = sorted(parser.details)[0] if parser.details else "1"
         query = urllib.parse.urlencode({"atchFileId": file_id, "fileDetailSn": detail})
         return DOWNLOAD_URL + "?" + query
+    hints = []
+    for term in ("atchFileId", "fileDetailSn", "fileDownload", "download", "FILE_"):
+        pos = text.lower().find(term.lower())
+        if pos >= 0:
+            hints.append(f"{term}: {text[max(0, pos-100):pos+260]}")
     raise RuntimeError(
         "공식 페이지에서 CSV 첨부파일 식별자를 찾지 못했습니다. "
-        "다운로드 주소를 추측하지 않고 기존 데이터를 보존합니다."
+        "다운로드 주소를 추측하지 않고 기존 데이터를 보존합니다. "
+        + " | ".join(hints)
     )
 
 
