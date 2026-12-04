@@ -1,0 +1,25 @@
+name: 동행복권 공식 당첨 판매점 API 검증
+
+on:
+  push:
+    paths:
+      - 'fetch_official_winning_stores.py'
+      - '.github/workflows/test-official-winners.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 동행복권 공식 당첨 판매점 조회 테스트
+        run: python fetch_official_winning_stores.py --round 1227 --round 1212
