@@ -1,8 +1,14 @@
 import unittest
-from fetch_all_stores import parse_csv
+from fetch_all_stores import parse_csv, discover_download_url
 
 
 class GovernmentStoreCsvTests(unittest.TestCase):
+    def test_uses_official_dataset_history_route_when_attachment_id_is_hidden(self):
+        html = b"""<html><script>window.open('/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/columnDefExcel.do?fileName=test&publicDataHistSn=3', '_blank')</script></html>"""
+        url = discover_download_url(html)
+        self.assertIn("/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/fileDownload.do?", url)
+        self.assertIn("publicDataHistSn=3", url)
+
     def test_filters_lotto_and_deduplicates_exact_name_address(self):
         rows = ["순서,판매점명,도로명주소,판매점종류"]
         for i in range(1, 23504):

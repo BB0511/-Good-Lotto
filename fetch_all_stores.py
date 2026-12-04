@@ -90,6 +90,22 @@ def discover_download_url(page_html: bytes) -> str:
         positions = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
         for pos in positions[:8]:
             print(f"공식 페이지 첨부파일 메타데이터 [{term}]: {text[max(0,pos-140):pos+260]}")
+    # Newer portal pages expose dataset UDDI/history in the column-definition
+    # route while hiding the CSV attachment ID behind a CAPTCHA form. Probe the
+    # sibling file-download route derived from that exact official page URL.
+    route_pos = text.find("columnDefExcel.do")
+    if route_pos >= 0:
+        start = text.rfind("/download/uddi:", 0, route_pos)
+        end = text.find("'", route_pos)
+        if end < 0:
+            end = text.find('"', route_pos)
+        if start >= 0 and end > route_pos:
+            relative = text[start:end].replace("columnDefExcel.do", "fileDownload.do")
+            candidate = urllib.parse.urljoin(PAGE_URL, relative)
+            parts = urllib.parse.urlsplit(candidate)
+            if parts.scheme == "https" and parts.netloc == "www.data.go.kr":
+                print(f"공식 페이지에서 확인한 데이터셋 다운로드 경로 후보: {candidate}")
+                return candidate
     # Prefer an explicit attachment download link embedded by the portal.
     for link in parser.links:
         decoded = urllib.parse.unquote(link)
