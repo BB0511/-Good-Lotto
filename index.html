@@ -144,6 +144,24 @@ input[type=number]{width:100%}
 @media(max-width:520px){.hall-theater{min-height:545px;padding:20px 8px 0;border-radius:13px}.hall-velvet{width:8%}.hall-arch{left:8%;right:8%;top:32px;height:285px;border-width:6px}.hall-banner{margin-top:20px;padding:13px 8px 14px}.hall-banner h2{font-size:clamp(25px,7vw,36px);letter-spacing:.1em}.hall-banner p{font-size:10px}.hall-kicker{font-size:8px}.hall-royal-stage{margin-top:20px;padding:0}.hall-stage-grid{gap:4px;min-height:315px}.hall-winner-label{min-height:112px;padding-bottom:7px}.hall-place-1 .hall-winner-label{min-height:145px}.hall-podium{border-width:2px;border-bottom-width:6px}.hall-podium:before{inset:4px}.hall-rosette{width:28px;height:28px;font-size:9px}.hall-winner-name{font-size:8px}.hall-side-ornament{top:235px;font-size:30px}.hall-floor-glow{margin:0 -8px}.hall-bottom-inscription{font-size:7px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:no-preference){.hall-rosette{animation:hallMedalGlow 3.2s ease-in-out infinite alternate}@keyframes hallMedalGlow{from{filter:brightness(.94)}to{filter:brightness(1.16);box-shadow:0 0 0 3px rgba(238,202,129,.25),0 0 18px rgba(255,218,145,.48)}}}
 @media(max-width:380px){.kikki-renaissance{padding:31px 18px 28px}.kikki-renaissance:before{left:2px}.kikki-renaissance:after{right:2px}}
+
+.kk-celebration{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 42%,rgba(117,71,22,.28),rgba(8,10,22,.94) 72%);overflow:hidden;animation:kk-celebrate-in .45s ease-out}
+.kk-celebration-card{position:relative;z-index:2;width:min(100%,460px);padding:34px 24px 28px;border:2px solid rgba(244,208,124,.85);border-radius:28px;text-align:center;color:#fff8e8;background:linear-gradient(150deg,#321a24,#15182a 68%,#302014);box-shadow:0 24px 90px rgba(0,0,0,.55),inset 0 0 32px rgba(244,208,124,.13)}
+.kk-celebration-monkey{font-size:76px;line-height:1.2;filter:drop-shadow(0 8px 15px rgba(0,0,0,.4));animation:kk-monkey-bounce .9s ease-in-out infinite alternate}
+.kk-celebration-trophy{font-size:42px;display:block;margin-top:-5px;animation:kk-trophy-shine 1.2s ease-in-out infinite alternate}
+.kk-celebration-title{font-family:Georgia,serif;font-size:clamp(27px,7vw,38px);font-weight:900;letter-spacing:.06em;color:#f8d98d;text-shadow:0 2px 18px rgba(255,197,79,.35)}
+.kk-celebration-sub{margin-top:10px;color:#f7e8c9;font-size:14px;line-height:1.7}
+.kk-celebration-action{margin-top:22px;border:1px solid #f2d18a;border-radius:999px;background:linear-gradient(90deg,#b77b2e,#f1d28b,#b77b2e);color:#24170d;font-weight:900;padding:12px 24px}
+.kk-confetti{position:absolute;inset:-15%;pointer-events:none;background-image:radial-gradient(circle,#ffe08a 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 3px),radial-gradient(circle,#e8a54d 0 2px,transparent 3px);background-size:73px 91px,109px 117px,137px 83px;animation:kk-confetti-fall 3.8s linear infinite;opacity:.8}
+.kk-celebration[data-rank="2"] .kk-celebration-card{border-color:#dce7f5;background:linear-gradient(150deg,#25364a,#131b2c)}
+.kk-celebration[data-rank="3"] .kk-celebration-card{border-color:#d79a67;background:linear-gradient(150deg,#4a2a1d,#1b1824)}
+.kk-celebration[data-rank="4"] .kk-celebration-card{border-color:#c3a2df;background:linear-gradient(150deg,#38234f,#17172a)}
+.kk-celebration[data-rank="5"] .kk-celebration-card{border-color:#a8d9ca;background:linear-gradient(150deg,#17423d,#151c2b)}
+@keyframes kk-celebrate-in{from{opacity:0}to{opacity:1}}
+@keyframes kk-monkey-bounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-9px) rotate(4deg)}}
+@keyframes kk-trophy-shine{from{transform:rotate(-8deg) scale(.96);filter:drop-shadow(0 0 3px #f4c86c)}to{transform:rotate(8deg) scale(1.08);filter:drop-shadow(0 0 16px #ffe49a)}}
+@keyframes kk-confetti-fall{from{transform:translateY(-8%) rotate(0)}to{transform:translateY(12%) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.kk-celebration,.kk-celebration-monkey,.kk-celebration-trophy,.kk-confetti{animation:none}}
 </style>
 <style data-weeai-img>
 img[data-img-query]:not([src]){visibility:hidden}
@@ -663,6 +681,7 @@ const [buyers,setBuyers,buyerFail,buyerBlocked]=useStored('kk-engine-buyers',nul
 const [bundle,setBundle,bundleFail,bundleBlocked]=useStored('kk-engine-bundle',{games:INITIAL_PICKS,kind:'legacy'},v=>{if(!v||!validGames(v.games))throw Error('저장 조합 묶음 형식 오류');return v;});
 const [audit,setAudit,auditFail,auditBlocked]=useStored('kk-engine-validation-audit',{},v=>{if(v&&typeof v==='object'&&!Array.isArray(v))return v;throw Error('검증 이력 형식 오류');});
 const [tab,setTab]=useState('home'),[period,setPeriod]=useState('50'),[selected,setSelected]=useState(null),[toast,setToast]=useState(null),[settings,setSettings]=useState(false);
+const [celebration,setCelebration]=useState(null);
 const navHistory=useRef([]);
 const [storeDetails,setStoreDetails]=useState([]),[storeAgg,setStoreAgg]=useState({}),[storeMeta,setStoreMeta]=useState({}),[selectedRegion,setSelectedRegion]=useState(''),[selectedShop,setSelectedShop]=useState(null);
 const [storeQuery,setStoreQuery]=useState(''),[storeOrder,setStoreOrder]=useState('score'),[storeRegionFilter,setStoreRegionFilter]=useState('전체');
@@ -737,6 +756,21 @@ const recordResults=useMemo(()=>{const out={};records.forEach(r=>out[r.id]=recor
 const future=rounds.filter(r=>dateOf(r)>new Date()).length,missing=rounds[0]-rounds[rounds.length-1]+1-rounds.length;
 const currentNav=NAV.find(n=>n.id===tab)||NAV[0];
 useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
+useEffect(()=>{
+if(dataBlocked||recordsBlocked||!records.length||!rounds.length)return;
+const latestRound=rounds[0],draw=data[latestRound];
+if(!Array.isArray(draw)||draw.length!==7)return;
+const winners=records.filter(r=>Number(r.round)===latestRound&&Array.isArray(r.nums)&&recordResult(r.nums,draw).rank);
+if(!winners.length)return;
+const ids=winners.map(r=>String(r.id)).sort();
+const key=`kk-celebration-v1-${latestRound}-${ids.join('|')}`;
+try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch{return;}
+const rank=Math.min(...winners.map(r=>recordResult(r.nums,draw).rank));
+setCelebration({rank,round:latestRound,count:winners.length});
+setTab('hall');
+window.scrollTo({top:0,behavior:'auto'});
+},[data,records,rounds,dataBlocked,recordsBlocked]);
+
 useEffect(()=>{
 if(!scanActive||tab!=='scan')return;
 let stopped=false,detector=null,stream=null,processing=false,lastFrame=0,lastRaw='';
@@ -1365,6 +1399,7 @@ return <div>
     <p className="kikki-dock-caption text-[10px] sm:text-[11px] font-medium tracking-tight text-center">*버튼을 누르면 통계학 박사 끼끼가 번호를 추론합니다 끼 !*</p>
   </div>
 </nav>
+{celebration&&<div className="kk-celebration" data-rank={celebration.rank} role="dialog" aria-modal="true" aria-labelledby="kk-celebration-title"><div className="kk-confetti" aria-hidden="true"></div><section className="kk-celebration-card"><p className="text-xs tracking-[.28em] mb-4 text-amber-200">✦ KIKKI LOTTO HONOURS ✦</p>{celebration.rank===1?<><div className="kk-celebration-monkey" aria-hidden="true">🐵</div><span className="kk-celebration-trophy" aria-hidden="true">🍌🏆</span></>:<div className="text-6xl mb-5" aria-hidden="true">{({2:'🥈',3:'🥉',4:'🏅',5:'🌟'})[celebration.rank]}</div>}<h2 id="kk-celebration-title" className="kk-celebration-title">{celebration.rank}등 당첨 축하해요!</h2><p className="kk-celebration-sub">제 {fmt(celebration.round)}회 · 당첨 조합 {celebration.count}개<br/>{celebration.rank===1?'끼끼가 바나나 트로피를 들고 축하해요!':'멋진 결과예요. 명예의 전당에 영광을 기록할게요.'}</p><button type="button" className="kk-celebration-action" onClick={()=>setCelebration(null)}>명예의 전당 확인하기</button><p className="text-[10px] text-amber-100/70 mt-4">저장된 번호와 현재 사이트 회차 데이터의 비교 결과예요.</p></section></div>}
 {toast&&<div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm w-max max-w-[calc(100%-32px)] fade-in" role="status"><CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"/><span>{toast.text}</span>{toast.undo&&<button type="button" className="text-xs underline shrink-0" onClick={()=>{toast.undo();setToast(null);}}>되돌리기</button>}</div>}
 {modal&&<div className="fixed inset-0 bg-slate-950/40 z-40 flex items-center justify-center p-4" onClick={e=>{if(e.target===e.currentTarget)setModal(null);}}>
 <section ref={modalRef} className="card shadow-2xl p-6 md:p-7 w-full max-w-md max-h-[85vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
