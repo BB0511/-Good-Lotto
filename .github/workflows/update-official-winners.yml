@@ -1,8 +1,14 @@
 name: 동행복권 공식 당첨 판매점 데이터 업데이트
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'fetch_official_winning_stores.py'
+      - 'tests/test_official_winning_stores.py'
+      - '.github/workflows/update-official-winners.yml'
   schedule:
-    - cron: '30 18 * * *'
+    - cron: '30 19 * * *'
   workflow_dispatch:
 
 permissions:
