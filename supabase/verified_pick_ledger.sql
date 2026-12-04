@@ -319,7 +319,8 @@ set search_path = pg_catalog
 as $mask$
   select case
     when p_nickname is null or char_length(p_nickname) = 0 then ''
-    when char_length(p_nickname) <= 2 then left(p_nickname, 1) || '*'
+    when char_length(p_nickname) = 1 then '*'
+    when char_length(p_nickname) = 2 then left(p_nickname, 1) || '*'
     else left(p_nickname, 1)
       || repeat('*', char_length(p_nickname) - 2)
       || right(p_nickname, 1)
@@ -384,3 +385,18 @@ comment on view public.pick_public_winners is
   'Public per-rank winner list containing only round number, rank, and masked nickname.';
 comment on view public.pick_public_rank_stats is
   'Public per-rank counts of unique winner accounts and winning pick tickets.';
+
+-- Lightweight migration-time checks for nickname masking edge cases.
+do $mask_test$
+begin
+  if public.mask_public_nickname('강민회') <> '강*회' then
+    raise exception 'Nickname masking test failed for 3-character nickname';
+  end if;
+  if public.mask_public_nickname('강회') <> '강*' then
+    raise exception 'Nickname masking test failed for 2-character nickname';
+  end if;
+  if public.mask_public_nickname('강') <> '*' then
+    raise exception 'Nickname masking test failed for 1-character nickname';
+  end if;
+end;
+$mask_test$;
