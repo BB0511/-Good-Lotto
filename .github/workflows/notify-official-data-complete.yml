@@ -1,0 +1,62 @@
+name: 끼끼의 픽 공식 데이터 구축 완료 알림
+
+on:
+  workflow_run:
+    workflows: ["동행복권 공식 당첨 판매점 데이터 업데이트"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  notify-on-complete:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 공식 데이터 완전성 확인 및 알림
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'stores_official_snapshot.json';
+            if (!fs.existsSync(path)) {
+              core.info('공식 스냅샷이 아직 생성되지 않아 알림을 보류합니다.');
+              return;
+            }
+            const snapshot = JSON.parse(fs.readFileSync(path, 'utf8'));
+            if (snapshot.coverageComplete !== true) {
+              core.info('전체 회차 수집이 완료되지 않아 알림을 보류합니다.');
+              return;
+            }
+            const title = '🎉 끼끼의 픽 공식 당첨판매점 데이터 구축 완료';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            if (issues.some(issue => issue.title === title)) {
+              core.info('완료 알림 이슈가 이미 존재합니다.');
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: [
+                '@BB0511 공식 당첨판매점 데이터 구축이 완료됐습니다.',
+                '',
+                '- 공식 회차별 당첨판매점 데이터의 전체 수집 완료 조건을 확인했습니다.',
+                '- 이제 앱 배포와 화면 표시 상태를 최종 점검하면 됩니다.',
+                '',
+                '앱: https://bb0511.github.io/-Good-Lotto/',
+                '저장소: https://github.com/BB0511/-Good-Lotto'
+              ].join('\n')
+            });
