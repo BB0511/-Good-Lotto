@@ -630,18 +630,12 @@ const storeRanking=useMemo(()=>{
     const identity=x.storeId?`id:${x.storeId}`:ids&&ids.size===1?`id:${[...ids][0]}`:`name-address:${alias}`;
     const key=identity;
     let q=map.get(key);
-    if(!q){q={name,address,region:x.sido||getRegion(address),period1:0,period2:0,period1Complete:true,period2Complete:true,history1:null,history2:null,historyRound:-1,nationalRank:null,nationalRankTied:null,rankRound:-1,latestPlaceRound:-1,rounds:new Set()};map.set(key,q);}
+    if(!q){q={name,address,region:x.sido||getRegion(address),period1:0,period2:0,period1Complete:true,period2Complete:true,nationalRank:null,nationalRankTied:null,rankRound:-1,latestPlaceRound:-1,rounds:new Set()};map.set(key,q);}
     const round=Number(x.round)||0;
     if(round>=q.latestPlaceRound&&address){q.name=name;q.address=address;q.region=x.sido||getRegion(address);q.latestPlaceRound=round;}
     const rank=Number(x.rank||1),count=x.winCount==null?null:Number(x.winCount);
     if(rank===1){if(Number.isInteger(count)&&count>0)q.period1+=count;else q.period1Complete=false;}
     if(rank===2){if(Number.isInteger(count)&&count>0)q.period2+=count;else q.period2Complete=false;}
-    const h=x.history;
-    if(h&&typeof h==='object'&&round>=q.historyRound){
-      q.historyRound=round;
-      q.history1=h.rank1==null?null:(Number.isInteger(Number(h.rank1))&&Number(h.rank1)>=0?Number(h.rank1):null);
-      q.history2=h.rank2==null?null:(Number.isInteger(Number(h.rank2))&&Number(h.rank2)>=0?Number(h.rank2):null);
-    }
     if(x.nationalRank!=null&&round>=q.rankRound){
       q.nationalRank=typeof x.nationalRank==='object'?Number(x.nationalRank.rank)||null:Number(x.nationalRank)||null;
       q.nationalRankTied=typeof x.nationalRank==='object'?x.nationalRank.tied===true:x.nationalRankTied===true;
@@ -650,8 +644,8 @@ const storeRanking=useMemo(()=>{
     if(round>0)q.rounds.add(round);
   });
   const rows=[...map.values()].map(q=>{
-    const rank1=q.historyRound>=0?q.history1:null;
-    const rank2=q.historyRound>=0?q.history2:null;
+    const rank1=storeMeta.coverageComplete&&q.period1Complete?q.period1:null;
+    const rank2=storeMeta.coverageComplete&&q.period2Complete?q.period2:null;
     const score=rank1==null||rank2==null?null:rank1*5+rank2;
     const period1=q.period1Complete?q.period1:null,period2=q.period2Complete?q.period2:null;
     return {...q,rank1,rank2,score,period1,period2,periodMismatch1:storeMeta.coverageComplete&&period1!=null&&rank1!=null&&period1!==rank1,periodMismatch2:storeMeta.coverageComplete&&period2!=null&&rank2!=null&&period2!==rank2,rounds:[...q.rounds],roundCount:q.rounds.size};
