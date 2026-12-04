@@ -4,7 +4,7 @@ from fetch_all_stores import parse_csv, discover_metadata_url, build_download_ur
 
 class GovernmentStoreCsvTests(unittest.TestCase):
     def test_builds_official_metadata_lookup_from_dataset_uddi(self):
-        html = b"""<html><script>window.open('/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/columnDefExcel.do?fileName=test&publicDataHistSn=3', '_blank')</script></html>"""
+        html = b"""<html><body>15086355</body><script>window.open('/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/columnDefExcel.do?fileName=test&publicDataHistSn=3', '_blank')</script></html>"""
         url = discover_metadata_url(html)
         self.assertIn("/tcs/dss/selectFileDataDownload.do?", url)
         self.assertIn("publicDataPk=15086355", url)
