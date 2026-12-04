@@ -18,9 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
-    env:
-      TODAYLOTTO_API_KEY: ${{ secrets.TODAYLOTTO_API_KEY }}
-
     steps:
       - name: 저장소 가져오기
         uses: actions/checkout@v4
@@ -30,23 +27,15 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 기존 판매점 자료 갱신
+      - name: 기존 판매점 당첨 이력 갱신
         run: python stores.py
 
-      - name: 공개 API로 명당 좌표 보강
+      - name: 공개 좌표 자료로 명당 좌표 보강
         run: python fetch_store_coordinates.py --max-rounds 60 --delay 0.35
-
-      - name: 투데이로또 API 연동
-        run: |
-          if [ -n "$TODAYLOTTO_API_KEY" ]; then
-            python fetch_12_stores.py
-          else
-            echo "투데이로또 API 키가 없어 이 단계는 건너뜁니다."
-          fi
 
       - name: 데이터 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stores.json stores_detail.json stores_snapshot.json stores_geo.json stores_12_detail.json stores_12_meta.json stores_12_snapshot.json
+          git add stores.json stores_detail.json stores_snapshot.json stores_geo.json
           git diff --cached --quiet || (git commit -m "로또 명당 판매점 데이터 업데이트" && git push)
