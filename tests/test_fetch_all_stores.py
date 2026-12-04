@@ -1,5 +1,5 @@
 import unittest
-from fetch_all_stores import parse_csv, discover_metadata_url, build_download_url
+from fetch_all_stores import parse_csv, discover_metadata_url, build_download_url, extract_expected_rows, extract_reference_date
 
 
 class GovernmentStoreCsvTests(unittest.TestCase):
@@ -9,6 +9,14 @@ class GovernmentStoreCsvTests(unittest.TestCase):
         self.assertIn("/tcs/dss/selectFileDataDownload.do?", url)
         self.assertIn("publicDataPk=15086355", url)
         self.assertIn("publicDataDetailPk=uddi%3Aef7ca84b-c2bc-404a-9743-85752073b61b", url)
+
+    def test_extracts_row_count_from_official_page_text(self):
+        html = "<html><body><div>전체 행</div><strong>23,503</strong></body></html>".encode()
+        self.assertEqual(extract_expected_rows(html), 23503)
+
+    def test_extracts_reference_date_from_dataset_name(self):
+        self.assertEqual(extract_reference_date("기획예산처_복권판매점 목록_20260820"), "2026-08-20")
+        self.assertIsNone(extract_reference_date("기획예산처_복권판매점 목록"))
 
     def test_builds_real_file_download_url_from_metadata(self):
         url = build_download_url({
