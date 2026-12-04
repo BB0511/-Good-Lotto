@@ -4,6 +4,23 @@
 
 create extension if not exists pgcrypto with schema extensions;
 
+create or replace function public.valid_pick_numbers(p_numbers smallint[])
+returns boolean
+language sql
+immutable
+parallel safe
+set search_path = pg_catalog
+as $
+  select coalesce(
+    cardinality(p_numbers) = 6
+    and count(distinct n) = 6
+    and min(n) >= 1
+    and max(n) <= 45,
+    false
+  )
+  from unnest(p_numbers) as t(n);
+$;
+
 create table if not exists public.draw_rounds (
   round_no integer primary key check (round_no > 0),
   draw_at timestamptz not null,
@@ -31,13 +48,7 @@ create table if not exists public.pick_submissions (
   commitment_hash text not null,
   result_rank smallint check (result_rank between 1 and 5),
   settled_at timestamptz,
-  constraint pick_six_numbers check (
-    cardinality(numbers) = 6
-    and array_position(numbers, null) is null
-    and (select count(distinct n) from unnest(numbers) as n) = 6
-    and (select min(n) from unnest(numbers) as n) >= 1
-    and (select max(n) from unnest(numbers) as n) <= 45
-  ),
+  constraint pick_six_numbers check (public.valid_pick_numbers(numbers)),
   constraint pick_hash_format check (commitment_hash ~ '^[0-9a-f]{64}$')
 );
 
@@ -208,7 +219,7 @@ create policy pick_insert_own on public.pick_submissions
 revoke all on public.draw_rounds from anon, authenticated;
 revoke all on public.pick_submissions from anon, authenticated;
 revoke all on public.pick_audit_events from anon, authenticated;
-grant select, insert on public.pick_submissions to authenticated;
+grant select, insert on public.pick_submissions to authenticated;\ngrant select, insert, update on public.draw_rounds to service_role;\ngrant update on public.pick_submissions to service_role;\ngrant select, insert on public.pick_audit_events to service_role;\ngrant usage, select on sequence public.pick_audit_events_event_id_seq to service_role;
 
 -- Aggregate-only public view: no names, user IDs, individual picks, or account identifiers.
 create or replace view public.pick_public_stats as
