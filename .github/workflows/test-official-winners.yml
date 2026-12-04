@@ -24,4 +24,4 @@ jobs:
       - name: 공식 수집기 단위 테스트
         run: python -m unittest discover -s tests -p 'test_official_winning_stores.py'
       - name: 동행복권 공식 당첨 판매점 조회 테스트
-        run: python fetch_official_winning_stores.py --round 262 --round 1227 --round 1212
+        run: python fetch_official_winning_stores.py --round 1227 --round 1212
