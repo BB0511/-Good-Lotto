@@ -34,8 +34,10 @@ create table if not exists public.draw_rounds (
   check (
     (winning_numbers is null and bonus_number is null and verified_at is null)
     or
-    (winning_numbers is not null and cardinality(winning_numbers) = 6
-      and bonus_number between 1 and 45 and verified_at is not null)
+    (public.valid_pick_numbers(winning_numbers)
+      and bonus_number between 1 and 45
+      and not (bonus_number = any(winning_numbers))
+      and verified_at is not null)
   )
 );
 
