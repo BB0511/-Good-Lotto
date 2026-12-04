@@ -143,7 +143,8 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
     missing = [r for r in range(BASE_ROUND, latest + 1) if r not in done]
     # Once historical coverage is complete, refresh the newest four rounds.
     targets = missing[:max(1, batch_size)] if missing else list(range(max(BASE_ROUND, latest - 3), latest + 1))
-    errors, successful = [], 0\n    data_changed = False
+    errors, successful = [], 0
+    data_changed = False
 
     for index, round_no in enumerate(targets):
         item = cache.get(str(round_no)) if isinstance(cache.get(str(round_no)), dict) else {}
