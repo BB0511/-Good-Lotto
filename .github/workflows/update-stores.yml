@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lotto-store-data-update
+  group: lotto-data-update
   cancel-in-progress: false
 
 jobs:
