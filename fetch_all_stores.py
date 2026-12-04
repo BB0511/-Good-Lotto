@@ -98,8 +98,8 @@ def extract_expected_rows(page_html: bytes) -> int:
 
     parser = TextOnly()
     parser.feed(page_html.decode("utf-8", "replace"))
-    plain = re.sub(r"\\s+", " ", " ".join(parser.parts))
-    match = re.search(r"전체\\s*행\\s*[:：]?\\s*([0-9][0-9,]*)", plain)
+    plain = re.sub(r"\s+", " ", " ".join(parser.parts))
+    match = re.search(r"전체\s*행\s*[:：]?\s*([0-9][0-9,]*)", plain)
     if not match:
         raise RuntimeError("공식 페이지에서 전체 행 수를 확인하지 못했습니다.")
     rows = int(match.group(1).replace(",", ""))
