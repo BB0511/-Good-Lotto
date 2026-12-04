@@ -7,6 +7,7 @@ any download, parsing, or completeness failure.
 from __future__ import annotations
 
 import csv
+import http.cookiejar
 import io
 import json
 import os
@@ -15,6 +16,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+from http.client import IncompleteRead
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +28,7 @@ OUT = Path("all_stores.json")
 UA = "Mozilla/5.0 (compatible; KkiKkiPick/1.0; official public-data importer)"
 
 
-def request(url: str) -> bytes:
+def request(url: str, opener=None) -> bytes:
     headers = {
         "User-Agent": UA,
         "Accept": "text/csv,application/octet-stream,*/*",
@@ -38,15 +40,27 @@ def request(url: str) -> bytes:
     for attempt in range(5):
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=30) as response:
+            client = opener or urllib.request.build_opener()
+            with client.open(req, timeout=45) as response:
                 payload = response.read()
-                if not payload:
-                    raise RuntimeError("공공데이터포털 응답 파일이 비어 있습니다.")
+                status = getattr(response, "status", 200)
+                content_type = response.headers.get("Content-Type", "")
+                final_url = response.geturl()
+                if status != 200 or not payload:
+                    raise RuntimeError(
+                        f"공공데이터포털 비정상 응답: status={status}, "
+                        f"content_type={content_type}, bytes={len(payload)}, url={final_url}"
+                    )
                 return payload
+        except IncompleteRead as exc:
+            last = RuntimeError(
+                f"공공데이터포털 파일 전송 중단: partial={len(exc.partial or b'')} bytes, "
+                f"expected_more={exc.expected}"
+            )
         except Exception as exc:
             last = exc
-            print(f"공식 파일 요청 재시도 {attempt + 1}/5: {type(exc).__name__}: {exc}")
-            time.sleep(2 * (attempt + 1))
+        print(f"공식 파일 요청 재시도 {attempt + 1}/5: {type(last).__name__}: {last}", flush=True)
+        time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"공공데이터포털 요청 실패: {last}")
 
 
@@ -201,10 +215,16 @@ def atomic_json(path: Path, value: object) -> None:
         raise
 
 
-def run(fetch=request) -> dict:
+def run(fetch=None) -> dict:
+    # Keep one cookie jar across the dataset page, metadata and attachment download.
+    # The portal may bind the attachment response to the anonymous page session.
+    if fetch is None:
+        cookie_jar = http.cookiejar.CookieJar()
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
+        fetch = lambda url: request(url, opener=opener)
     page = fetch(PAGE_URL)
     metadata_url = discover_metadata_url(page)
-    print(f"공식 파일 메타데이터 조회: {metadata_url}")
+    print(f"공식 파일 메타데이터 조회: {metadata_url}", flush=True)
     metadata_bytes = fetch(metadata_url)
     try:
         metadata = json.loads(metadata_bytes.decode("utf-8-sig"))
@@ -214,7 +234,7 @@ def run(fetch=request) -> dict:
     expected_rows = extract_expected_rows(page)
     reference_date = extract_reference_date(data_name)
     download_url = build_download_url(metadata)
-    print(f"공식 데이터셋 확인: {data_name} · 원본 행 {expected_rows:,}행")
+    print(f"공식 데이터셋 확인: {data_name} · 원본 행 {expected_rows:,}행 · 파일 URL 준비 완료", flush=True)
     csv_bytes = fetch(download_url)
     # HTML error/login pages must never be mistaken for CSV.
     if csv_bytes.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<?xml")):
@@ -231,7 +251,7 @@ def run(fetch=request) -> dict:
         "stores": stores,
     }
     atomic_json(OUT, payload)
-    print(f"공식 판매점 마스터 저장: 전체 {expected_rows:,}행 검증 / 로또 판매점 {len(stores):,}곳")
+    print(f"공식 판매점 마스터 저장: 전체 {expected_rows:,}행 검증 / 로또 판매점 {len(stores):,}곳", flush=True)
     return payload
 
 
