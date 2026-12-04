@@ -644,8 +644,8 @@ const storeRanking=useMemo(()=>{
     if(round>0)q.rounds.add(round);
   });
   const rows=[...map.values()].map(q=>{
-    const rank1=q.historyRound>=0?q.history1:null;
-    const rank2=q.historyRound>=0?q.history2:null;
+    const rank1=storeMeta.coverageComplete&&q.period1Complete?q.period1:null;
+    const rank2=storeMeta.coverageComplete&&q.period2Complete?q.period2:null;
     const score=rank1==null||rank2==null?null:rank1*5+rank2;
     const period1=q.period1Complete?q.period1:null,period2=q.period2Complete?q.period2:null;
     return {...q,rank1,rank2,score,period1,period2,periodMismatch1:storeMeta.coverageComplete&&period1!=null&&rank1!=null&&period1!==rank1,periodMismatch2:storeMeta.coverageComplete&&period2!=null&&rank2!=null&&period2!==rank2,rounds:[...q.rounds],roundCount:q.rounds.size};
