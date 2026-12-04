@@ -760,13 +760,19 @@ useEffect(()=>{
 if(dataBlocked||recordsBlocked||!records.length||!rounds.length)return;
 const latestRound=rounds[0],draw=data[latestRound];
 if(!Array.isArray(draw)||draw.length!==7)return;
-const winners=records.filter(r=>Number(r.round)===latestRound&&Array.isArray(r.nums)&&recordResult(r.nums,draw).rank);
+const winners=records
+  .map(r=>({record:r,result:Number(r.round)===latestRound&&Array.isArray(r.nums)?recordResult(r.nums,draw):null}))
+  .filter(x=>x.result?.rank);
 if(!winners.length)return;
-const ids=winners.map(r=>String(r.id)).sort();
+const ids=winners.map(x=>String(x.record.id)).sort();
 const key=`kk-celebration-v1-${latestRound}-${ids.join('|')}`;
-try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch{return;}
-const rank=Math.min(...winners.map(r=>recordResult(r.nums,draw).rank));
-setCelebration({rank,round:latestRound,count:winners.length});
+try{
+  if(localStorage.getItem(key))return;
+  localStorage.setItem(key,'1');
+}catch{/* 저장소를 사용할 수 없어도 이번 화면에서는 축하를 표시합니다. */}
+const rank=Math.min(...winners.map(x=>x.result.rank));
+const rankCount=winners.filter(x=>x.result.rank===rank).length;
+setCelebration({rank,round:latestRound,count:rankCount});
 setTab('hall');
 window.scrollTo({top:0,behavior:'auto'});
 },[data,records,rounds,dataBlocked,recordsBlocked]);
