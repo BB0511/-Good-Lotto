@@ -101,7 +101,7 @@ def parse_csv(payload: bytes) -> list[dict]:
     reader = csv.DictReader(io.StringIO(text))
     if not reader.fieldnames:
         raise RuntimeError("CSV 헤더가 없습니다.")
-    headers = {re.sub(r"\\s+", "", h or ""): h for h in reader.fieldnames}
+    headers = {re.sub(r"\s+", "", h or ""): h for h in reader.fieldnames}
     def column(*names):
         for name in names:
             if name in headers:
@@ -130,7 +130,7 @@ def parse_csv(payload: bytes) -> list[dict]:
         address = str(row.get(address_col, "")).strip()
         if not name or not address:
             raise RuntimeError("온라인복권 판매점 중 상호 또는 도로명주소가 비어 있는 행이 있습니다.")
-        key = (re.sub(r"\\s+", "", name).casefold(), re.sub(r"\\s+", "", address).casefold())
+        key = (re.sub(r"\s+", "", name).casefold(), re.sub(r"\s+", "", address).casefold())
         if key in seen:
             continue
         seen.add(key)
