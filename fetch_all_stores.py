@@ -16,7 +16,6 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 
 PAGE_URL = "https://www.data.go.kr/data/15086355/fileData.do?recommendDataYn=Y"
@@ -25,25 +24,6 @@ EXPECTED_TOTAL_ROWS = 23503
 MIN_TOTAL_ROWS = 20000
 OUT = Path("all_stores.json")
 UA = "Mozilla/5.0 (compatible; KkiKkiPick/1.0; official public-data importer)"
-
-
-class AttachmentParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.ids = set()
-        self.details = set()
-        self.links = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        for key, value in attrs.items():
-            if not value:
-                continue
-            decoded = urllib.parse.unquote(value)
-            self.ids.update(re.findall(r"FILE_[A-Za-z0-9_-]{8,}", decoded))
-            self.details.update(re.findall(r"fileDetailSn[=:]['\" ]*(\d+)", decoded))
-            if tag == "a" and key == "href":
-                self.links.append(value)
 
 
 def request(url: str) -> bytes:
@@ -70,65 +50,40 @@ def request(url: str) -> bytes:
     raise RuntimeError(f"공공데이터포털 요청 실패: {last}")
 
 
-def discover_download_url(page_html: bytes) -> str:
+def discover_metadata_url(page_html: bytes) -> str:
     text = page_html.decode("utf-8", "replace")
     if "15086355" not in text:
         raise RuntimeError("공공데이터포털 페이지에서 데이터셋 ID를 확인하지 못했습니다.")
-    parser = AttachmentParser()
-    parser.feed(text)
-    # Some portal versions put attachment metadata in inline JavaScript rather than
-    # ordinary HTML attributes. Inspect the full document as well.
-    parser.ids.update(re.findall(r"FILE_[A-Za-z0-9_-]{8,}", text))
-    parser.details.update(re.findall(r"fileDetailSn[=:][^0-9]{0,10}([0-9]+)", text))
-    # Ignore HTML form placeholders such as "limitAtchFileId"; they are not
-    # actual attachment identifiers and produce misleading download URLs.
-    for match in re.finditer(r"(?:atchFileId|fileId|file_id)[^A-Za-z0-9_-]{0,12}([A-Za-z0-9_-]{8,})", text, re.I):
-        candidate = match.group(1)
-        if candidate.lower() not in {"limitatchfileid", "atchfileid", "fileid", "file_id"} and "limit" not in candidate.lower():
-            parser.ids.add(candidate)
-    for term in ("atchFileId", "fileDetailSn", "fileDownload", "downloadFile", "FILE_"):
-        positions = [m.start() for m in re.finditer(re.escape(term), text, re.I)]
-        for pos in positions[:8]:
-            print(f"공식 페이지 첨부파일 메타데이터 [{term}]: {text[max(0,pos-140):pos+260]}")
-    # Newer portal pages expose dataset UDDI/history in the column-definition
-    # route while hiding the CSV attachment ID behind a CAPTCHA form. Probe the
-    # sibling file-download route derived from that exact official page URL.
-    route_pos = text.find("columnDefExcel.do")
-    if route_pos >= 0:
-        start = text.rfind("/download/uddi:", 0, route_pos)
-        end = text.find("'", route_pos)
-        if end < 0:
-            end = text.find('"', route_pos)
-        if start >= 0 and end > route_pos:
-            relative = text[start:end].replace("columnDefExcel.do", "fileDownload.do")
-            candidate = urllib.parse.urljoin(PAGE_URL, relative)
-            parts = urllib.parse.urlsplit(candidate)
-            if parts.scheme == "https" and parts.netloc == "www.data.go.kr":
-                print(f"공식 페이지에서 확인한 데이터셋 다운로드 경로 후보: {candidate}")
-                return candidate
-    # Prefer an explicit attachment download link embedded by the portal.
-    for link in parser.links:
-        decoded = urllib.parse.unquote(link)
-        if "fileDownload.do" in decoded and "atchFileId=" in decoded:
-            absolute = urllib.parse.urljoin(PAGE_URL, decoded)
-            parts = urllib.parse.urlsplit(absolute)
-            if parts.scheme == "https" and parts.netloc == "www.data.go.kr":
-                return absolute
-    if parser.ids:
-        file_id = sorted(parser.ids)[0]
-        detail = sorted(parser.details)[0] if parser.details else "1"
-        query = urllib.parse.urlencode({"atchFileId": file_id, "fileDetailSn": detail})
-        return DOWNLOAD_URL + "?" + query
-    hints = []
-    for term in ("atchFileId", "fileDetailSn", "fileDownload", "download", "FILE_"):
-        pos = text.lower().find(term.lower())
-        if pos >= 0:
-            hints.append(f"{term}: {text[max(0, pos-100):pos+260]}")
-    raise RuntimeError(
-        "공식 페이지에서 CSV 첨부파일 식별자를 찾지 못했습니다. "
-        "다운로드 주소를 추측하지 않고 기존 데이터를 보존합니다. "
-        + " | ".join(hints)
-    )
+    # The official page exposes its dataset UDDI in the column-definition link.
+    match = re.search(r"/download/(uddi:[0-9a-fA-F-]{36})/columnDefExcel\\.do", text)
+    if not match:
+        raise RuntimeError("공식 페이지에서 데이터셋 UDDI를 찾지 못했습니다.")
+    params = urllib.parse.urlencode({
+        "fileDetailSn": "1",
+        "publicDataDetailPk": match.group(1),
+        "publicDataPk": "15086355",
+    })
+    return "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?" + params
+
+
+def build_download_url(metadata: dict) -> str:
+    if not isinstance(metadata, dict) or metadata.get("status") is False:
+        raise RuntimeError("공공데이터포털 파일 메타데이터 응답이 올바르지 않습니다.")
+    file_id = str(metadata.get("atchFileId") or "").strip()
+    if not re.fullmatch(r"FILE_[A-Za-z0-9_-]{6,}", file_id):
+        raise RuntimeError("파일 메타데이터에 유효한 첨부파일 ID가 없습니다.")
+    detail = str(metadata.get("fileDetailSn") or "1").strip()
+    file_info = metadata.get("dataSetFileDetailInfo")
+    file_info = file_info if isinstance(file_info, dict) else {}
+    data_name = str(file_info.get("dataNm") or metadata.get("dataNm") or "").strip()
+    if not data_name:
+        raise RuntimeError("파일 메타데이터에 데이터셋 이름(dataNm)이 없습니다.")
+    params = urllib.parse.urlencode({
+        "atchFileId": file_id,
+        "fileDetailSn": detail,
+        "dataNm": data_name,
+    })
+    return "https://www.data.go.kr/cmm/cmm/fileDownload.do?" + params
 
 
 def decode_csv(payload: bytes) -> str:
@@ -206,8 +161,15 @@ def atomic_json(path: Path, value: object) -> None:
 
 def run(fetch=request) -> dict:
     page = fetch(PAGE_URL)
-    download_url = discover_download_url(page)
-    print(f'공식 판매점 CSV 다운로드 주소: {download_url}')
+    metadata_url = discover_metadata_url(page)
+    print(f"공식 파일 메타데이터 조회: {metadata_url}")
+    metadata_bytes = fetch(metadata_url)
+    try:
+        metadata = json.loads(metadata_bytes.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"공식 파일 메타데이터 JSON 해석 실패: {exc}")
+    download_url = build_download_url(metadata)
+    print("공식 첨부파일 ID 및 데이터셋 이름 확인 완료")
     csv_bytes = fetch(download_url)
     # HTML error/login pages must never be mistaken for CSV.
     if csv_bytes.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<?xml")):
