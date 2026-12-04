@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: lotto-data-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update-official-winners:
