@@ -55,7 +55,7 @@ def discover_metadata_url(page_html: bytes) -> str:
     if "15086355" not in text:
         raise RuntimeError("공공데이터포털 페이지에서 데이터셋 ID를 확인하지 못했습니다.")
     # The official page exposes its dataset UDDI in the column-definition link.
-    match = re.search(r"/download/(uddi:[0-9a-fA-F-]{36})/columnDefExcel\\.do", text)
+    match = re.search(r"/download/(uddi:[0-9a-fA-F-]{36})/columnDefExcel\.do", text)
     if not match:
         raise RuntimeError("공식 페이지에서 데이터셋 UDDI를 찾지 못했습니다.")
     params = urllib.parse.urlencode({
