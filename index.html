@@ -447,7 +447,7 @@ useEffect(()=>{
   if(firstWrite.current){firstWrite.current=false;return;}
   // 손상되었거나 읽을 수 없던 원본 값은 사용자 확인 없이 기본값으로 덮어쓰지 않습니다.
   if(blocked)return;
-  try{localStorage.setItem(key,JSON.stringify(value));setFailed(false);}catch{setFailed(true);}
+  try{localStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new Event('kk-local-data-updated'));setFailed(false);}catch{setFailed(true);}
 },[key,value,blocked]);
 return [value,setValue,failed,blocked];
 }
@@ -762,7 +762,17 @@ useEffect(()=>{
     if(event==='SIGNED_IN'&&session)syncAccountData(session);
     if(event==='SIGNED_OUT')setAuthMessage('로그아웃했어요.');
   });
-  return ()=>{alive=false;subscription.unsubscribe();};
+  const onLocalUpdate=()=>{
+    supabaseClient.auth.getSession().then(({data})=>{
+      if(data.session)syncAccountData(data.session);
+    });
+  };
+  window.addEventListener('kk-local-data-updated',onLocalUpdate);
+  return ()=>{
+    alive=false;
+    subscription.unsubscribe();
+    window.removeEventListener('kk-local-data-updated',onLocalUpdate);
+  };
 },[]);
 
 async function handleKakaoLogin(){
