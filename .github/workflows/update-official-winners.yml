@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lotto-data-update
+  group: lotto-official-winners-backfill
   cancel-in-progress: false
 
 jobs:
