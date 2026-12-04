@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 공식 판매점 CSV 파서 테스트
+        run: python -m unittest discover -s tests -p 'test_fetch_all_stores.py'
+
       - name: 공식 정부 판매점 마스터 갱신
         run: python fetch_all_stores.py
 
