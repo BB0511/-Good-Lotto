@@ -143,7 +143,7 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
     missing = [r for r in range(BASE_ROUND, latest + 1) if r not in done]
     # Once historical coverage is complete, refresh the newest four rounds.
     targets = missing[:max(1, batch_size)] if missing else list(range(max(BASE_ROUND, latest - 3), latest + 1))
-    errors, successful = [], 0
+    errors, successful = [], 0\n    data_changed = False
 
     for index, round_no in enumerate(targets):
         item = cache.get(str(round_no)) if isinstance(cache.get(str(round_no)), dict) else {}
@@ -153,6 +153,8 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
                 rows = fetcher(round_no, rank)
                 if not isinstance(rows, list):
                     raise RuntimeError("판매점 목록이 배열이 아닙니다.")
+                if item.get(str(rank)) != rows:
+                    data_changed = True
                 item[str(rank)] = rows
                 print(f"공식 자료 확인: {round_no}회 {rank}등 {len(rows)}건")
             except Exception as exc:
@@ -161,8 +163,12 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
                 print(f"수집 오류: {round_no}회 {rank}등: {exc}")
             if delay and (index < len(targets) - 1 or rank == 1):
                 time.sleep(delay)
+        was_complete = item.get("complete") is True
         item["complete"] = isinstance(item.get("1"), list) and isinstance(item.get("2"), list)
-        item["checkedAt"] = datetime.now(timezone.utc).isoformat()
+        if item["complete"] != was_complete:
+            data_changed = True
+        if data_changed and item["complete"]:
+            item["checkedAt"] = datetime.now(timezone.utc).isoformat()
         cache[str(round_no)] = item
         if item["complete"]:
             successful += 1
@@ -193,7 +199,7 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
         "coverageComplete": missing_count == 0,
         "coverageMissingCount": missing_count,
         "completedRounds": sorted(done),
-        "lastAttemptAt": datetime.now(timezone.utc).isoformat(),
+        "lastAttemptAt": datetime.now(timezone.utc).isoformat() if data_changed or not previous.get("lastAttemptAt") else previous.get("lastAttemptAt"),
         "details": details,
         "aggregate": region_aggregate,
         "rounds": cache,
