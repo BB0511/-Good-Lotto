@@ -123,7 +123,9 @@ input[type=number]{width:100%}
 .hall-winner-label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:125px;width:100%;padding:0 1px 10px;color:#f9e9c8;text-shadow:0 2px 6px #16080c}
 .hall-place-1 .hall-winner-label{min-height:170px}
 .hall-rosette{width:35px;height:35px;display:grid;place-items:center;margin-bottom:5px;border:2px solid #f2d58f;border-radius:50%;background:radial-gradient(circle,#f8e5ae 0 28%,#9d6c35 30% 42%,#f0d18a 45% 58%,#693e27 62%);box-shadow:0 0 0 3px rgba(238,202,129,.2),0 2px 12px rgba(0,0,0,.4);color:#59331c;font:800 11px Georgia,serif;text-shadow:none}
-.hall-trophy{display:flex;align-items:center;gap:5px;font-size:clamp(8px,1.7vw,11px);font-weight:900;color:#573013;background:linear-gradient(90deg,#f7e7ac,#d9a33e,#fff0bd);border:1px solid #f8e6a9;padding:5px 8px;margin-bottom:7px;white-space:nowrap;box-shadow:0 0 20px rgba(255,211,113,.45)}
+.hall-winner-entry{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:5px;max-width:100%}
+.hall-winner-medals{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;font-size:12px;line-height:1.2}
+.hall-winner-medals span{display:inline-block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .hall-winner-label b{font:900 clamp(12px,2vw,17px) Georgia,'Noto Serif KR',serif;letter-spacing:.08em}
 .hall-winner-name{display:block;max-width:100%;font:10px Georgia,'Noto Serif KR',serif;color:#f1d8a8;margin-top:4px;overflow-wrap:anywhere}
 .hall-podium{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px ridge rgba(255,225,158,.9);border-bottom-width:9px;border-radius:4px 4px 1px 1px;overflow:hidden;box-shadow:inset 0 4px 12px rgba(255,255,255,.45),0 10px 22px rgba(0,0,0,.4)}
@@ -132,14 +134,14 @@ input[type=number]{width:100%}
 .hall-podium-number{font:900 clamp(31px,5.5vw,56px) Georgia,serif;color:rgba(75,39,19,.82);text-shadow:0 2px 0 rgba(255,255,255,.48)}
 .hall-laurel{font:17px Georgia,serif;color:rgba(82,49,25,.8)}
 .hall-podium-caption{font:700 8px Georgia,serif;letter-spacing:.22em;color:rgba(70,39,23,.72);margin-top:5px}
-.hall-one{background:repeating-linear-gradient(135deg,#f9e6a0 0 9px,#d6a34c 10px 19px,#f4d77f 20px 28px);border-color:#fff0bd;box-shadow:inset 0 0 24px rgba(255,255,255,.65),0 0 30px rgba(255,199,75,.42)}
-.hall-two{background:repeating-linear-gradient(135deg,#f2f0e9 0 9px,#9da8b7 10px 19px,#e3e5e8 20px 28px)}
-.hall-three{background:repeating-linear-gradient(135deg,#f4d0a8 0 9px,#a9653b 10px 19px,#e5b27f 20px 28px)}
-.hall-four{background:repeating-linear-gradient(135deg,#e0d0e9 0 9px,#86618e 10px 19px,#c7a6d1 20px 28px)}
-.hall-five{background:repeating-linear-gradient(135deg,#d7d1c1 0 9px,#77716a 10px 19px,#c4b9a4 20px 28px)}
+.hall-one{background:#d6a84f;border-color:#fff0bd;box-shadow:inset 0 0 18px rgba(255,255,255,.22),0 0 24px rgba(255,199,75,.28)}
+.hall-two{background:#aeb8c4;border-color:#e8edf2}
+.hall-three{background:#b8794b;border-color:#f0c49f}
+.hall-four{background:#8b6b9a;border-color:#d9c4e2}
+.hall-five{background:#77716a;border-color:#d7d1c1}
 .hall-floor-glow{height:22px;margin:0 -22px;text-align:center;color:#f1d18c;font:13px Georgia,serif;letter-spacing:8px;background:linear-gradient(180deg,rgba(232,195,117,.55),rgba(232,195,117,0));border-top:2px solid rgba(255,226,160,.8);box-shadow:0 -5px 24px rgba(255,187,58,.25)}
 .hall-bottom-inscription{position:relative;z-index:1;text-align:center;padding:3px 0 13px;color:#d7b879;font:8px Georgia,serif;letter-spacing:.24em}
-@media(max-width:520px){.hall-theater{min-height:545px;padding:20px 8px 0;border-radius:13px}.hall-velvet{width:8%}.hall-arch{left:8%;right:8%;top:32px;height:285px;border-width:6px}.hall-banner{margin-top:20px;padding:13px 8px 14px}.hall-banner h2{font-size:clamp(25px,7vw,36px);letter-spacing:.1em}.hall-banner p{font-size:10px}.hall-kicker{font-size:8px}.hall-royal-stage{margin-top:20px;padding:0}.hall-stage-grid{gap:4px;min-height:315px}.hall-winner-label{min-height:112px;padding-bottom:7px}.hall-place-1 .hall-winner-label{min-height:145px}.hall-podium{border-width:2px;border-bottom-width:6px}.hall-podium:before{inset:4px}.hall-rosette{width:28px;height:28px;font-size:9px}.hall-trophy{font-size:8px;padding:4px 5px;gap:3px}.hall-winner-name{font-size:8px}.hall-side-ornament{top:235px;font-size:30px}.hall-floor-glow{margin:0 -8px}.hall-bottom-inscription{font-size:7px;letter-spacing:.12em}}
+@media(max-width:520px){.hall-theater{min-height:545px;padding:20px 8px 0;border-radius:13px}.hall-velvet{width:8%}.hall-arch{left:8%;right:8%;top:32px;height:285px;border-width:6px}.hall-banner{margin-top:20px;padding:13px 8px 14px}.hall-banner h2{font-size:clamp(25px,7vw,36px);letter-spacing:.1em}.hall-banner p{font-size:10px}.hall-kicker{font-size:8px}.hall-royal-stage{margin-top:20px;padding:0}.hall-stage-grid{gap:4px;min-height:315px}.hall-winner-label{min-height:112px;padding-bottom:7px}.hall-place-1 .hall-winner-label{min-height:145px}.hall-podium{border-width:2px;border-bottom-width:6px}.hall-podium:before{inset:4px}.hall-rosette{width:28px;height:28px;font-size:9px}.hall-winner-name{font-size:8px}.hall-side-ornament{top:235px;font-size:30px}.hall-floor-glow{margin:0 -8px}.hall-bottom-inscription{font-size:7px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:no-preference){.hall-rosette{animation:hallMedalGlow 3.2s ease-in-out infinite alternate}@keyframes hallMedalGlow{from{filter:brightness(.94)}to{filter:brightness(1.16);box-shadow:0 0 0 3px rgba(238,202,129,.25),0 0 18px rgba(255,218,145,.48)}}}
 @media(max-width:380px){.kikki-renaissance{padding:31px 18px 28px}.kikki-renaissance:before{left:2px}.kikki-renaissance:after{right:2px}}
 </style>
@@ -1102,6 +1104,22 @@ return <div className="space-y-5">
 
 function renderHall(){
 const podium=[{rank:4,roman:'IV',tone:'hall-four',height:112},{rank:2,roman:'II',tone:'hall-two',height:166},{rank:1,roman:'I',tone:'hall-one',height:218},{rank:3,roman:'III',tone:'hall-three',height:150},{rank:5,roman:'V',tone:'hall-five',height:96}];
+return <div className="space-yfunction renderHall(){
+const podium=[{rank:4,roman:'IV',tone:'hall-four',height:112},{rank:2,roman:'II',tone:'hall-two',height:166},{rank:1,roman:'I',tone:'hall-one',height:218},{rank:3,roman:'III',tone:'hall-three',height:150},{rank:5,roman:'V',tone:'hall-five',height:96}];
+// 실제 검증된 당첨 기록이 연결되면 이 배열에 {nickname, round} 항목을 공급해요.
+// 현재는 확인된 당첨자 데이터가 없으므로 임의의 닉네임을 표시하지 않아요.
+const hallWinnersByRank={1:[],2:[],3:[],4:[],5:[]};
+const medalForRank={1:'🥇',2:'🥈',3:'🥉',4:'🏅',5:'🏅'};
+function groupedWinners(rank){
+const grouped=new Map();
+(hallWinnersByRank[rank]||[]).forEach(item=>{
+const nickname=String(item.nickname||'').trim();
+if(!nickname)return;
+if(!grouped.has(nickname))grouped.set(nickname,{nickname,count:0,rounds:[]});
+const winner=grouped.get(nickname);winner.count++;if(item.round)winner.rounds.push(item.round);
+});
+return [...grouped.values()].sort((a,b)=>b.count-a.count||a.nickname.localeCompare(b.nickname,'ko'));
+}
 return <div className="space-y-5 hall-page">
 <section className="hall-theater">
 <div className="hall-velvet hall-velvet-left"></div><div className="hall-velvet hall-velvet-right"></div>
@@ -1109,25 +1127,27 @@ return <div className="space-y-5 hall-page">
 <div className="hall-ornament hall-ornament-top">❧ ✦ ❧</div>
 <div className="hall-banner"><span className="hall-kicker">✦ THE KIKKI GRAND HONOURS ✦</span><h2>명예의 전당</h2><div className="hall-banner-rule">❧ ━━━━━━━━━ ❧</div><p>영광의 이름이 영원히 빛나는 곳</p></div>
 <div className="hall-side-ornament hall-side-left">❦</div><div className="hall-side-ornament hall-side-right">❦</div>
-<div className="hall-royal-stage"><div className="hall-stage-grid">{podium.map(item=><div key={item.rank} className={"hall-place hall-place-"+item.rank}>
+<div className="hall-royal-stage"><div className="hall-stage-grid">{podium.map(item=>{
+const winners=groupedWinners(item.rank);
+return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 <div className="hall-winner-label">
-{item.rank===1&&<div className="hall-trophy"><Trophy className="w-4 h-4"/> 끼끼 트로피</div>}
 <div className="hall-rosette"><span>{item.roman}</span></div>
-<b>{item.rank}등</b><span className="hall-winner-name">당첨자 기록 대기</span>
+<b>{item.rank}등</b>
+{winners.length?winners.map(winner=><div className="hall-winner-entry" key={winner.nickname}>
+<span className="hall-winner-name">{winner.nickname}</span>
+<span className="hall-winner-medals" role="img" aria-label={`${winner.count}회 당첨`}>{Array.from({length:winner.count},(_,i)=><span key={i}>{medalForRank[item.rank]}</span>)}</span>
+</div>):<span className="hall-winner-name">당첨자 기록 대기</span>}
 </div>
 <div className={"hall-podium "+item.tone} style={{height:item.height+"px"}}><span className="hall-podium-number">{item.roman}</span><span className="hall-laurel">❧　✦　❧</span><span className="hall-podium-caption">HONOUR</span></div>
-</div>)}</div></div>
+</div>;
+})}</div></div>
 <div className="hall-floor-glow"><span>✦　✦　✦　✦　✦</span></div>
 <div className="hall-bottom-inscription">IN HONOUR OF EXCELLENCE · KIKKI LOTTO</div>
 </section>
-<section className="card p-4 sm:p-5"><div className="flex items-center gap-2 mb-2"><Trophy className="w-5 h-5 text-amber-500"/><h3 className="font-bold text-sm">끼끼 트로피 수상 기록</h3></div><p className="note">1등 당첨자에게는 특별한 끼끼 트로피를 수여해요. 실제 당첨 기록과 닉네임이 확인된 경우에만 명예의 전당에 이름을 올립니다.</p></section>
-<section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">명예의 전당 기록 기준</h3><ul className="space-y-2 note"><li>• 1등부터 5등까지 등수별로 닉네임을 표시해요.</li><li>• 실제 당첨 기록이 확인되기 전에는 예시 이름을 사용하지 않아요.</li><li>• 현재는 시상대 디자인이며 사용자별 당첨 데이터 연결은 별도 작업이에요.</li></ul></section>
+<section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">명예의 전당 기록 기준</h3><ul className="space-y-2 note"><li>• 1등부터 5등까지 등수별로 닉네임을 표시해요.</li><li>• 같은 닉네임이 같은 등수에 여러 번 당첨되면 이름은 한 번만 표시하고 당첨 횟수만큼 메달을 나란히 표시해요.</li><li>• 실제 당첨 기록이 확인되기 전에는 예시 이름을 사용하지 않아요.</li><li>• 현재는 시상대 디자인이며 사용자별 당첨 데이터 연결은 별도 작업이에요.</li></ul></section>
 </div>;
 }
-
-function renderSlip(){const list=rounds.slice(rounds.indexOf(current),rounds.indexOf(current)+5);return <div className="space-y-5">
-<div className="flex flex-wrap justify-between items-center gap-3"><p className="note">선택한 회차부터 이전 입력 회차를 최대 5개 표시해요.</p>{roundControl()}</div>
-<div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">{list.map((r,i)=><section className="card p-4" key={r}><h2 className="flex justify-between mb-4"><b className="brand-text">{['가','나','다','라','마'][i]} 용지</b><span className="note">{fmt(r)}회</span></h2><div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=data[r].slice(0,6).includes(n),bonus=data[r][6]===n,compared=!!comparison?.nums?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=r-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div><p className="mt-4 text-[10px] muted">{dateLabel(r)}</p></section>)}</div>
+s-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">{list.map((r,i)=><section className="card p-4" key={r}><h2 className="flex justify-between mb-4"><b className="brand-text">{['가','나','다','라','마'][i]} 용지</b><span className="note">{fmt(r)}회</span></h2><div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=data[r].slice(0,6).includes(n),bonus=data[r][6]===n,compared=!!comparison?.nums?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=r-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div><p className="mt-4 text-[10px] muted">{dateLabel(r)}</p></section>)}</div>
 <p className="note">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b></p>
 <div>{compareCard()}</div>
 </div>;}
