@@ -131,6 +131,7 @@ input[type=number]{width:100%}
 .hall-podium{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px ridge rgba(255,225,158,.9);border-bottom-width:9px;border-radius:4px 4px 1px 1px;overflow:hidden;box-shadow:inset 0 4px 12px rgba(255,255,255,.45),0 10px 22px rgba(0,0,0,.4)}
 .hall-podium:before{content:'';position:absolute;inset:7px;border:1px solid rgba(255,246,214,.6);background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(255,255,255,.08) 19px 20px);pointer-events:none}
 .hall-podium:after{content:'✦';position:absolute;top:8px;color:rgba(255,248,222,.8);font-size:15px;text-shadow:0 1px 4px rgba(60,30,10,.5)}
+.hall-kikki-trophy{display:block;font-size:42px;line-height:1;filter:drop-shadow(0 0 12px rgba(255,215,120,.9));margin:-34px auto 6px;animation:kk-trophy-shine 1.2s ease-in-out infinite alternate}
 .hall-podium-number{font:900 clamp(31px,5.5vw,56px) Georgia,serif;color:rgba(75,39,19,.82);text-shadow:0 2px 0 rgba(255,255,255,.48)}
 .hall-laurel{font:17px Georgia,serif;color:rgba(82,49,25,.8)}
 .hall-podium-caption{font:700 8px Georgia,serif;letter-spacing:.22em;color:rgba(70,39,23,.72);margin-top:5px}
@@ -1361,7 +1362,7 @@ return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 <span className="hall-winner-medals" role="img" aria-label={`${winner.count}회 당첨`}>{Array.from({length:winner.count},(_,i)=><span key={i}>{medalForRank[item.rank]}</span>)}</span>
 </div>):<span className="hall-winner-name">당첨자 기록 대기</span>}
 </div>
-<div className={"hall-podium "+item.tone} style={{height:item.height+"px"}}><span className="hall-podium-number">{item.roman}</span><span className="hall-laurel">❧　✦　❧</span><span className="hall-podium-caption">HONOUR</span></div>
+<div className={"hall-podium "+item.tone} style={{height:item.height+"px"}}>{item.rank===1&&<span className="hall-kikki-trophy" role="img" aria-label="1등 끼끼 트로피">🏆</span>}<span className="hall-podium-number">{item.roman}</span><span className="hall-laurel">❧　✦　❧</span><span className="hall-podium-caption">HONOUR</span></div>
 </div>;
 })}</div></div>
 <div className="hall-floor-glow"><span>✦　✦　✦　✦　✦</span></div>
@@ -1372,13 +1373,24 @@ return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 </div>;
 }
 function renderSlip(){
-const list=rounds.slice(0,5);
+const slipRound=selected??rounds[0];
+const draw=data[slipRound]||[];
+const compareForRound=comparison?.round===slipRound?comparison.nums:null;
+const columnHits=Array.from({length:7},(_,column)=>compareForRound?compareForRound.filter(n=>(n-1)%7===column&&draw.slice(0,6).includes(n)).length:null);
+const totalHits=compareForRound?compareForRound.filter(n=>draw.slice(0,6).includes(n)).length:null;
 return <div className="space-y-5">
 <section className="card p-5 md:p-7">
-<div className="flex flex-wrap items-center justify-between gap-3 mb-4"><Title icon={Layers} title="회차별 용지"/><span className="note">최근 5회차</span></div>
-<p className="note mb-4">회차별 당첨번호와 보너스 번호를 확인해요. 내 비교 번호는 금색 테두리로 표시됩니다.</p>
-<div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">{list.map((r,i)=><section className="card p-4" key={r}><h2 className="flex justify-between mb-4"><b className="brand-text">{['가','나','다','라','마'][i]} 용지</b><span className="note">{fmt(r)}회</span></h2><div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=data[r].slice(0,6).includes(n),bonus=data[r][6]===n,compared=!!comparison?.nums?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=r-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div><p className="mt-4 text-[10px] muted">{dateLabel(r)}</p></section>)}</div>
-<p className="note mt-4">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b></p>
+<div className="flex flex-wrap items-center justify-between gap-3 mb-4"><Title icon={Layers} title="회차별 용지"/>{roundControl(slipRound,setRound)}</div>
+<p className="note mb-4">원하는 회차를 선택해 당첨번호와 보너스 번호를 확인하고, 내 번호가 맞은 개수를 세로 7개 열별로 살펴보세요.</p>
+<section className="card p-4 sm:p-5">
+<h2 className="flex flex-wrap justify-between items-center gap-2 mb-4"><b className="brand-text">제 {fmt(slipRound)}회 용지</b><span className="note">{dateLabel(slipRound)}</span></h2>
+<div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=draw.slice(0,6).includes(n),bonus=draw[6]===n,compared=!!compareForRound?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=slipRound-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div>
+<div className="mt-4 rounded-xl border line p-3">
+<div className="flex flex-wrap items-center justify-between gap-2 mb-3"><b className="text-xs">세로 열별 일치 개수</b><span className="note">{totalHits===null?'내 번호 비교 전':`총 ${totalHits}개 일치`}</span></div>
+<div className="grid grid-cols-7 gap-1">{columnHits.map((count,index)=><div key={index} className="soft rounded-lg py-2 px-1 text-center"><span className="block text-[10px] muted">{index+1}열</span><b className="block text-sm tabular-nums">{count===null?'—':count+'개'}</b></div>)}</div>
+</div>
+<p className="note mt-3">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b> · 주황 테두리는 내 비교 번호</p>
+</section>
 <div className="mt-4">{compareCard()}</div>
 </section>
 </div>;
