@@ -174,6 +174,10 @@ input[type=number]{width:100%}
 .kk-celebration[data-rank="3"] .kk-celebration-card{border-color:#d79a67;background:linear-gradient(150deg,#4a2a1d,#1b1824)}
 .kk-celebration[data-rank="4"] .kk-celebration-card{border-color:#c3a2df;background:linear-gradient(150deg,#38234f,#17172a)}
 .kk-celebration[data-rank="5"] .kk-celebration-card{border-color:#a8d9ca;background:linear-gradient(150deg,#17423d,#151c2b)}
+.kk-celebration[data-rank="2"] .kk-celebration-card{animation:kk-silver-rise .75s cubic-bezier(.2,.8,.2,1)}
+.kk-celebration[data-rank="3"] .kk-celebration-card{animation:kk-bronze-pop .65s ease-out}
+.kk-celebration[data-rank="4"] .kk-celebration-card{animation:kk-purple-turn .8s ease-out}
+.kk-celebration[data-rank="5"] .kk-celebration-card{animation:kk-star-bounce .9s ease-out}
 .kk-celebration-monkey{display:block;width:min(100%,230px);height:190px;object-fit:contain;margin:0 auto 4px;animation:kk-monkey-bounce .9s ease-in-out infinite alternate}
 .kk-celebration[data-rank="2"] .kk-confetti{filter:hue-rotate(165deg);animation-duration:2.8s}
 .kk-celebration[data-rank="3"] .kk-confetti{filter:hue-rotate(315deg);animation-duration:4.8s}
@@ -840,11 +844,28 @@ useEffect(()=>{
   if(letterPhase!=='opening')return;
   const timer=setTimeout(()=>{
     triggerLetterHaptic('reveal',celebration?.rank||5);
+    playRankFanfare(celebration?.rank||5);
     if(celebration?.seenKey){try{localStorage.setItem(celebration.seenKey,'1');}catch{/* 저장소가 차단되어도 결과 공개는 계속합니다. */}}
     setLetterPhase('revealed');
   },2600);
   return ()=>clearTimeout(timer);
 },[letterPhase,celebration?.rank]);
+function playRankFanfare(rank){
+  const ctx=letterAudioRef.current;
+  if(!ctx||ctx.state!=='running')return;
+  const notes=({1:[523,659,784,1047,1319],2:[494,587,740,988],3:[392,494,587,784],4:[440,554,659,880],5:[659,784,988]})[rank]||[659,784];
+  const start=ctx.currentTime+0.03;
+  notes.forEach((frequency,index)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),at=start+index*.16;
+    osc.type=rank===1?'triangle':'sine';
+    osc.frequency.setValueAtTime(frequency,at);
+    gain.gain.setValueAtTime(.0001,at);
+    gain.gain.exponentialRampToValueAtTime(rank===1?.12:.085,at+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+.22);
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.start(at);osc.stop(at+.23);
+  });
+}
 function openWinningLetter(){
   triggerLetterHaptic('open');
   setLetterPhase('opening');
