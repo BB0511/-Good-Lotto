@@ -71,11 +71,9 @@ def discover_download_url(page_html: bytes) -> str:
     # Some portal versions put attachment metadata in inline JavaScript rather than
     # ordinary HTML attributes. Inspect the full document as well.
     parser.ids.update(re.findall(r"FILE_[A-Za-z0-9_-]{8,}", text))
-    parser.details.update(re.findall(r"fileDetailSn[=:]['"\\"]*(\\d+)", text))
-    for match in re.finditer(r"(?:atchFileId|fileId|file_id)\\s*['"\\"]?\\s*[:=]\\s*['"\\"]([^'"\\"]+)['"\\"]", text, re.I):
-        value = match.group(1).strip()
-        if value:
-            parser.ids.add(value)
+    parser.details.update(re.findall(r"fileDetailSn[=:][^0-9]{0,10}(\\d+)", text))
+    for match in re.finditer(r"(?:atchFileId|fileId|file_id)[^A-Za-z0-9_-]{0,12}([A-Za-z0-9_-]{8,})", text, re.I):
+        parser.ids.add(match.group(1))
     # Prefer an explicit attachment download link embedded by the portal.
     for link in parser.links:
         decoded = urllib.parse.unquote(link)
