@@ -832,8 +832,8 @@ useEffect(()=>{
 },[celebration]);
 function triggerLetterHaptic(phase,rank=5){
   if(typeof navigator==='undefined'||typeof navigator.vibrate!=='function')return false;
-  const patterns=phase==='open'?[35,45,35]:({1:[120,55,120,55,320],2:[90,45,210],3:[85,65,85],4:[60,45,60],5:[45]});
-  try{return navigator.vibrate(patterns[phase==='open'?0:rank]||[45]);}catch{return false;}
+  const pattern=phase==='open'?[35,45,35]:(({1:[120,55,120,55,320],2:[90,45,210],3:[85,65,85],4:[60,45,60],5:[45]})[rank]||[45]);
+  try{return navigator.vibrate(pattern);}catch{return false;}
 }
 useEffect(()=>{
   if(letterPhase!=='opening')return;
