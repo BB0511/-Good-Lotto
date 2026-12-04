@@ -1,13 +1,25 @@
 import unittest
-from fetch_all_stores import parse_csv, discover_download_url
+from fetch_all_stores import parse_csv, discover_metadata_url, build_download_url
 
 
 class GovernmentStoreCsvTests(unittest.TestCase):
-    def test_uses_official_dataset_history_route_when_attachment_id_is_hidden(self):
+    def test_builds_official_metadata_lookup_from_dataset_uddi(self):
         html = b"""<html><script>window.open('/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/columnDefExcel.do?fileName=test&publicDataHistSn=3', '_blank')</script></html>"""
-        url = discover_download_url(html)
-        self.assertIn("/download/uddi:ef7ca84b-c2bc-404a-9743-85752073b61b/fileDownload.do?", url)
-        self.assertIn("publicDataHistSn=3", url)
+        url = discover_metadata_url(html)
+        self.assertIn("/tcs/dss/selectFileDataDownload.do?", url)
+        self.assertIn("publicDataPk=15086355", url)
+        self.assertIn("publicDataDetailPk=uddi%3Aef7ca84b-c2bc-404a-9743-85752073b61b", url)
+
+    def test_builds_real_file_download_url_from_metadata(self):
+        url = build_download_url({
+            "status": True,
+            "atchFileId": "FILE_000000003187374",
+            "fileDetailSn": "1",
+            "dataSetFileDetailInfo": {"dataNm": "기획예산처_복권판매점 목록_20260820"},
+        })
+        self.assertIn("/cmm/cmm/fileDownload.do?", url)
+        self.assertIn("atchFileId=FILE_000000003187374", url)
+        self.assertIn("fileDetailSn=1", url)
 
     def test_filters_lotto_and_deduplicates_exact_name_address(self):
         rows = ["순서,판매점명,도로명주소,판매점종류"]
