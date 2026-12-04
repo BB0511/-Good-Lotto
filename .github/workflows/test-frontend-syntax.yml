@@ -1,0 +1,25 @@
+name: Frontend syntax check
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'scripts/check-frontend-syntax.mjs'
+      - '.github/workflows/test-frontend-syntax.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'scripts/check-frontend-syntax.mjs'
+      - '.github/workflows/test-frontend-syntax.yml'
+jobs:
+  jsx-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract application JSX
+        run: node scripts/check-frontend-syntax.mjs
+      - name: Validate JSX syntax
+        run: npx --yes esbuild@0.24.2 /tmp/good-lotto-app.jsx --loader:.jsx=jsx --outfile=/tmp/good-lotto-app.js
