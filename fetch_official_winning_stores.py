@@ -14,6 +14,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -146,25 +147,33 @@ def run(batch_size=250, delay=0.2, fetcher=fetch_round_rank, legacy_path=LEGACY_
     targets = missing[:max(1, batch_size)] if missing else list(range(max(BASE_ROUND, latest - 3), latest + 1))
     errors, successful = [], 0
     data_changed = False
-
-    for index, round_no in enumerate(targets):
-        item = cache.get(str(round_no)) if isinstance(cache.get(str(round_no)), dict) else {}
-        rank_ok = True
-        for rank in (1, 2):
+    fetched = {}
+    # Fetch 1st/2nd prize responses concurrently. The previous serial loop could
+    # take too long for a 250-round backfill and leave later scheduled runs queued.
+    tasks = [(round_no, rank) for round_no in targets for rank in (1, 2)]
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        pending = {executor.submit(fetcher, round_no, rank): (round_no, rank)
+                   for round_no, rank in tasks}
+        for future in as_completed(pending):
+            round_no, rank = pending[future]
             try:
-                rows = fetcher(round_no, rank)
+                rows = future.result()
                 if not isinstance(rows, list):
                     raise RuntimeError("판매점 목록이 배열이 아닙니다.")
+                fetched[(round_no, rank)] = rows
+                print(f"공식 자료 확인: {round_no}회 {rank}등 {len(rows)}건")
+            except Exception as exc:
+                errors.append(f"{round_no}회 {rank}등: {exc}")
+                print(f"수집 오류: {round_no}회 {rank}등: {exc}")
+
+    for round_no in targets:
+        item = cache.get(str(round_no)) if isinstance(cache.get(str(round_no)), dict) else {}
+        for rank in (1, 2):
+            rows = fetched.get((round_no, rank))
+            if rows is not None:
                 if item.get(str(rank)) != rows:
                     data_changed = True
                 item[str(rank)] = rows
-                print(f"공식 자료 확인: {round_no}회 {rank}등 {len(rows)}건")
-            except Exception as exc:
-                rank_ok = False
-                errors.append(f"{round_no}회 {rank}등: {exc}")
-                print(f"수집 오류: {round_no}회 {rank}등: {exc}")
-            if delay and (index < len(targets) - 1 or rank == 1):
-                time.sleep(delay)
         was_complete = item.get("complete") is True
         item["complete"] = isinstance(item.get("1"), list) and isinstance(item.get("2"), list)
         if item["complete"] != was_complete:
