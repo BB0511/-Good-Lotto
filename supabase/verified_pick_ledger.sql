@@ -10,7 +10,7 @@ language sql
 immutable
 parallel safe
 set search_path = pg_catalog
-as $
+as $fn$
   select coalesce(
     cardinality(p_numbers) = 6
     and count(distinct n) = 6
@@ -19,7 +19,7 @@ as $
     false
   )
   from unnest(p_numbers) as t(n);
-$;
+$fn$;
 
 create table if not exists public.draw_rounds (
   round_no integer primary key check (round_no > 0),
@@ -221,7 +221,11 @@ create policy pick_insert_own on public.pick_submissions
 revoke all on public.draw_rounds from anon, authenticated;
 revoke all on public.pick_submissions from anon, authenticated;
 revoke all on public.pick_audit_events from anon, authenticated;
-grant select, insert on public.pick_submissions to authenticated;\ngrant select, insert, update on public.draw_rounds to service_role;\ngrant update on public.pick_submissions to service_role;\ngrant select, insert on public.pick_audit_events to service_role;\ngrant usage, select on sequence public.pick_audit_events_event_id_seq to service_role;
+grant select, insert on public.pick_submissions to authenticated;
+grant select, insert, update on public.draw_rounds to service_role;
+grant update on public.pick_submissions to service_role;
+grant select, insert on public.pick_audit_events to service_role;
+grant usage, select on sequence public.pick_audit_events_event_id_seq to service_role;
 
 -- Aggregate-only public view: no names, user IDs, individual picks, or account identifiers.
 create or replace view public.pick_public_stats as
