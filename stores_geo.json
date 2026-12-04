@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "source": "https://visionary153.github.io/lotto-api/stores/{round}.json",
+  "updatedAt": null,
+  "coverageStartRound": 262,
+  "coverageEndRound": 0,
+  "completedRounds": [],
+  "rounds": {},
+  "lastRun": {
+    "requested": 0,
+    "fetched": 0,
+    "errors": []
+  }
+}
