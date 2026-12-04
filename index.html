@@ -157,6 +157,19 @@ input[type=number]{width:100%}
 .kk-celebration[data-rank="3"] .kk-celebration-card{border-color:#d79a67;background:linear-gradient(150deg,#4a2a1d,#1b1824)}
 .kk-celebration[data-rank="4"] .kk-celebration-card{border-color:#c3a2df;background:linear-gradient(150deg,#38234f,#17172a)}
 .kk-celebration[data-rank="5"] .kk-celebration-card{border-color:#a8d9ca;background:linear-gradient(150deg,#17423d,#151c2b)}
+.kk-celebration-monkey{display:block;width:min(100%,230px);height:190px;object-fit:contain;margin:0 auto 4px;animation:kk-monkey-bounce .9s ease-in-out infinite alternate}
+.kk-celebration[data-rank="2"] .kk-confetti{filter:hue-rotate(165deg);animation-duration:2.8s}
+.kk-celebration[data-rank="2"] .kk-celebration-card{animation:kk-silver-rise .75s cubic-bezier(.2,.8,.2,1)}
+.kk-celebration[data-rank="3"] .kk-confetti{filter:hue-rotate(315deg);animation-duration:4.8s}
+.kk-celebration[data-rank="3"] .kk-celebration-card{animation:kk-bronze-pop .65s ease-out}
+.kk-celebration[data-rank="4"] .kk-confetti{filter:hue-rotate(235deg);background-size:51px 69px,89px 93px,117px 77px;animation-duration:2.2s}
+.kk-celebration[data-rank="4"] .kk-celebration-card{animation:kk-purple-turn .8s ease-out}
+.kk-celebration[data-rank="5"] .kk-confetti{filter:hue-rotate(95deg);animation-duration:5.2s}
+.kk-celebration[data-rank="5"] .kk-celebration-card{animation:kk-star-bounce .9s ease-out}
+@keyframes kk-silver-rise{from{transform:translateY(55px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes kk-bronze-pop{0%{transform:scale(.72);opacity:0}75%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes kk-purple-turn{from{transform:rotate(-5deg) scale(.88);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes kk-star-bounce{0%{transform:translateY(-35px);opacity:0}60%{transform:translateY(8px)}100%{transform:translateY(0);opacity:1}}
 @keyframes kk-celebrate-in{from{opacity:0}to{opacity:1}}
 @keyframes kk-monkey-bounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-9px) rotate(4deg)}}
 @keyframes kk-trophy-shine{from{transform:rotate(-8deg) scale(.96);filter:drop-shadow(0 0 3px #f4c86c)}to{transform:rotate(8deg) scale(1.08);filter:drop-shadow(0 0 16px #ffe49a)}}
@@ -1407,7 +1420,7 @@ return <div>
     <p className="kikki-dock-caption text-[10px] sm:text-[11px] font-medium tracking-tight text-center">*버튼을 누르면 통계학 박사 끼끼가 번호를 추론합니다 끼 !*</p>
   </div>
 </nav>
-{celebration&&<div className="kk-celebration" data-rank={celebration.rank} role="dialog" aria-modal="true" aria-labelledby="kk-celebration-title"><div className="kk-confetti" aria-hidden="true"></div><section className="kk-celebration-card"><p className="text-xs tracking-[.28em] mb-4 text-amber-200">✦ KIKKI LOTTO HONOURS ✦</p>{celebration.rank===1?<><div className="kk-celebration-monkey" aria-hidden="true">🐵</div><span className="kk-celebration-trophy" aria-hidden="true">🍌🏆</span></>:<div className="text-6xl mb-5" aria-hidden="true">{({2:'🥈',3:'🥉',4:'🏅',5:'🌟'})[celebration.rank]}</div>}<h2 id="kk-celebration-title" className="kk-celebration-title">{celebration.rank}등 당첨 축하해요!</h2><p className="kk-celebration-sub">제 {fmt(celebration.round)}회 · 당첨 조합 {celebration.count}개<br/>{celebration.rank===1?'끼끼가 바나나 트로피를 들고 축하해요!':'멋진 결과예요. 명예의 전당에 영광을 기록할게요.'}</p><button type="button" className="kk-celebration-action" onClick={()=>setCelebration(null)}>명예의 전당 확인하기</button><p className="text-[10px] text-amber-100/70 mt-4">저장된 번호와 현재 사이트 회차 데이터의 비교 결과예요.</p></section></div>}
+{celebration&&<div className="kk-celebration" data-rank={celebration.rank} role="dialog" aria-modal="true" aria-labelledby="kk-celebration-title"><div className="kk-confetti" aria-hidden="true"></div><section className="kk-celebration-card"><p className="text-xs tracking-[.28em] mb-4 text-amber-200">✦ KIKKI LOTTO HONOURS ✦</p>{celebration.rank===1?<img className="kk-celebration-monkey" src="./assets/kikki-banana-monkey.svg" alt="바나나 트로피를 들고 축하하는 끼끼 원숭이"/>:<div className="text-6xl mb-5" aria-hidden="true">{({2:'🥈',3:'🥉',4:'🏅',5:'🌟'})[celebration.rank]}</div>}<h2 id="kk-celebration-title" className="kk-celebration-title">{celebration.rank}등 당첨 축하해요!</h2><p className="kk-celebration-sub">제 {fmt(celebration.round)}회 · 당첨 조합 {celebration.count}개<br/>{celebration.rank===1?'끼끼가 바나나 트로피를 들고 축하해요!':'멋진 결과예요. 명예의 전당에 영광을 기록할게요.'}</p><button type="button" className="kk-celebration-action" onClick={()=>setCelebration(null)}>명예의 전당 확인하기</button><p className="text-[10px] text-amber-100/70 mt-4">저장된 번호와 현재 사이트 회차 데이터의 비교 결과예요.</p></section></div>}
 {toast&&<div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm w-max max-w-[calc(100%-32px)] fade-in" role="status"><CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"/><span>{toast.text}</span>{toast.undo&&<button type="button" className="text-xs underline shrink-0" onClick={()=>{toast.undo();setToast(null);}}>되돌리기</button>}</div>}
 {modal&&<div className="fixed inset-0 bg-slate-950/40 z-40 flex items-center justify-center p-4" onClick={e=>{if(e.target===e.currentTarget)setModal(null);}}>
 <section ref={modalRef} className="card shadow-2xl p-6 md:p-7 w-full max-w-md max-h-[85vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
