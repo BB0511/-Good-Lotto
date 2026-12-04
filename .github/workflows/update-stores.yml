@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 공식 정부 판매점 마스터 갱신
+        run: python fetch_all_stores.py
+
       - name: 기존 판매점 당첨 이력 갱신
         run: python stores.py
 
@@ -37,5 +40,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stores.json stores_detail.json stores_snapshot.json stores_geo.json
-          git diff --cached --quiet || (git commit -m "로또 명당 판매점 데이터 업데이트" && git push)
+          git add all_stores.json stores.json stores_detail.json stores_snapshot.json stores_geo.json
+          git diff --cached --quiet || (git commit -m "공식 판매점 마스터 및 명당 데이터 업데이트" && git push)
