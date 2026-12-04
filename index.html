@@ -98,6 +98,18 @@ input[type=number]{width:100%}
 .prism-text{font-weight:900;color:#e11d48!important;-webkit-text-fill-color:#e11d48!important;background:none!important;text-shadow:0 1px 0 rgba(255,255,255,.92),0 0 2px rgba(255,255,255,.75);filter:none}
 .kikki-prism-card{border:1px solid transparent!important;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(115deg,#f8e8c9 0%,#d7faff 24%,#d4efff 43%,#f2d7fa 65%,#ffe9cc 82%,#d7faff 100%) border-box;box-shadow:0 0 0 1px rgba(232,220,246,.18),0 3px 12px rgba(164,180,205,.08)}
 
+/* 명예의 전당 시상대 */
+.hall-hero{background:radial-gradient(ellipse at 50% 0%,rgba(255,220,130,.22),transparent 55%),linear-gradient(145deg,#211b25,#40302b 54%,#1e1a22);border:1px solid #a98245;box-shadow:inset 0 0 0 2px rgba(236,204,135,.15),0 12px 28px rgba(40,25,20,.12)}
+.hall-ornament{color:#e6c27c;font-size:12px;letter-spacing:.16em;margin:10px auto 7px}
+.hall-stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:end;min-height:260px;padding:12px 2px 0}
+.hall-place{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;text-align:center}
+.hall-winner-label{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:91px;width:100%;padding:0 2px 9px}
+.hall-place-1 .hall-winner-label{min-height:124px}
+.hall-trophy{font-size:10px;font-weight:900;color:#9a6411;background:linear-gradient(90deg,#fff1ad,#f4c64f,#fff1ad);border:1px solid #c18a22;border-radius:999px;padding:4px 7px;margin-bottom:7px;white-space:nowrap;box-shadow:0 2px 8px rgba(180,130,30,.18)}
+.hall-winner-name{display:block;max-width:100%;font-size:10px;line-height:1.35;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.hall-podium{width:100%;display:flex;align-items:center;justify-content:center;border:1px solid;border-bottom-width:4px;border-radius:9px 9px 2px 2px;color:#76501b;font-size:24px;font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 12px rgba(40,30,20,.08)}
+.hall-place-1 .hall-podium{border-bottom-width:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 7px 18px rgba(180,130,30,.2)}
+@media(max-width:420px){.hall-stage-grid{gap:4px;min-height:230px}.hall-winner-label{min-height:84px}.hall-place-1 .hall-winner-label{min-height:116px}.hall-winner-name{font-size:9px}.hall-trophy{font-size:9px;padding:3px 5px}.hall-podium{border-radius:7px 7px 2px 2px;font-size:20px}}
 @media(max-width:380px){.kikki-renaissance{padding:31px 18px 28px}.kikki-renaissance:before{left:2px}.kikki-renaissance:after{right:2px}}
 </style>
 <style data-weeai-img>
@@ -241,6 +253,7 @@ img[data-img-fadein]{animation:weeai-img-fade .35s ease-out}
     const Search = createLucideIcon('Search');
     const Heart = createLucideIcon('Heart');
     const CalendarDays = createLucideIcon('CalendarDays');
+    const Trophy = createLucideIcon('Trophy');
 
 
 
@@ -259,7 +272,7 @@ const NAV=[
 {id:'home',label:'홈',icon:Home},{id:'scan',label:'QR 당첨 확인',icon:Search},{id:'slip',label:'회차별 용지',icon:Layers},
 {id:'rank',label:'출현·통계 분석',icon:TrendingUp},
 {id:'pair',label:'동반 출현',icon:User},
-{id:'strategy',label:'나만의 전략',icon:Settings},{id:'kikki',label:'끼끼의 픽',icon:Sparkles},{id:'records',label:'기록·복기',icon:Folder},
+{id:'strategy',label:'나만의 전략',icon:Settings},{id:'kikki',label:'끼끼의 픽',icon:Sparkles},{id:'records',label:'기록·복기',icon:Folder},{id:'hall',label:'명예의 전당',icon:Trophy},
 {id:'report',label:'주간 리포트',icon:File}
 ];
 const SUBTITLES={
@@ -274,6 +287,7 @@ pair:'번호의 동반 출현과 연속번호 쌍을 함께 살펴보세요.',
 strategy:'조건을 지정해 조합을 만들고 상세 계산을 확인하세요.',
 kikki:'끼끼가 만든 이번 회차 조합과 예측 명단을 확인하세요.',
 records:'저장한 번호의 회차별 결과와 전체 과거 비교 이력을 함께 확인해요.',
+hall:'1등부터 5등까지, 끼끼의 픽 명예의 전당에 이름을 올려요.'
 report:'이번 회차의 핵심 관찰과 저장한 기록을 차분히 돌아보세요.'
 };
 const DEFAULT_CONDITION={fixed:'',excluded:'',pool:'',oddMin:0,oddMax:6,sumMin:21,sumMax:255,conMax:5,number:5,budget:5000,maxShared:6};
@@ -1055,6 +1069,16 @@ return <div className="space-y-5">
 </div>;
 }
 
+function renderHall(){
+const podium=[{rank:4,medal:'🏅',tone:'from-amber-100 to-amber-200',border:'#c89b45',height:94},{rank:2,medal:'🥈',tone:'from-slate-100 to-slate-300',border:'#9ca3af',height:132},{rank:1,medal:'🏆',tone:'from-yellow-200 via-amber-300 to-yellow-500',border:'#c28a20',height:178},{rank:3,medal:'🥉',tone:'from-orange-100 to-orange-300',border:'#bd7b4a',height:116},{rank:5,medal:'🎖️',tone:'from-stone-100 to-stone-300',border:'#a8a29e',height:78}];
+return <div className="space-y-5">
+<section className="hall-hero rounded-2xl p-5 sm:p-7 text-center"><div className="text-[10px] tracking-[.28em] text-amber-200/80 font-semibold">KIKKI LOTTO · AWARDS</div><h2 className="mt-2 text-2xl sm:text-3xl font-black tracking-[.12em] text-amber-100">명예의 전당</h2><div className="hall-ornament">✦ ━━━━━━━━━ ✦</div><p className="text-xs sm:text-sm text-amber-50/80">행운의 기록을 남긴 주인공들을 위한 자리</p></section>
+<section className="card p-4 sm:p-6 overflow-hidden"><div className="flex items-center justify-between gap-3 mb-5"><div><h3 className="font-bold text-base">등수별 시상대</h3><p className="note mt-1">실제 당첨 기록이 확인되면 이름이 표시돼요.</p></div><Trophy className="w-6 h-6 text-amber-500" aria-hidden="true"/></div>
+<div className="hall-stage-grid" aria-label="1등부터 5등까지 시상대">{podium.map(item=><div key={item.rank} className={"hall-place hall-place-"+item.rank}><div className="hall-winner-label">{item.rank===1&&<div className="hall-trophy">🏆 끼끼 트로피</div>}<div className="text-2xl mb-1">{item.medal}</div><b className="text-sm">{item.rank}등</b><span className="hall-winner-name">당첨자 기록 대기</span></div><div className={"hall-podium bg-gradient-to-b "+item.tone} style={{height:item.height+"px",borderColor:item.border}}><span>{item.rank}</span></div></div>)}</div>
+<div className="mt-5 rounded-xl soft p-3 text-center"><p className="text-xs font-semibold">🥇 1등 특별 수여품 · 끼끼 트로피</p><p className="note mt-1">1등 당첨자가 확인되면 이름과 함께 트로피 수상 기록을 남겨요.</p></div></section>
+<section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">명예의 전당 기록 기준</h3><ul className="space-y-2 note"><li>• 끼끼의 픽에 저장된 조합의 당첨 결과를 기준으로 기록해요.</li><li>• 1등부터 5등까지 등수별로 닉네임을 표시해요.</li><li>• 현재는 시상대 디자인 단계이며 실제 사용자별 당첨자 데이터 연결 전이에요.</li></ul></section></div>;
+}
+
 function renderSlip(){const list=rounds.slice(rounds.indexOf(current),rounds.indexOf(current)+5);return <div className="space-y-5">
 <div className="flex flex-wrap justify-between items-center gap-3"><p className="note">선택한 회차부터 이전 입력 회차를 최대 5개 표시해요.</p>{roundControl()}</div>
 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">{list.map((r,i)=><section className="card p-4" key={r}><h2 className="flex justify-between mb-4"><b className="brand-text">{['가','나','다','라','마'][i]} 용지</b><span className="note">{fmt(r)}회</span></h2><div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=data[r].slice(0,6).includes(n),bonus=data[r][6]===n,compared=!!comparison?.nums?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=r-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div><p className="mt-4 text-[10px] muted">{dateLabel(r)}</p></section>)}</div>
@@ -1243,7 +1267,7 @@ function renderSettings(){return <><section className="card p-5 md:p-6 mb-5"><Ti
 {dataError&&<p className="error mt-3" role="alert">{dataError}</p>}
 <details className="mt-5"><summary>데이터 출처와 확인 범위</summary><p className="note mt-3">사용자가 제공한 회차별 입력 자료예요. 번호 범위와 중복 등 형식은 확인하지만 공식 발표 결과와 자동 대조하지 않아요. 마지막 입력 회차 계산일: {dateLabel(rounds[0])}.{future>0?` 현재 날짜 이후로 계산되는 회차가 ${future}개 포함되어 있어 실제 추첨 완료 회차로 간주하지 않아요.`:''}{missing?` 입력 범위 안에 누락 ${missing}회가 있어요.`:''} 저장된 과거 이력은 이 자료와의 일치 결과이며 실제 당첨 사실을 증명하지 않아요.</p><p className={`note mt-3 ${SELF_CHECKS.ok?'':'error'}`}>내부 계산 자체 점검: {SELF_CHECKS.passed} / {SELF_CHECKS.total}개 {SELF_CHECKS.ok?'통과':'실패'}. 등수 1~5등·미당첨·대기 상태·조합 수·거리·연속쌍·이력 판정을 점검해요. 브라우저·모바일 전체 기능 검증을 대신하지 않아요.</p></details>
 </section></>;}
-const content=tab=='home'?renderHome():tab==='stores'?renderStores():tab==='scan'?renderScan():tab==='slip'?renderSlip():tab==='kikki'?renderKikki():tab==='rank'?renderRank():tab==='pair'?renderPairs():tab==='strategy'?renderStrategy():tab==='records'?renderRecords():renderReport();
+const content=tab=='home'?renderHome():tab==='stores'?renderStores():tab==='hall'?renderHall():tab==='scan'?renderScan():tab==='slip'?renderSlip():tab==='kikki'?renderKikki():tab==='rank'?renderRank():tab==='pair'?renderPairs():tab==='strategy'?renderStrategy():tab==='records'?renderRecords():renderReport();
 return <div>
 <header className="surface border-b line"><div className="max-w-[1248px] mx-auto px-4 md:px-7 h-[86px] flex justify-between items-center gap-3">
 <div className="flex items-center gap-2 min-w-0"><button type="button" className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl border line surface font-bold text-xl" onClick={navigateBack} aria-label="뒤로 가기" title="뒤로 가기">←</button><button type="button" className="flex items-center gap-3 text-left min-w-0" onClick={()=>navigate('home')} aria-label="끼끼의 픽 홈"><span className="bg-brand rounded-xl w-10 h-10 shrink-0 flex items-center justify-center text-white shadow-md shadow-blue-700/15"><Grid className="w-[21px] h-[21px]" aria-hidden="true"/></span><span><span className="block text-xl font-extrabold tracking-[-.06em]">끼끼의 픽<span className="text-blue-500">.</span></span><span className="block muted text-[10px] mt-0.5 tracking-normal">로또 6/45 데이터 분석</span></span></button></div>
