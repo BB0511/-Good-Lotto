@@ -757,9 +757,11 @@ const future=rounds.filter(r=>dateOf(r)>new Date()).length,missing=rounds[0]-rou
 const currentNav=NAV.find(n=>n.id===tab)||NAV[0];
 useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';},[dark]);
 useEffect(()=>{
-if(dataBlocked||recordsBlocked||!records.length||!rounds.length)return;
-const latestRound=rounds[0],draw=data[latestRound];
-if(!Array.isArray(draw)||draw.length!==7)return;
+if(recordsBlocked||!records.length)return;
+// 사용자가 편집할 수 있는 localStorage 데이터가 아닌, 배포본의 당첨번호를 기준으로 판정합니다.
+const officialRounds=Object.keys(INITIAL_DATA).map(Number).sort((a,b)=>b-a);
+const latestRound=officialRounds[0],draw=INITIAL_DATA[latestRound];
+if(!latestRound||!Array.isArray(draw)||draw.length!==7)return;
 const winners=records
   .map(r=>({record:r,result:Number(r.round)===latestRound&&Array.isArray(r.nums)?recordResult(r.nums,draw):null}))
   .filter(x=>x.result?.rank);
@@ -775,7 +777,7 @@ const rankCount=winners.filter(x=>x.result.rank===rank).length;
 setCelebration({rank,round:latestRound,count:rankCount});
 setTab('hall');
 window.scrollTo({top:0,behavior:'auto'});
-},[data,records,rounds,dataBlocked,recordsBlocked]);
+},[records,recordsBlocked]);
 
 useEffect(()=>{
 if(!scanActive||tab!=='scan')return;
