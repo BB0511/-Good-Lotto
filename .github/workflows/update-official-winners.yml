@@ -8,7 +8,7 @@ on:
       - 'tests/test_official_winning_stores.py'
       - '.github/workflows/update-official-winners.yml'
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
