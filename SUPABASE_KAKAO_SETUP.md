@@ -4,20 +4,23 @@
 
 - `index.html`에 카카오 로그인/로그아웃 UI와 Supabase Auth OAuth 호출이 구현되어 있습니다.
 - 브라우저에는 Supabase Project URL과 공개용 Publishable key만 사용합니다. 이 키는 브라우저 노출을 전제로 한 공개 키이며, `service_role` 키와 혼동하면 안 됩니다.
-- `supabase/schema.sql`은 `public.user_app_data` 테이블과 사용자 본인 행에만 허용하는 RLS 정책을 정의합니다.
+- `supabase/schema.sql`은 계정 데이터 테이블 외에 닉네임 프로필, 공식 당첨번호(1202~1252회), 검증된 명예의 전당 RPC를 정의합니다.
 - 로그인 후 기기 데이터와 계정 데이터를 병합하고, 로그아웃해도 기기 기록은 즉시 삭제하지 않습니다.
 - 같은 브라우저에서 계정을 바꾸면 이전 계정의 로컬 기록을 별도 기기 백업으로 보존한 뒤 새 계정의 클라우드/기기 백업을 복원합니다. 계정 소유자 표식은 일반 앱 백업 파일에 포함하지 않습니다.
 - GitHub Actions의 JSX 구문 검사는 OAuth 공급자 설정이나 실제 기기 동기화 성공을 검증하지 않습니다.
 
 ## 1. Supabase 데이터베이스
 
-Supabase Dashboard → SQL Editor에서 `supabase/schema.sql`을 실행합니다.
+Supabase Dashboard → SQL Editor에서 저장소의 최신 `supabase/schema.sql` 전체를 실행합니다. 기존 계정 동기화 SQL에 명예의 전당 테이블·함수가 추가된 버전입니다. 이 실행은 현재 연결된 GitHub 도구에서 Supabase DB에 직접 적용할 수 없어 사용자 대시보드에서 한 번만 실행해야 합니다.
 
 테이블은 다음 원칙으로 보호됩니다.
 
 - `user_id`는 Supabase Auth 사용자 UUID를 사용합니다.
 - SELECT/INSERT/UPDATE는 `auth.uid() = user_id`인 행에만 허용됩니다.
-- `anon` 역할에는 접근 권한을 부여하지 않습니다.
+- `user_app_data`와 명예의 전당 원본 테이블은 직접 접근을 차단합니다.
+- 명예의 전당은 공개 RPC가 닉네임·등수·당첨 횟수만 반환하며 계정 UUID는 노출하지 않습니다.
+- 당첨 등수는 클라이언트가 제출한 값이 아니라 SQL 함수가 저장된 회차별 공식 당첨번호와 직접 대조해 계산합니다.
+- 현재 SQL에 내장된 검증용 당첨번호는 1202~1252회입니다. 이후 회차는 공식 데이터 갱신 절차를 통해 확장해야 합니다.
 - 브라우저 코드에 `service_role` 키를 넣지 않습니다.
 
 ## 2. Kakao Developers 및 Supabase Provider
@@ -63,6 +66,7 @@ OAuth Callback URL은 Supabase가 제공하는 주소를 사용하며 Kakao Deve
 
 다음 항목은 소스 코드 구문 검사만으로 완료 처리할 수 없습니다.
 
+- 최신 `supabase/schema.sql` 1회 실행 후 닉네임 저장 및 명예의 전당 RPC 실환경 확인
 - Kakao OAuth 실제 로그인/로그아웃 및 Redirect URL
 - Supabase RLS가 사용자 A/B 간 데이터 접근을 차단하는지 확인
 - 첫 로그인 비회원 기록 병합
