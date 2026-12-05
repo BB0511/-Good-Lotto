@@ -1,6 +1,6 @@
 /* KkiKki Pick service worker: keep only this app's caches under management. */
 const CACHE_PREFIX = 'kikki-pick-';
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v10`;
 const LEGACY_APP_CACHES = new Set(['lotto-v7']);
 const CORE_ASSETS = [
   './',
