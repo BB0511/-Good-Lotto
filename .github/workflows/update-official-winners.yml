@@ -32,7 +32,7 @@ jobs:
       - name: 공식 당첨 판매점 수집기 테스트
         run: python -m unittest discover -s tests -p 'test_official_winning_stores.py'
       - name: 공식 당첨 판매점 이력 누적 수집
-        run: python fetch_official_winning_stores.py --batch-size 25 --delay 0.2
+        run: python fetch_official_winning_stores.py --batch-size 75 --delay 0.2
       - name: 데이터 저장
         run: |
           git config user.name "github-actions[bot]"
