@@ -731,7 +731,7 @@ return <div className="mt-5 border-t line pt-5">
 <div className="flex flex-wrap gap-2 my-4">
 <select className="field text-xs" aria-label="비교 결과 표시 범위" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">미당첨 포함 전체</option><option value="wins">1~5등 해당 회차만</option></select>
 <select className="field text-xs" aria-label="비교 결과 정렬" value={order} onChange={e=>setOrder(e.target.value)}><option value="wins">등위 해당 회차 먼저</option><option value="desc">회차 내림차순</option><option value="asc">회차 오름차순</option></select>
-<button type="button" className="btn text-xs" onClick={()=>download('끼끼의픽-번호비교.json',{nums,results:rows.map(r=>({...r,draw:data[r.round],result:r.rank?`${r.rank}등 해당`:'미당첨'}))})}>비교 결과 저장</button>
+
 </div>
 {list.length?<div className="space-y-3">{list.slice(safePage*size,(safePage+1)*size).map(r=><article key={r.round} className="soft rounded-xl p-4"><DrawResult nums={nums} draw={data[r.round]} round={r.round}/></article>)}</div>:<Empty title="이 조건에 해당하는 결과가 없어요" detail="미당첨 포함 전체를 선택하면 모든 비교 회차를 볼 수 있어요."/>}
 {list.length>size&&<div className="flex flex-wrap justify-between items-center gap-3 mt-4"><p className="note">{safePage+1} / {maxPage+1}쪽 · {fmt(list.length)}회</p><div className="flex gap-2"><button type="button" className="btn text-xs" disabled={safePage===0} onClick={()=>setPage(safePage-1)}>이전</button><button type="button" className="btn text-xs" disabled={safePage===maxPage} onClick={()=>setPage(safePage+1)}>다음</button></div></div>}
