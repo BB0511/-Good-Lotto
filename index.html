@@ -449,7 +449,7 @@ report:'이번 회차의 핵심 관찰과 저장한 기록을 차분히 돌아�
 };
 const DEFAULT_CONDITION={fixed:'',excluded:'',pool:'',oddMin:0,oddMax:6,sumMin:21,sumMax:255,conMax:5,number:5,budget:5000,maxShared:6};
 const fmt=n=>new Intl.NumberFormat('ko-KR').format(n);
-const won=n=>Number.isFinite(Number(n))?new Intl.NumberFormat('ko-KR').format(Number(n))+'원':'자료 없음';
+const won=n=>{if(!Number.isFinite(Number(n)))return '자료 없음';const value=Math.round(Number(n));if(value===0)return '0원';let rest=value;const parts=[];const eok=Math.floor(rest/100000000);rest%=100000000;const man=Math.floor(rest/10000);rest%=10000;if(eok)parts.push(fmt(eok)+'억');if(man)parts.push(fmt(man)+'만');if(rest)parts.push(fmt(rest)+'원');else if(parts.length)parts[parts.length-1]+='원';return parts.join(' ');};
 const dateOf=r=>new Date(Date.UTC(2002,11,7)+(r-1)*604800000);
 const dateLabel=r=>new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(dateOf(r));
 const today=()=>new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium'}).format(new Date());
