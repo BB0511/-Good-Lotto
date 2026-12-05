@@ -874,7 +874,7 @@ const [dark,setDark,darkFail,darkBlocked]=useStored('kk-repair-theme',false,v=>{
 const [buyers,setBuyers,buyerFail,buyerBlocked]=useStored('kk-engine-buyers',null,v=>{if(v===null)return null;if(v&&typeof v.source==='string'&&Array.isArray(v.rows)&&v.rows.length&&v.rows.every(r=>validGames([r.nums])&&Number.isInteger(r.weight)&&r.weight>0))return v;throw Error('구매 표본 형식 오류');});
 const [bundle,setBundle,bundleFail,bundleBlocked]=useStored('kk-engine-bundle',{games:INITIAL_PICKS,kind:'legacy'},v=>{if(!v||!validGames(v.games))throw Error('저장 조합 묶음 형식 오류');return v;});
 const [audit,setAudit,auditFail,auditBlocked]=useStored('kk-engine-validation-audit',{},v=>{if(v&&typeof v==='object'&&!Array.isArray(v))return v;throw Error('검증 이력 형식 오류');});
-const [tab,setTab]=useState('home'),[period,setPeriod]=useState('50'),[selected,setSelected]=useState(null),[toast,setToast]=useState(null),[settings,setSettings]=useState(false);
+const [tab,setTab]=useState('home'),[period,setPeriod]=useState('50'),[selected,setSelected]=useState(null),[slipPage,setSlipPage]=useState(0),[toast,setToast]=useState(null),[settings,setSettings]=useState(false);
 const [celebration,setCelebration]=useState(null);
 const [letterPhase,setLetterPhase]=useState('sealed');
 const letterAudioRef=useRef(null);
@@ -1455,24 +1455,31 @@ return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 </div>;
 }
 function renderSlip(){
-const slipRound=selected??rounds[0];
-const draw=data[slipRound]||[];
-const compareForRound=comparison?.round===slipRound?comparison.nums:null;
-const columnHits=Array.from({length:7},(_,column)=>compareForRound?compareForRound.filter(n=>(n-1)%7===column&&draw.slice(0,6).includes(n)).length:null);
-const totalHits=compareForRound?compareForRound.filter(n=>draw.slice(0,6).includes(n)).length:null;
+const pageCount=Math.max(1,Math.ceil(rounds.length/5));
+const safePage=Math.min(slipPage,pageCount-1);
+const pageRounds=rounds.slice(safePage*5,safePage*5+5);
 return <div className="space-y-5">
 <section className="card p-5 md:p-7">
-<div className="flex flex-wrap items-center justify-between gap-3 mb-4"><Title icon={Layers} title="회차별 용지"/>{roundControl(slipRound,setRound)}</div>
-<p className="note mb-4">원하는 회차를 선택해 당첨번호와 보너스 번호를 확인하고, 내 번호가 맞은 개수를 세로 7개 열별로 살펴보세요.</p>
-<section className="card p-4 sm:p-5">
+<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+<Title icon={Layers} title="회차별 용지"/>
+<div className="flex items-center gap-2">
+<button type="button" className="btn text-xs" disabled={safePage===0} onClick={()=>{const next=Math.max(0,safePage-1);setSlipPage(next);if(rounds[next*5])setRound(rounds[next*5]);}}>이전 5회</button>
+<span className="note tabular-nums">{safePage+1} / {pageCount}</span>
+<button type="button" className="btn text-xs" disabled={safePage>=pageCount-1} onClick={()=>{const next=Math.min(pageCount-1,safePage+1);setSlipPage(next);if(rounds[next*5])setRound(rounds[next*5]);}}>다음 5회</button>
+</div>
+</div>
+<p className="note mb-4">최신 회차부터 5회차씩 묶어 보여줘요. 번호판에서 당첨번호와 보너스 번호를 확인하세요.</p>
+<div className="space-y-4">
+{pageRounds.map(slipRound=>{
+const draw=data[slipRound]||[];
+const compareForRound=comparison?.round===slipRound?comparison.nums:null;
+return <section className="card p-4 sm:p-5" key={slipRound}>
 <h2 className="flex flex-wrap justify-between items-center gap-2 mb-4"><b className="brand-text">제 {fmt(slipRound)}회 용지</b><span className="note">{dateLabel(slipRound)}</span></h2>
 <div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=draw.slice(0,6).includes(n),bonus=draw[6]===n,compared=!!compareForRound?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=slipRound-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div>
-<div className="mt-4 rounded-xl border line p-3">
-<div className="flex flex-wrap items-center justify-between gap-2 mb-3"><b className="text-xs">세로 열별 일치 개수</b><span className="note">{totalHits===null?'내 번호 비교 전':`총 ${totalHits}개 일치`}</span></div>
-<div className="grid grid-cols-7 gap-1">{columnHits.map((count,index)=><div key={index} className="soft rounded-lg py-2 px-1 text-center"><span className="block text-[10px] muted">{index+1}열</span><b className="block text-sm tabular-nums">{count===null?'—':count+'개'}</b></div>)}</div>
-</div>
 <p className="note mt-3">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b> · 주황 테두리는 내 비교 번호</p>
-</section>
+</section>;
+})}
+</div>
 <div className="mt-4">{compareCard()}</div>
 </section>
 </div>;
