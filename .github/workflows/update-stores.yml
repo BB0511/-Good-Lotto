@@ -30,6 +30,9 @@ jobs:
       - name: 기존 판매점 당첨 이력 갱신
         run: python stores.py
 
+      - name: 공식 1·2등 판매점 이력 누락 회차 수집
+        run: python fetch_official_winning_stores.py --batch-size 100 --delay 0.2
+
       - name: 공개 좌표 자료로 명당 좌표 보강
         run: python fetch_store_coordinates.py --max-rounds 1000 --delay 0.35
 
@@ -37,5 +40,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stores.json stores_detail.json stores_snapshot.json stores_geo.json
+          git add stores.json stores_detail.json stores_snapshot.json stores_geo.json stores_official_snapshot.json
           git diff --cached --quiet || (git commit -m "공식 판매점 마스터 및 명당 데이터 업데이트" && git push)
