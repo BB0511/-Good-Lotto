@@ -59,7 +59,7 @@ def parse(html):
             region = sido(address)
             out.append((round_no, region))
             if name and address:
-                details.append({"round": round_no, "name": name, "mode": mode, "address": address, "sido": region})
+                details.append({"round": round_no, "rank": 1, "name": name, "mode": mode, "address": address, "sido": region, "winCount": 1, "online": False, "source": "pyony.com"})
     m = re.search(r"(\d+)\s*/\s*(\d+)\s*페이지", " ".join(p.text))
     return out, details, (int(m.group(2)) if m else None)
 
