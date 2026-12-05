@@ -33,7 +33,7 @@ jobs:
         run: python stores.py
 
       - name: 공식 1·2등 판매점 이력 누락 회차 수집
-        run: python fetch_official_winning_stores.py --batch-size 100 --delay 0.2
+        run: python fetch_official_winning_stores.py --batch-size 1000 --delay 0.2
 
       - name: 공개 좌표 자료로 명당 좌표 보강
         run: python fetch_store_coordinates.py --max-rounds 1000 --delay 0.35
