@@ -1565,6 +1565,13 @@ return <div className="space-y-5">
 <button type="button" className="btn text-xs" disabled={safePage>=pageCount-1} onClick={()=>{const next=Math.min(pageCount-1,safePage+1);setSlipPage(next);if(rounds[next*5])setRound(rounds[next*5]);}}>다음 5회</button>
 </div>
 </div>
+<div className="flex flex-wrap items-center gap-2 mb-4">
+<label htmlFor="slip-round-select" className="text-xs font-semibold">회차 바로 선택</label>
+<select id="slip-round-select" className="field w-auto min-w-[132px] text-sm" value={String(selected&&pageRounds.includes(selected)?selected:(pageRounds[0]||rounds[0]))} onChange={e=>{const target=Number(e.target.value),index=rounds.indexOf(target);if(index>=0){setSelected(target);setSlipPage(Math.floor(index/5));setRound(target);}}}>
+{rounds.map(r=><option key={r} value={r}>제 {fmt(r)}회</option>)}
+</select>
+<span className="note">선택한 회차가 포함된 5회 묶음으로 이동해요.</span>
+</div>
 <p className="note mb-4">최신 회차부터 5회차씩 묶어 보여줘요. 번호판에서 당첨번호와 보너스 번호를 확인하세요.</p>
 <div className="space-y-4">
 {pageRounds.map(slipRound=>{
@@ -1573,7 +1580,10 @@ const compareForRound=comparison?.round===slipRound?comparison.nums:null;
 return <section className="card p-4 sm:p-5" key={slipRound}>
 <h2 className="flex flex-wrap justify-between items-center gap-2 mb-4"><b className="brand-text">제 {fmt(slipRound)}회 용지</b><span className="note">{dateLabel(slipRound)}</span></h2>
 <div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=draw.slice(0,6).includes(n),bonus=draw[6]===n,compared=!!compareForRound?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=slipRound-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div>
-<p className="note mt-3">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b> · 주황 테두리는 내 비교 번호</p>
+<div className="mt-3 grid grid-cols-7 gap-1" aria-label="세로 열별 당첨번호 개수">
+{Array.from({length:7},(_,column)=>{const count=draw.slice(0,6).filter(n=>(n-1)%7===column).length;return <div key={column} className="rounded-md soft py-2 text-center"><span className="block text-[9px] muted">{column+1}열</span><b className="text-xs tabular-nums">{count}개</b></div>;})}
+</div>
+<p className="note mt-3">번호 색상: 기본 채움은 당첨번호 · 점선은 보너스 · <b className="text-red-600">빨강은 전 회차 반복</b> · <b>프리즘색은 3회 이상 연속 출현</b> · 주황 테두리는 내 비교 번호. 아래 열별 숫자는 각 세로 열에 포함된 당첨번호 개수예요.</p>
 </section>;
 })}
 </div>
