@@ -1,51 +1,76 @@
-# 끼끼의 픽 — 카카오 로그인 및 계정 동기화 준비
+# 끼끼의 픽 — 카카오 로그인 및 계정 동기화
 
-## 현재 상태
-이 커밋은 안전한 계정 저장소의 기반과 설정 절차를 준비합니다. 아직 로그인 UI/실제 OAuth 연결은 활성화하지 않았습니다. 프로젝트 소유자가 아래 외부 콘솔 설정을 완료하고 공개 클라이언트 설정값을 제공해야 다음 단계에서 실제 앱과 연결할 수 있습니다.
+## 현재 구현 상태
 
-## 구성 선택
-- 카카오 OAuth 인증: Kakao Developers
-- 계정/세션/DB: Supabase Auth + PostgreSQL
-- 웹 호스팅: 기존 GitHub Pages 유지
-- 기존 비회원 데이터: 브라우저에 유지하고 로그인 시 사용자 확인 후 병합하는 방식으로 이전
-- 데이터 접근: Supabase RLS로 로그인 사용자 본인 행만 접근
+- `index.html`에 카카오 로그인/로그아웃 UI와 Supabase Auth OAuth 호출이 구현되어 있습니다.
+- 브라우저에는 Supabase Project URL과 공개용 Publishable key만 사용합니다. 이 키는 브라우저 노출을 전제로 한 공개 키이며, `service_role` 키와 혼동하면 안 됩니다.
+- `supabase/schema.sql`은 `public.user_app_data` 테이블과 사용자 본인 행에만 허용하는 RLS 정책을 정의합니다.
+- 로그인 후 기기 데이터와 계정 데이터를 병합하고, 로그아웃해도 기기 기록은 즉시 삭제하지 않습니다.
+- 같은 브라우저에서 계정을 바꾸면 이전 계정의 로컬 기록을 별도 기기 백업으로 보존한 뒤 새 계정의 클라우드/기기 백업을 복원합니다. 계정 소유자 표식은 일반 앱 백업 파일에 포함하지 않습니다.
+- GitHub Actions의 JSX 구문 검사는 OAuth 공급자 설정이나 실제 기기 동기화 성공을 검증하지 않습니다.
 
-## 1. Supabase 프로젝트 만들기
-1. https://supabase.com/dashboard 에서 무료 프로젝트 생성
-2. Project Settings → API에서 Project URL과 anon/public key 확인
-3. service_role key는 절대 웹앱이나 GitHub에 올리지 않기
-4. SQL Editor에서 `supabase/schema.sql` 실행
+## 1. Supabase 데이터베이스
 
-## 2. Kakao Developers 앱 설정
-1. https://developers.kakao.com/ 에서 앱 생성
-2. Kakao Login 활성화
-3. Supabase Auth의 Kakao Provider 설정 화면에 안내된 Callback URL을 복사
-4. Kakao Developers의 Kakao Login Redirect URI에 위 Callback URL 등록
-5. REST API Key와 Client Secret을 Supabase Dashboard → Authentication → Providers → Kakao에 입력하고 활성화
-6. 이메일 제공을 선택하지 않는 구성이라면 Supabase Kakao Provider에서 이메일 없는 사용자 허용 설정 확인
-7. 동의항목은 서비스 운영에 필요한 최소 항목만 설정
+Supabase Dashboard → SQL Editor에서 `supabase/schema.sql`을 실행합니다.
 
-## 3. Supabase URL 허용 목록
-Authentication → URL Configuration에서 다음 주소를 Site URL 및 Redirect URLs에 등록:
+테이블은 다음 원칙으로 보호됩니다.
+
+- `user_id`는 Supabase Auth 사용자 UUID를 사용합니다.
+- SELECT/INSERT/UPDATE는 `auth.uid() = user_id`인 행에만 허용됩니다.
+- `anon` 역할에는 접근 권한을 부여하지 않습니다.
+- 브라우저 코드에 `service_role` 키를 넣지 않습니다.
+
+## 2. Kakao Developers 및 Supabase Provider
+
+1. Kakao Developers에서 Kakao Login을 활성화합니다.
+2. Supabase Dashboard → Authentication → Providers → Kakao에서 제공하는 Callback URL을 복사합니다.
+3. 해당 Callback URL을 Kakao Developers의 Redirect URI에 등록합니다.
+4. 카카오 REST API Key와 Client Secret은 Supabase Dashboard의 Kakao Provider 설정에만 입력합니다. 채팅이나 GitHub에 올리지 않습니다.
+5. 이메일 제공을 사용하지 않는 구성이라면 Supabase Provider의 이메일 없는 사용자 허용 설정을 확인합니다.
+6. 서비스 운영에 필요한 최소 동의항목만 요청합니다.
+
+## 3. Supabase URL Configuration
+
+Authentication → URL Configuration에서 다음 주소를 Site URL 및 Redirect URLs에 등록합니다.
+
 - https://bb0511.github.io/-Good-Lotto/
 - https://bb0511.github.io/-Good-Lotto/**
 
-실제 OAuth callback URL은 Supabase가 제공하는 주소를 사용하며 Kakao Developers에 등록해야 합니다.
+OAuth Callback URL은 Supabase가 제공하는 주소를 사용하며 Kakao Developers에도 동일하게 등록해야 합니다.
 
-## 4. 다음 단계에 필요한 값
-다음 단계에서 앱에 연결할 값은 아래 두 가지 공개값뿐입니다.
+## 4. 공개 클라이언트 설정과 비밀값
+
+앱의 공개 클라이언트 설정은 `index.html`에 이미 연결되어 있습니다.
+
 - Supabase Project URL
-- Supabase anon/public key
+- Supabase Publishable key
 
-카카오 REST API Key/Client Secret은 Supabase Dashboard 안에서 직접 입력하세요. 채팅이나 GitHub에 보내지 마세요. Supabase service_role key도 절대 공유하지 마세요.
+다음 값은 브라우저 코드, GitHub 저장소, 채팅에 올리면 안 됩니다.
 
-## 데이터 보존 원칙
-- 비회원 모드와 현재 localStorage 기록을 삭제하지 않습니다.
-- 로그인 시 서버 데이터와 기기 데이터를 자동 덮어쓰기하지 않습니다.
-- 먼저 백업 후 레코드 ID 기준 병합 및 충돌 검토를 거칩니다.
-- 로그아웃 시에도 로컬 기록은 유지합니다.
-- 모든 사용자 데이터 테이블에 RLS를 적용합니다.
+- Supabase `service_role` key
+- 카카오 Client Secret
+- 기타 서버 전용 비밀키
+
+## 데이터 보존 및 계정 전환
+
+- 비회원 데이터는 첫 계정 로그인 때 해당 계정으로 병합합니다.
+- 한 기기에서 다른 계정으로 전환하면 이전 계정의 미동기화 로컬 데이터를 기기 내부 별도 백업으로 보존합니다.
+- 다시 이전 계정으로 로그인하면 해당 계정의 기기 백업과 클라우드 데이터를 병합합니다.
+- 기기 내부 계정 백업은 다른 기기로 자동 이동하지 않습니다. 기기 변경에는 계정 클라우드 동기화가 필요합니다.
+- 브라우저 저장 공간이 부족하거나 로컬 백업이 손상된 경우 동기화가 중단될 수 있으므로, 중요한 기록은 앱의 전체 앱 데이터 백업 기능으로 별도 보관합니다.
+
+## 남은 실환경 검증
+
+다음 항목은 소스 코드 구문 검사만으로 완료 처리할 수 없습니다.
+
+- Kakao OAuth 실제 로그인/로그아웃 및 Redirect URL
+- Supabase RLS가 사용자 A/B 간 데이터 접근을 차단하는지 확인
+- 첫 로그인 비회원 기록 병합
+- 동일 브라우저에서 계정 A → B → A 전환 및 기록 복원
+- 네트워크 중단 중 변경한 데이터의 재동기화
+- Android/iOS 실제 기기에서 로그인 세션 유지
 
 ## 공식 문서
+
 - Supabase Kakao Auth: https://supabase.com/docs/guides/auth/social-login/auth-kakao
 - Kakao Login prerequisites: https://developers.kakao.com/docs/latest/ko/kakaologin/prerequisite
