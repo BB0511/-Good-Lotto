@@ -1,6 +1,10 @@
 name: 로또 자동 업데이트
 
 on:
+  push:
+    paths:
+      - 'update.py'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: '0 13 * * 6'   # 토요일 22:00 KST
     - cron: '30 13 * * 6'  # 결과 발표 지연 대비 22:30 KST
