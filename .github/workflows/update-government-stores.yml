@@ -7,7 +7,7 @@ on:
       - 'tests/test_fetch_all_stores.py'
       - '.github/workflows/update-government-stores.yml'
   schedule:
-    - cron: '15 19 1 * *'
+    - cron: '40 12 1 * *'  # 매월 1일 21:40 KST
   workflow_dispatch:
 
 permissions:
