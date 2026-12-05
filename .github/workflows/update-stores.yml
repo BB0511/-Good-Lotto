@@ -31,7 +31,7 @@ jobs:
         run: python stores.py
 
       - name: 공개 좌표 자료로 명당 좌표 보강
-        run: python fetch_store_coordinates.py --max-rounds 60 --delay 0.35
+        run: python fetch_store_coordinates.py --max-rounds 1000 --delay 0.35
 
       - name: 데이터 저장
         run: |
