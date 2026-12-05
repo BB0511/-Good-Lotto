@@ -1177,7 +1177,7 @@ function exportLocalBackup(){
   try{
     for(let i=0;i<localStorage.length;i++){
       const key=localStorage.key(i);
-      if(key&&key.startsWith('kk-'))values[key]=localStorage.getItem(key);
+      if(key&&key.startsWith('kk-')&&key!=='kk-account-owner-v1')values[key]=localStorage.getItem(key);
     }
     download('끼끼의픽-전체앱백업.json',{backupSchema:1,createdAt:new Date().toISOString(),app:'끼끼의 픽',storageOrigin:location.origin,keys:values});
     notify(`앱 데이터 ${Object.keys(values).length}개 항목을 백업했어요.`);
@@ -1190,7 +1190,7 @@ function inspectBackupFile(file){
   file.text().then(raw=>{
     const parsed=JSON.parse(raw);
     if(parsed.backupSchema!==1||!parsed.keys||typeof parsed.keys!=='object'||Array.isArray(parsed.keys))throw Error('끼끼의 픽 전체 백업 파일 형식이 아니에요.');
-    const keys=Object.fromEntries(Object.entries(parsed.keys).filter(([key,value])=>key.startsWith('kk-')&&typeof value==='string'));
+    const keys=Object.fromEntries(Object.entries(parsed.keys).filter(([key,value])=>key.startsWith('kk-')&&key!=='kk-account-owner-v1'&&typeof value==='string'));
     if(!Object.keys(keys).length)throw Error('복원할 앱 데이터가 들어 있지 않아요.');
     // Validate critical backup payloads before any localStorage write.
     if(keys['kk-repair-data'])validateData(JSON.parse(keys['kk-repair-data']));
