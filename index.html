@@ -912,9 +912,17 @@ function playRankFanfare(rank){
   });
 }
 function openLetterTest(){
-  // 테스트할 때마다 1~5등 중 하나를 무작위로 선택합니다.
+  // 1~5등을 무작위 순서로 섞어 한 바퀴씩 보여주고, 직전 등수는 바로 반복하지 않습니다.
   // 테스트는 실제 당첨 확인 이력(seenKey)을 만들지 않습니다.
-  const randomRank=Math.floor(Math.random()*5)+1;
+  if(!window.__kikkiLetterTestRanks||window.__kikkiLetterTestRanks.length===0){
+    const ranks=[1,2,3,4,5];
+    for(let i=ranks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ranks[i],ranks[j]]=[ranks[j],ranks[i]];}
+    const previous=window.__kikkiLastLetterTestRank;
+    if(ranks[0]===previous){const swapIndex=1+Math.floor(Math.random()*(ranks.length-1));[ranks[0],ranks[swapIndex]]=[ranks[swapIndex],ranks[0]];}
+    window.__kikkiLetterTestRanks=ranks;
+  }
+  const randomRank=window.__kikkiLetterTestRanks.shift();
+  window.__kikkiLastLetterTestRank=randomRank;
   setCelebration({rank:randomRank,round:current,count:1,seenKey:null,test:true});
 }
 function openWinningLetter(){
