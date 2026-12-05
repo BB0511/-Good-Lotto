@@ -713,11 +713,11 @@ const [authSession,setAuthSession]=useState(null);
 const [authBusy,setAuthBusy]=useState(false);
 const [authMessage,setAuthMessage]=useState('');
 const syncingRef=useRef(false);
-const syncPendingRef=useRef(false);
+const syncPendingRef=useRef(null);
 
 async function syncAccountData(session){
   if(!supabaseClient||!session?.user)return;
-  if(syncingRef.current){syncPendingRef.current=true;return;}
+  if(syncingRef.current){syncPendingRef.current=session;return;}
   syncingRef.current=true;
   try{
     const {data:cloudRow,error:readError}=await supabaseClient
@@ -792,7 +792,9 @@ async function syncAccountData(session){
     setAuthMessage('동기화 실패: Supabase 테이블과 로그인 설정을 확인해 주세요.');
   }finally{
     syncingRef.current=false;
-    if(syncPendingRef.current){syncPendingRef.current=false;syncAccountData(session);}
+    const pendingSession=syncPendingRef.current;
+    syncPendingRef.current=null;
+    if(pendingSession?.user?.id)syncAccountData(pendingSession);
   }
 }
 
