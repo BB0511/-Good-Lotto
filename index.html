@@ -728,10 +728,26 @@ async function syncAccountData(session){
     const accountChanged=!!previousOwner&&previousOwner!==session.user.id;
     const local={};
     if(accountChanged){
-      // A shared browser must not merge the previous account's private records into this account.
+      // Preserve the previous account's unsynced local state before clearing the shared app keys.
+      const previousLocal={};
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);
+        if(key?.startsWith('kk-')&&key!==ownerKey)previousLocal[key]=localStorage.getItem(key);
+      }
+      if(Object.keys(previousLocal).length){
+        localStorage.setItem('kikki-account-backup-v1-'+previousOwner,JSON.stringify(previousLocal));
+      }
       for(let i=localStorage.length-1;i>=0;i--){
         const key=localStorage.key(i);
         if(key?.startsWith('kk-')&&key!==ownerKey)localStorage.removeItem(key);
+      }
+      // Restore this account's device-only backup, if it previously used this browser.
+      const ownBackup=localStorage.getItem('kikki-account-backup-v1-'+session.user.id);
+      if(ownBackup){
+        const parsed=JSON.parse(ownBackup);
+        for(const [key,value] of Object.entries(parsed)){
+          if(key.startsWith('kk-')&&key!==ownerKey&&typeof value==='string')local[key]=value;
+        }
       }
     }else{
       for(let i=0;i<localStorage.length;i++){
@@ -756,7 +772,7 @@ async function syncAccountData(session){
         }catch{value=raw;}
       }
       merged[key]=value;
-      if(value!==raw){localStorage.setItem(key,value);restored=true;}
+      if(accountChanged||value!==raw){localStorage.setItem(key,value);restored=true;}
     }
     for(const [key,raw] of Object.entries(remote)){
       if(key.startsWith('kk-')&&typeof raw==='string'&&!Object.prototype.hasOwnProperty.call(local,key)){
