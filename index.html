@@ -742,11 +742,19 @@ async function syncAccountData(session){
         if(key?.startsWith('kk-')&&key!==ownerKey)localStorage.removeItem(key);
       }
       // Restore this account's device-only backup, if it previously used this browser.
-      const ownBackup=localStorage.getItem('kikki-account-backup-v1-'+session.user.id);
+      const ownBackupKey='kikki-account-backup-v1-'+session.user.id;
+      const ownBackup=localStorage.getItem(ownBackupKey);
       if(ownBackup){
-        const parsed=JSON.parse(ownBackup);
-        for(const [key,value] of Object.entries(parsed)){
-          if(key.startsWith('kk-')&&key!==ownerKey&&typeof value==='string')local[key]=value;
+        try{
+          const parsed=JSON.parse(ownBackup);
+          if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){
+            for(const [key,value] of Object.entries(parsed)){
+              if(key.startsWith('kk-')&&key!==ownerKey&&typeof value==='string')local[key]=value;
+            }
+          }
+        }catch{
+          // Ignore a damaged device-only snapshot; the account's cloud copy remains authoritative.
+          localStorage.removeItem(ownBackupKey);
         }
       }
     }else{
