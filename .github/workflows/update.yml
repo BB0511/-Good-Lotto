@@ -6,7 +6,7 @@ on:
       - 'update.py'
       - '.github/workflows/update.yml'
   schedule:
-    - cron: '40 12 * * 6'  # 매주 토요일 21:40 KST (KST)
+    - cron: '40 12 * * 6'  # 매주 토요일 21:40 KST # store refresh trigger (KST)
   workflow_dispatch:
 
 permissions:
