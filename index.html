@@ -1224,11 +1224,10 @@ fetch('./stores.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
 fetch('./stores_snapshot.json').then(r=>r.ok?r.json():null).catch(()=>null),
 fetch('./stores_official_snapshot.json').then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([legacy,agg,regionSnapshot,official])=>{if(live){
-const officialComplete=official?.coverageComplete===true&&Array.isArray(official.details);
 const legacyRows=Array.isArray(regionSnapshot?.details)?regionSnapshot.details:legacy;
 const regionData=regionSnapshot?.aggregate&&typeof regionSnapshot.aggregate==='object'?regionSnapshot.aggregate:agg;
 // The legacy crawler supplies 1st-prize shop rows across the full history.
-// The verified official snapshot adds 2nd-prize rows only where its coverage exists (262–838).
+// The official snapshot adds verified 1st/2nd-prize rows for completed rounds; legacy 1st-prize rows fill gaps.
 const firstRows=Array.isArray(legacyRows)?legacyRows.map(x=>({...x,rank:1,winCount:Number(x.winCount)||1,online:!!x.online})):[]; 
 const officialRows=Array.isArray(official?.details)?official.details.filter(x=>[1,2].includes(Number(x.rank))).map(x=>({...x,rank:Number(x.rank),winCount:Number(x.winCount)||1,online:!!x.online})):[];
 // Display every verified official round immediately while the historical backfill continues.
