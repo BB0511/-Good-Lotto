@@ -1058,9 +1058,9 @@ const storeRanking=useMemo(()=>{
   const norm=v=>String(v||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('ko-KR');
   const getRegion=a=>{const f=String(a||'').trim().split(/\s+/)[0]||'';for(const [k,v] of [['서울','서울'],['부산','부산'],['대구','대구'],['인천','인천'],['광주','광주'],['대전','대전'],['울산','울산'],['세종','세종'],['경기','경기'],['강원','강원'],['충북','충북'],['충청북','충북'],['충남','충남'],['충청남','충남'],['전북','전북'],['전라북','전북'],['전남','전남'],['전라남','전남'],['경북','경북'],['경상북','경북'],['경남','경남'],['경상남','경남'],['제주','제주']])if(f.startsWith(k))return v;return '기타';};
   const aliasIds=new Map();
-  storeDetails.forEach(x=>{if(!x.online&&x.storeId){const alias=`${norm(x.name)}|${norm(x.address)}`;if(!aliasIds.has(alias))aliasIds.set(alias,new Set());aliasIds.get(alias).add(String(x.storeId));}});
+  storeDetails.forEach(x=>{if(x.source!=='dhlottery_official')return;if(!x.online&&x.storeId){const alias=`${norm(x.name)}|${norm(x.address)}`;if(!aliasIds.has(alias))aliasIds.set(alias,new Set());aliasIds.get(alias).add(String(x.storeId));}});
   storeDetails.forEach(x=>{
-    if(x.online)return;
+    if(x.source!=='dhlottery_official'||x.online)return;
     const name=String(x.name||'이름 미상').trim(),address=String(x.address||'').trim();
     const alias=`${norm(name)}|${norm(address)}`,ids=aliasIds.get(alias);
     const identity=x.storeId?`id:${x.storeId}`:ids&&ids.size===1?`id:${[...ids][0]}`:`name-address:${alias}`;
