@@ -21,7 +21,7 @@ th{color:var(--muted);font-weight:600}
 .note{font-size:13px;opacity:.85}
 </style></head><body><main>
 <h1>전국 로또 판매점 · 당첨 지도</h1>
-<p class="sub">로또 6/45 1·2등 배출 기록을 등수별로 확인하는 지도예요. 점 표시는 시도 대표 위치이며 개별 판매점 좌표가 아니에요.</p>
+<p class="sub">로또 6/45 1·2등 배출 기록을 등수별로 확인하는 지도예요. 큰 표시는 시도별 기록 수, 작은 점은 좌표가 확인된 실제 당첨 판매점 위치예요.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="blk" aria-label="회차 묶음"></select><select id="rankSelect" aria-label="당첨 등수"><option value="1">1등</option><option value="2">2등</option></select><a class="btn" href="./">앱으로 돌아가기</a></div>
 <p class="note" id="msg">불러오는 중이에요...</p>
 <section class="card">
@@ -87,6 +87,9 @@ function draw(){
   var h='<svg viewBox="0 0 470 440" style="width:100%;max-width:520px;display:block;margin:0 auto"><path d="'+d+'" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><ellipse cx="'+j[0]+'" cy="'+j[1]+'" rx="24" ry="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>';
   Object.keys(tot).forEach(function(k){var c=tot[k],q=proj(SIDO[k]),sc=(1+Math.min(c,30)*0.03).toFixed(2);
     h+='<g transform="translate('+q[0].toFixed(0)+' '+q[1].toFixed(0)+') scale('+sc+')"><title>'+k+': '+c+'곳</title><path d="M0 0L-7 -11A9 9 0 1 1 7 -11Z" fill="var(--mark)" stroke="var(--paper)" stroke-width="1.2"/><text y="-12" text-anchor="middle" font-size="10" font-weight="700" fill="var(--mt)">'+c+'</text><text y="11" text-anchor="middle" font-size="9" fill="var(--text)">'+k+'</text></g>'});
+  // Verified official retailer coordinates are plotted as individual pins for the selected round range.
+  var pinGroups={};ranked.forEach(function(x){var lat=Number(x.lat),lng=Number(x.lng);if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat<33||lat>39.5||lng<124||lng>132)return;var key=String(x.name||'')+'|'+String(x.address||'');if(!pinGroups[key])pinGroups[key]={name:x.name,address:x.address,lat:lat,lng:lng,count:0};pinGroups[key].count++;});
+  Object.keys(pinGroups).forEach(function(key){var x=pinGroups[key],q=proj([x.lng,x.lat]);h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" fill="'+(selectedRank===1?'#d97706':'#2563eb')+'" stroke="var(--paper)" stroke-width="1.1"><title>'+escapeHtml(x.name)+' · '+escapeHtml(x.address)+' · '+x.count+'건</title></circle>';});
   $('map').innerHTML=h+'</svg>';
   var ks=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]});
   $('tb').innerHTML='<tr><th>시도</th><th>당첨 기록</th><th>비율</th></tr>'+ks.map(function(k){return '<tr><td>'+k+'</td><td>'+tot[k]+'건</td><td>'+(tot[k]/sum*100).toFixed(1)+'%</td></tr>'}).join('');
@@ -96,7 +99,7 @@ function draw(){
   var allCounts={};D.filter(function(x){return Number(x.rank||1)===selectedRank&&!x.online}).forEach(function(x){var key=x.name+'|'+x.address;allCounts[key]=(allCounts[key]||0)+1;});
   var list=Object.keys(grouped).map(function(k){var x=grouped[k];x.roundCount=Object.keys(x.rounds).length;x.allWins=allCounts[k]||x.wins;return x;}).sort(function(a,b){return b.wins-a.wins||a.name.localeCompare(b.name,'ko')});
   $('storeHeading').textContent='실제 '+selectedRank+'등 배출 판매점';$('stores').innerHTML=list.length?list.map(function(x){var modes=Object.keys(x.mode).map(function(k){return escapeHtml(k)+' '+x.mode[k]+'건'}).join(' · ');var hasPoint=x.lat!==null&&x.lng!==null&&Number.isFinite(x.lat)&&Number.isFinite(x.lng),query=encodeURIComponent(hasPoint?x.lat+','+x.lng:x.name+' '+x.address);return '<article style="padding:11px 0;border-bottom:1px solid var(--grid)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">'+escapeHtml(x.name)+'</b>'+(x.allWins>=3?'<span style="background:#fff0cf;color:#8a5200;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:700">반복 배출 · 누적 '+x.allWins+'건 기록</span>':'')+'<span style="margin-left:auto;font-weight:700">'+x.wins+'건 기록</span></div><div style="margin-top:3px">'+escapeHtml(x.address)+'</div><div style="color:var(--muted);margin-top:2px">'+escapeHtml(modes)+' · '+x.roundCount+'개 회차</div>'+(hasPoint?'<div style="color:var(--muted);margin-top:2px;font-size:11px">위도 '+x.lat.toFixed(6)+' · 경도 '+x.lng.toFixed(6)+'</div>':'<div style="color:var(--muted);margin-top:2px;font-size:11px">좌표 정보 없음</div>')+'<a class="btn" style="margin-top:7px;min-height:34px;padding:5px 9px;font-size:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">지도에서 위치 검색</a></article>'}).join(''):'선택한 구간의 상세 판매점 자료가 아직 없어요. GitHub Actions에서 판매점 데이터 업데이트를 실행하면 상호와 주소가 채워집니다.';
-  $('foot').textContent='시도별 표시는 시도 대표 위치예요. 좌표가 확인된 개별 판매점은 실제 위도·경도로 지도 검색을 연결합니다. 반복 배출 표시는 누적 당첨 기록이 3건 이상인 판매점이라는 기록 기준이며, 미래 당첨 가능성을 뜻하지 않아요. 출처: '+HISTORY_SOURCE+'. 전체 '+rs.length+'회분('+rs[rs.length-1]+'~'+rs[0]+'회) 지역 집계.';
+  $('foot').textContent='큰 표시는 시도 대표 위치, 작은 점은 공식 좌표가 확인된 개별 판매점 위치예요. 반복 배출 표시는 누적 당첨 기록이 3건 이상인 판매점이라는 기록 기준이며, 미래 당첨 가능성을 뜻하지 않아요. 출처: '+HISTORY_SOURCE+'. 전체 '+rs.length+'회분('+rs[rs.length-1]+'~'+rs[0]+'회) 지역 집계.';
 }
 function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
