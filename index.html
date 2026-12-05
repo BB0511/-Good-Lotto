@@ -159,8 +159,10 @@ input[type=number]{width:100%}
 .kk-envelope-front:after{content:'';position:absolute;inset:9px;border:1px solid rgba(255,224,157,.65);border-radius:7px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
 .kk-envelope-flap{position:absolute;z-index:4;top:18px;left:0;right:0;height:58%;transform-origin:top center;transform:rotateX(0);transition:transform 1.45s cubic-bezier(.3,.05,.2,1);background:linear-gradient(145deg,#c34a4c,#8b1d32 65%,#641526);clip-path:polygon(0 0,100% 0,50% 100%);border-top:2px solid #f1d18a;backface-visibility:hidden}
 .kk-envelope-seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:3px double #f5d995;background:radial-gradient(circle,#f8e5ae,#b77b2e);color:#6a2b20;font:900 23px Georgia,serif;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:opacity .4s,transform .5s}
-.kk-letter-shell.is-opening .kk-letter-paper,.kk-letter-shell.is-open .kk-letter-paper{transform:translateY(-24px) scale(1)}
-.kk-letter-shell.is-opening .kk-envelope-flap,.kk-letter-shell.is-open .kk-envelope-flap{transform:rotateX(180deg)}
+@keyframes kk-letter-paper-rise{0%{transform:translateY(82px) scale(.92)}100%{transform:translateY(-24px) scale(1)}}
+@keyframes kk-envelope-flap-open{0%{transform:rotateX(0deg)}100%{transform:rotateX(180deg)}}
+.kk-letter-shell.is-opening .kk-letter-paper,.kk-letter-shell.is-open .kk-letter-paper{animation:kk-letter-paper-rise 2.35s cubic-bezier(.2,.72,.18,1) forwards}
+.kk-letter-shell.is-opening .kk-envelope-flap,.kk-letter-shell.is-open .kk-envelope-flap{animation:kk-envelope-flap-open 1.55s cubic-bezier(.3,.05,.2,1) forwards;transform-style:preserve-3d}
 .kk-letter-shell.is-opening .kk-envelope-seal,.kk-letter-shell.is-open .kk-envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
 .kk-letter-open-button{border:1px solid #f2d18a;border-radius:999px;background:linear-gradient(90deg,#b77b2e,#f1d28b,#b77b2e);color:#24170d;font-weight:900;padding:13px 27px;box-shadow:0 5px 18px rgba(0,0,0,.28)}
 .kk-celebration-card{position:relative;z-index:2;width:min(100%,460px);max-height:88vh;overflow-y:auto;padding:34px 24px 28px;border:2px solid rgba(244,208,124,.85);border-radius:28px;text-align:center;color:#fff8e8;background:linear-gradient(150deg,#321a24,#15182a 68%,#302014);box-shadow:0 24px 90px rgba(0,0,0,.55),inset 0 0 32px rgba(244,208,124,.13);animation:kk-letter-result-in .85s ease-out}
@@ -890,7 +892,7 @@ useEffect(()=>{
     playRankFanfare(celebration?.rank||5);
     if(celebration?.seenKey){try{localStorage.setItem(celebration.seenKey,'1');}catch{/* 저장소가 차단되어도 결과 공개는 계속합니다. */}}
     setLetterPhase('revealed');
-  },2600);
+  },3400);
   return ()=>clearTimeout(timer);
 },[letterPhase,celebration?.rank,celebration?.seenKey]);
 function playRankFanfare(rank){
