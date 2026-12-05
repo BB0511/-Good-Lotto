@@ -76,7 +76,7 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run(max_rounds=60, delay=0.35, fetcher=fetch_round):
+def run(max_rounds=1000, delay=0.35, fetcher=fetch_round):
     snapshot = load_json(SNAPSHOT, {})
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("aggregate"), dict):
         raise RuntimeError("stores_snapshot.json의 aggregate가 없어 좌표 수집을 중단합니다.")
@@ -86,10 +86,12 @@ def run(max_rounds=60, delay=0.35, fetcher=fetch_round):
     geo = load_json(OUT, {"schemaVersion": 1, "source": BASE, "rounds": {}})
     cache = geo.get("rounds") if isinstance(geo.get("rounds"), dict) else {}
     latest = max(rounds)
-    # Always refresh the newest four rounds; then backfill missing historical rounds in small batches.
+    # Refresh all published rounds so the first-prize shop directory and coordinates are complete.
+    # Newest rounds are fetched first; any existing cache is retained if a request fails.
     priority = list(range(max(262, latest - 3), latest + 1))
     missing = [r for r in rounds if str(r) not in cache and r not in priority]
-    targets = list(dict.fromkeys(priority + missing))[:max_rounds]
+    stale = [r for r in rounds if str(r) in cache and r not in priority]
+    targets = list(dict.fromkeys(priority + missing + stale))[:max_rounds]
     fetched, errors = 0, []
     for i, r in enumerate(targets):
         try:
@@ -135,7 +137,7 @@ def run(max_rounds=60, delay=0.35, fetcher=fetch_round):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-rounds", type=int, default=60)
+    parser.add_argument("--max-rounds", type=int, default=1000)
     parser.add_argument("--delay", type=float, default=0.35)
     args = parser.parse_args()
     run(max_rounds=max(1, args.max_rounds), delay=max(0, args.delay))
