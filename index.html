@@ -1046,8 +1046,8 @@ const storeRanking=useMemo(()=>{
     if(round>0)q.rounds.add(round);
   });
   const rows=[...map.values()].map(q=>{
-    const rank1=storeMeta.coverageComplete&&q.period1Complete?q.period1:null;
-    const rank2=storeMeta.coverageComplete&&q.period2Complete?q.period2:null;
+    const rank1=q.period1Complete?q.period1:null;
+    const rank2=q.period2Complete?q.period2:null;
     const score=rank1==null||rank2==null?null:rank1*5+rank2;
     const period1=q.period1Complete?q.period1:null,period2=q.period2Complete?q.period2:null;
     return {...q,rank1,rank2,score,period1,period2,periodMismatch1:storeMeta.coverageComplete&&period1!=null&&rank1!=null&&period1!==rank1,periodMismatch2:storeMeta.coverageComplete&&period2!=null&&rank2!=null&&period2!==rank2,rounds:[...q.rounds],roundCount:q.rounds.size};
@@ -1195,12 +1195,21 @@ const regionData=regionSnapshot?.aggregate&&typeof regionSnapshot.aggregate==='o
 // The legacy crawler supplies 1st-prize shop rows across the full history.
 // The verified official snapshot adds 2nd-prize rows only where its coverage exists (262–838).
 const firstRows=Array.isArray(legacyRows)?legacyRows.map(x=>({...x,rank:1,winCount:Number(x.winCount)||1,online:!!x.online})):[]; 
-const secondRows=Array.isArray(official?.details)?official.details.filter(x=>Number(x.rank)===2&&!x.online&&['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'].includes(x.sido)&&String(x.address||'').length>=6):[];
-const combined=[...firstRows,...secondRows];
-const seen=new Set();const merged=combined.filter(x=>{const key=[x.round,x.rank,x.storeId||'',String(x.name||'').trim(),String(x.address||'').trim()].join('|');if(seen.has(key))return false;seen.add(key);return true;});
-setStoreDetails(officialComplete?official.details:merged);
-setStoreAgg(officialComplete?official.aggregate:(regionData&&typeof regionData==='object'?regionData:{}));
-setStoreMeta(official?{lastAttemptAt:official.lastAttemptAt||null,fetchedRounds:official.completedRounds||[],coverageComplete:!!official.coverageComplete,coverageMissingCount:official.coverageMissingCount||0,latestRound:official.latestRound||null}: {});
+const officialRows=Array.isArray(official?.details)?official.details.filter(x=>[1,2].includes(Number(x.rank))).map(x=>({...x,rank:Number(x.rank),winCount:Number(x.winCount)||1,online:!!x.online})):[];
+// Display every verified official round immediately while the historical backfill continues.
+// Legacy first-prize rows fill earlier rounds not yet covered by the official collector.
+const combined=[...officialRows,...firstRows];
+const seenIds=new Set(),seenAliases=new Set();
+const merged=combined.filter(x=>{
+ const round=Number(x.round)||0,rank=Number(x.rank)||1,name=norm(x.name),address=norm(x.address);
+ const id=x.storeId?[`id`,round,rank,String(x.storeId)].join('|'):null;
+ const alias=[`alias`,round,rank,name,address].join('|');
+ if((id&&seenIds.has(id))||seenAliases.has(alias))return false;
+ if(id)seenIds.add(id);seenAliases.add(alias);return true;
+});
+setStoreDetails(merged);
+setStoreAgg(official?.aggregate&&typeof official.aggregate==='object'?official.aggregate:(regionData&&typeof regionData==='object'?regionData:{}));
+setStoreMeta(official?{lastAttemptAt:official.lastAttemptAt||null,fetchedRounds:official.completedRounds||[],coverageComplete:!!official.coverageComplete,coverageMissingCount:official.coverageMissingCount||0,coverageStartRound:official.coverageStartRound||null,coverageEndRound:official.coverageEndRound||null,latestRound:official.latestRound||null}: {});
 }});return()=>{live=false;};},[]);
 useEffect(()=>()=>{cancel.current=true;},[]);
 useEffect(()=>{
@@ -1453,13 +1462,13 @@ function renderStores(){
 const query=storeQuery.trim().toLocaleLowerCase('ko-KR');
 const rows=storeRanking.filter(x=>x.score!==null&&x.rank<=100).map(x=>({...x,position:x.rank})).filter(x=>(storeRegionFilter==='전체'||x.region===storeRegionFilter)&&(!query||`${x.name} ${x.address}`.toLocaleLowerCase('ko-KR').includes(query))).slice(0,100);
 return <div className="space-y-5">
-<section className="card p-5 md:p-7"><div className="flex flex-wrap items-center justify-between gap-3 mb-3"><Title icon={MapPin} title="전국 명당 TOP 100"/><span className="note">1등 게임×5 + 2등 게임×1</span></div>
-<p className="note mb-4">실제 판매점의 누적 1·2등 배출 이력을 점수로 환산한 참고 순위예요. 과거 기록은 미래 당첨 확률을 높여주지 않아요.</p>
+<section className="card p-5 md:p-7"><div className="flex flex-wrap items-center justify-between gap-3 mb-3"><Title icon={MapPin} title="공식 이력 기준 명당 TOP 100"/><span className="note">1등 게임×5 + 2등 게임×1</span></div>
+<p className="note mb-4">동행복권 공식 조회에서 확인된 회차의 1·2등 배출 이력만 점수로 환산한 참고 순위예요. 현재 {storeMeta.coverageStartRound?fmt(storeMeta.coverageStartRound):'—'}~{storeMeta.coverageEndRound?fmt(storeMeta.coverageEndRound):'—'}회 자료를 반영 중이며, 전체 역대 순위가 아닙니다. 과거 기록은 미래 당첨 확률을 높여주지 않아요.</p>
 <div className="grid sm:grid-cols-[minmax(0,1fr)_170px] gap-2 mb-3"><label className="sr-only" htmlFor="store-search">판매점 이름 또는 주소 검색</label><input id="store-search" className="field" value={storeQuery} onChange={e=>setStoreQuery(e.target.value)} placeholder="판매점 이름 또는 주소 검색"/><label className="sr-only" htmlFor="store-region">지역 선택</label><select id="store-region" className="field" value={storeRegionFilter} onChange={e=>setStoreRegionFilter(e.target.value)}>{storeRegions.map(r=><option key={r} value={r}>{r}</option>)}</select></div>
 <div className="flex flex-wrap gap-2 mb-4">{[['score','종합 순위'],['first','1등 횟수'],['second','2등 횟수']].map(([v,label])=><button type="button" key={v} onClick={()=>setStoreOrder(v)} className={`btn text-xs ${storeOrder===v?'btn-primary':''}`} aria-pressed={storeOrder===v}>{label}</button>)}</div>
 {rows.length?<><div className="divide-y line">{rows.map(x=><article key={`${x.name}|${x.address}`} className="py-3 flex items-start gap-3"><b className="w-7 shrink-0 text-sm muted tabular-nums">{x.position}</b><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><b className="text-sm">{x.name}</b>{x.rounds.includes(Number(current))&&<span className="text-amber-500 text-xs" title={`${fmt(current)}회 당첨 판매점`}>★ 명당 당첨점</span>}</div><p className="note mt-1">{x.region} · {x.address||'주소 정보 없음'}</p><p className="note mt-1">1등 {x.rank1==null?'집계 미확인':`${fmt(x.rank1)}게임`} · 2등 {x.rank2==null?'집계 미확인':`${fmt(x.rank2)}게임`} · 배출 회차 {fmt(x.roundCount)}회</p>{(x.periodMismatch1||x.periodMismatch2)&&<p className="note error mt-1">제공 누적값과 회차별 합산값이 달라 원본 확인이 필요해요.</p>}</div><div className="text-right shrink-0"><b className="brand-text text-sm tabular-nums">{x.score==null?'집계중':`${fmt(x.score)}점`}</b>{x.nationalRank&&<p className="note mt-1">제공 순위 {fmt(x.nationalRank)}위{x.nationalRankTied?' (공동)':''}</p>}</div></article>)}</div><p className="note mt-3">{fmt(storeRanking.filter(x=>x.score!==null).length)}개 집계 가능 판매점 중 {fmt(rows.length)}개 표시 · 검색 결과는 최대 100곳까지 보여요.</p></>:<div className="soft rounded-xl p-5"><p className="font-semibold text-sm mb-2">아직 판매점 순위 데이터가 없어요.</p><p className="note">전국 명당 순위 자료가 아직 연결되지 않았어요. 공식 판매점 기본 목록과 회차별 당첨 이력을 결합하고 검증하는 작업이 진행 중이에요.</p></div>}
 </section>
-<section className="card p-5 md:p-6"><Title title="집계 기준과 데이터 출처"/><p className="note mt-3">종합 점수 = 누적 1등 배출 게임 수×5 + 누적 2등 배출 게임 수×1. 배출 회차 수와 당첨 게임 수는 별도로 구분해요. 온라인 구매는 실제 오프라인 매장이 아니므로 순위와 지도에서 제외해요.</p><p className="note mt-2">자료 출처: 전국 판매점 기본 목록은 기획예산처 공개자료를 사용하며, 당첨 판매점 이력은 {storeMeta.coverageComplete?'동행복권 공식 조회 자료를 사용해요.':'동행복권 공식 조회 자료를 수집 중이에요.'} 공식 당첨 확인은 동행복권 발표를 기준으로 해주세요.</p><p className="note mt-2">명당 순위는 과거 배출 기록의 정렬일 뿐, 판매점별 당첨 확률이나 미래 당첨 가능성을 나타내지 않아요.</p><p className="note mt-2">수집 상태: {storeMeta.lastAttemptAt?`마지막 데이터 반영 ${new Date(storeMeta.lastAttemptAt).toLocaleString('ko-KR')} · 공개 확인 ${fmt((storeMeta.fetchedRounds||[]).length)}회분 · ${storeMeta.coverageComplete?'전체 수집 범위 확인':'미확정/미수집 '+fmt(storeMeta.coverageMissingCount||0)+'회'}`:'당첨 판매점 이력의 자동 수집 기록이 없어요.'} · 최신 기준 {storeMeta.latestRound?`${fmt(storeMeta.latestRound)}회`:'미확인'}</p><p className="note mt-2"><a className="brand-text underline" href="https://www.data.go.kr/data/15086355/fileData.do?recommendDataYn=Y" target="_blank" rel="noopener noreferrer">기획예산처 공식 판매점 자료 보기</a></p></section>
+<section className="card p-5 md:p-6"><Title title="집계 기준과 데이터 출처"/><p className="note mt-3">종합 점수 = 수집 완료 회차 내 1등 배출 게임 수×5 + 2등 배출 게임 수×1. 수집 범위 밖의 기록은 아직 반영되지 않아요. 배출 회차 수와 당첨 게임 수는 별도로 구분해요. 온라인 구매는 실제 오프라인 매장이 아니므로 순위와 지도에서 제외해요.</p><p className="note mt-2">자료 출처: 전국 판매점 기본 목록은 기획예산처 공개자료를 사용하며, 당첨 판매점 이력은 {storeMeta.coverageComplete?'동행복권 공식 조회 자료를 사용해요.':'동행복권 공식 조회 자료를 수집 중이에요.'} 공식 당첨 확인은 동행복권 발표를 기준으로 해주세요.</p><p className="note mt-2">명당 순위는 과거 배출 기록의 정렬일 뿐, 판매점별 당첨 확률이나 미래 당첨 가능성을 나타내지 않아요.</p><p className="note mt-2">수집 상태: {storeMeta.lastAttemptAt?`마지막 데이터 반영 ${new Date(storeMeta.lastAttemptAt).toLocaleString('ko-KR')} · 공개 확인 ${fmt((storeMeta.fetchedRounds||[]).length)}회분 · ${storeMeta.coverageComplete?'전체 수집 범위 확인':'미확정/미수집 '+fmt(storeMeta.coverageMissingCount||0)+'회'}`:'당첨 판매점 이력의 자동 수집 기록이 없어요.'} · 최신 기준 {storeMeta.latestRound?`${fmt(storeMeta.latestRound)}회`:'미확인'}</p><p className="note mt-2"><a className="brand-text underline" href="https://www.data.go.kr/data/15086355/fileData.do?recommendDataYn=Y" target="_blank" rel="noopener noreferrer">기획예산처 공식 판매점 자료 보기</a></p></section>
 </div>;
 }
 
