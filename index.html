@@ -1232,14 +1232,22 @@ const firstRows=Array.isArray(legacyRows)?legacyRows.map(x=>({...x,rank:1,winCou
 const officialRows=Array.isArray(official?.details)?official.details.filter(x=>[1,2].includes(Number(x.rank))).map(x=>({...x,rank:Number(x.rank),winCount:Number(x.winCount)||1,online:!!x.online})):[];
 // Display every verified official round immediately while the historical backfill continues.
 // Legacy first-prize rows fill earlier rounds not yet covered by the official collector.
-const combined=[...officialRows,...firstRows];
-const seenIds=new Set(),seenAliases=new Set();
-const merged=combined.filter(x=>{
- const round=Number(x.round)||0,rank=Number(x.rank)||1,name=norm(x.name),address=norm(x.address);
- const id=x.storeId?[`id`,round,rank,String(x.storeId)].join('|'):null;
- const alias=[`alias`,round,rank,name,address].join('|');
- if((id&&seenIds.has(id))||seenAliases.has(alias))return false;
- if(id)seenIds.add(id);seenAliases.add(alias);return true;
+// Keep every official row: repeated rows for the same shop/round/rank can represent
+// multiple winning tickets and must contribute to the store's game count.
+const merged=[...officialRows];
+const officialAliases=new Set(officialRows.map(x=>[
+ Number(x.round)||0,Number(x.rank)||1,
+ String(x.name||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('ko-KR'),
+ String(x.address||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('ko-KR')
+].join('|')));
+// Legacy rows only fill gaps; never double-count a shop already present in official data.
+firstRows.forEach(x=>{
+ const alias=[
+  Number(x.round)||0,1,
+  String(x.name||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('ko-KR'),
+  String(x.address||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('ko-KR')
+ ].join('|');
+ if(!officialAliases.has(alias))merged.push(x);
 });
 setStoreDetails(merged);
 setStoreAgg(official?.aggregate&&typeof official.aggregate==='object'?official.aggregate:(regionData&&typeof regionData==='object'?regionData:{}));
