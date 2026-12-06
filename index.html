@@ -1038,6 +1038,7 @@ function openWinningLetter(){
 const navHistory=useRef([]);
 const [storeDetails,setStoreDetails]=useState([]),[storeAgg,setStoreAgg]=useState({}),[storeMeta,setStoreMeta]=useState({}),[selectedRegion,setSelectedRegion]=useState(''),[selectedShop,setSelectedShop]=useState(null);
 const [storeQuery,setStoreQuery]=useState(''),[storeOrder,setStoreOrder]=useState('score'),[storeRegionFilter,setStoreRegionFilter]=useState('전체');
+const [hallMapShop,setHallMapShop]=useState(null);
 const [compareText,setCompareText]=useState(''),[comparison,setComparison]=useState(null),[compareError,setCompareError]=useState(''),[compareRange,setCompareRange]=useState('all'),[modal,setModal]=useState(null);
 const [pickStrategy,setPickStrategy]=useState('mix'),[condition,setCondition]=useState(DEFAULT_CONDITION),[strategyError,setStrategyError]=useState(''),[strategyName,setStrategyName]=useState('');
 const [recordRound,setRecordRound]=useState(''),[recordNums,setRecordNums]=useState(''),[recordMemo,setRecordMemo]=useState(''),[recordError,setRecordError]=useState(''),[filter,setFilter]=useState('all'),[recordOrder,setRecordOrder]=useState('round');
@@ -1503,7 +1504,7 @@ return <div className="space-y-5 min-w-0">
 function renderStores(){
 const query=storeQuery.trim().toLocaleLowerCase('ko-KR');
 const latestRound=Number(storeMeta.latestRound)||Math.max(...storeDetails.filter(x=>x.source==='dhlottery_official').map(x=>Number(x.round)||0),0);
-const normStore=v=>String(v||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('ko-KR');
+const normStore=v=>String(v||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('ko-KR');
 const latestWinners=new Map();
 storeDetails.filter(x=>x.source==='dhlottery_official'&&!x.online&&Number(x.round)===latestRound&&(Number(x.rank)===1||Number(x.rank)===2)).forEach(x=>{
 const key=normStore(x.name)+'|'+normStore(x.address);
