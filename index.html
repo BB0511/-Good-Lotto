@@ -476,18 +476,23 @@ function parseLottoQr(raw){
 const text=String(raw||'').trim();
 if(!text)throw Error('QR 주소를 읽지 못했어요. 다시 스캔해 주세요.');
 let value=text;
-if(/^(?:https?:\/\/|\/\/|qr\.dhlottery\.co\.kr\/)/i.test(text)){
+// 동행복권 실물 로또 QR은 모바일 주소(/qr.do?method=winQr&v=...)를 사용합니다.
+// 구형 QR 주소와 URL이 아닌 순수 v 데이터도 함께 허용합니다.
+if(/^(?:https?:\/\/|\/\/|(?:m\.|qr\.)?dhlottery\.co\.kr\/)/i.test(text)){
   let u;
   try{u=new URL(text.startsWith('//')?'https:'+text:/^https?:\/\//i.test(text)?text:'https://'+text);}
   catch{throw Error('QR 주소 형식이 올바르지 않아요.');}
-  if(u.protocol!=='https:'||u.hostname.toLowerCase()!=='qr.dhlottery.co.kr'||u.pathname!=='/')throw Error('동행복권 공식 QR 주소만 확인할 수 있어요.');
+  const host=u.hostname.toLowerCase();
+  const officialHost=['m.dhlottery.co.kr','qr.dhlottery.co.kr'].includes(host);
+  const officialPath=(host==='m.dhlottery.co.kr'&&u.pathname==='/qr.do'&&(!u.searchParams.get('method')||u.searchParams.get('method')==='winQr'))||(host==='qr.dhlottery.co.kr'&&u.pathname==='/');
+  if(u.protocol!=='https:'||!officialHost||!officialPath)throw Error('동행복권 공식 로또 QR 주소가 아니에요.');
   value=u.searchParams.get('v')||'';
 }else if(/[?&]v=/i.test(text)){
-  throw Error('QR 주소는 동행복권 공식 전체 주소 형식이어야 해요.');
+  throw Error('QR 주소 형식이 올바르지 않아요. 동행복권 QR 전체 주소를 입력해 주세요.');
 }
 value=String(value||text).replace(/\s/g,'');
 const head=value.match(/^(\d{4})/);
-if(!head)throw Error('동행복권 로또 QR 형식이 아니에요.');
+if(!head)throw Error('QR에서 회차 정보를 찾지 못했어요. 동행복권 로또6/45 용지의 QR인지 확인해 주세요.');
 const round=Number(head[1]);let rest=value.slice(4),games=[];
 while(rest.length>=13&&games.length<5&&/^[qms]/i.test(rest)){
 const mode=rest[0].toLowerCase(),digits=rest.slice(1,13);
@@ -496,7 +501,7 @@ const nums=digits.match(/\d{2}/g).map(Number);
 if(nums.some(n=>n<1||n>45)||new Set(nums).size!==6)throw Error('QR 안의 번호가 올바르지 않아요.');
 games.push({mode,nums:nums.sort((a,b)=>a-b)});rest=rest.slice(13);
 }
-if(!games.length)throw Error('QR에서 게임 번호를 찾지 못했어요. 동행복권 로또 용지의 QR인지 확인해 주세요.');
+if(!games.length)throw Error('QR에서 게임 번호를 찾지 못했어요. QR의 종류와 초점을 확인해 주세요.');
 return {round,games,raw:text};
 }
 function rankName(rank){return rank?`${rank}등`:'미당첨';}
