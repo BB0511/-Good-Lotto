@@ -979,6 +979,32 @@ async function handleLogout(){
   if(error)setAuthMessage('로그아웃에 실패했어요.');
   setAuthBusy(false);
 }
+async function handleSaveHallNickname(){
+  const value=hallNickname.trim();
+  if(!/^[가-힣A-Za-z0-9_]{2,12}$/.test(value)){
+    setHallSyncMessage('닉네임은 한글·영문·숫자·밑줄 2~12자로 입력해 주세요.');
+    return;
+  }
+  if(!supabaseClient||!authSession?.user?.id)return;
+  setAuthBusy(true);setHallSyncMessage('닉네임 저장 중…');
+  try{
+    const changes={data:{...(authSession.user.user_metadata||{}),nickname:value}};
+    if(!authSession.user.is_anonymous)changes.email=await nicknameLoginEmail(value);
+    const {data,error}=await supabaseClient.auth.updateUser(changes);
+    if(error)throw error;
+    const {data:sessionData}=await supabaseClient.auth.getSession();
+    const nextSession=sessionData?.session||authSession;
+    if(data?.user)nextSession.user=data.user;
+    setAuthSession(nextSession);
+    try{localStorage.setItem('kk-hall-nickname',value);}catch{}
+    setHallNickname(value);setHallNicknameSaved(value);
+    setHallSyncMessage('닉네임을 저장했어요. 다음 로그인부터 새 닉네임을 사용하세요.');
+  }catch(error){
+    console.error('닉네임 변경 실패:',error);
+    setHallSyncMessage('닉네임 저장 실패: '+(error?.message||'인증 설정을 확인해 주세요.'));
+  }finally{setAuthBusy(false);}
+}
+
 
 const [data,setData,dataFail,dataBlocked]=useStored('kk-repair-data',INITIAL_DATA,v=>({...validateData(v),...INITIAL_DATA}));
 const [records,setRecords,recordFail,recordsBlocked]=useStored('kk-repair-records',[],v=>{if(!Array.isArray(v)||!v.every(validRecord))throw Error('저장 번호 기록 형식 오류');return v.map(r=>({...r,id:r.id||uid()}));},['kk-records-v2']);
@@ -1630,7 +1656,7 @@ return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 <div className="hall-bottom-inscription">IN HONOUR OF EXCELLENCE · KIKKI LOTTO</div>
 </section>
 
-<section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">내 명예의 전당 닉네임</h3>{authSession?<><label className="note block mb-2" htmlFor="hall-nickname">공개할 닉네임 (2~12자)</label><div className="flex gap-2"><input id="hall-nickname" className="field min-w-0 flex-1" maxLength={12} value={hallNickname} onChange={e=>setHallNickname(e.target.value)} placeholder="닉네임 입력"/><button type="button" className="btn btn-primary text-xs" onClick={()=>{const value=hallNickname.trim();if(!/^[가-힣A-Za-z0-9_]{2,12}$/.test(value)){setHallSyncMessage('닉네임은 한글·영문·숫자·밑줄 2~12자로 입력해 주세요.');return;}try{localStorage.setItem('kk-hall-nickname',value);}catch{}setHallNickname(value);setHallNicknameSaved(value);setHallSyncMessage('닉네임 저장 중…');}}>닉네임 저장</button></div><p className="note mt-2">{hallSyncMessage||'내가 정한 닉네임이에요. 변경 후 저장하면 명예의 전당에도 반영돼요.'}</p></>:<><p className="note mb-3">닉네임과 숫자 6자리 비밀번호를 등록하면 다른 기기에서도 로그인할 수 있어요.</p><button type="button" className="btn btn-primary text-xs" disabled={authBusy} onClick={()=>{setAuthMode('signup');setShowSignup(true);}}>계정 만들기</button></>}</section>
+<section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">내 명예의 전당 닉네임</h3>{authSession?<><label className="note block mb-2" htmlFor="hall-nickname">공개할 닉네임 (2~12자)</label><div className="flex gap-2"><input id="hall-nickname" className="field min-w-0 flex-1" maxLength={12} value={hallNickname} onChange={e=>setHallNickname(e.target.value)} placeholder="닉네임 입력"/><button type="button" className="btn btn-primary text-xs" disabled={authBusy} onClick={handleSaveHallNickname}>닉네임 저장</button></div><p className="note mt-2">{hallSyncMessage||'내가 정한 닉네임이에요. 변경 후 저장하면 명예의 전당에도 반영돼요.'}</p></>:<><p className="note mb-3">닉네임과 숫자 6자리 비밀번호를 등록하면 다른 기기에서도 로그인할 수 있어요.</p><button type="button" className="btn btn-primary text-xs" disabled={authBusy} onClick={()=>{setAuthMode('signup');setShowSignup(true);}}>계정 만들기</button></>}</section>
 <section className="card p-4 sm:p-5"><h3 className="font-bold text-sm mb-3">명예의 전당 기록 기준</h3><ul className="space-y-2 note"><li>• 1등부터 5등까지 등수별로 닉네임을 표시해요.</li><li>• 같은 닉네임이 같은 등수에 여러 번 당첨되면 이름은 한 번만 표시하고 당첨 횟수만큼 메달을 나란히 표시해요.</li><li>• 실제 저장 번호를 회차별 당첨번호와 대조해 1~5등만 자동 등록해요.</li><li>• 가입할 때 설정한 닉네임 전체가 명예의 전당에 공개돼요.</li></ul></section>
 </div>;
 }
