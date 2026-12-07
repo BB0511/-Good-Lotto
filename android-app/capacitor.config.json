@@ -1,0 +1,19 @@
+{
+  "appId": "com.kikki.pick",
+  "appName": "끼끼의 픽",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#f6f8fb",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#f6f8fb"
+    }
+  }
+}
