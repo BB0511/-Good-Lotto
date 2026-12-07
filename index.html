@@ -1560,7 +1560,7 @@ function renderHall(){
 const podium=[{rank:4,roman:'IV',tone:'hall-four',height:112},{rank:2,roman:'II',tone:'hall-two',height:166},{rank:1,roman:'I',tone:'hall-one',height:218},{rank:3,roman:'III',tone:'hall-three',height:150},{rank:5,roman:'V',tone:'hall-five',height:96}];
 const hallWinnersByRank={1:[],2:[],3:[],4:[],5:[]};
 hallWinners.forEach(row=>{const rank=Number(row.rank);if(hallWinnersByRank[rank])hallWinnersByRank[rank].push({nickname:row.nickname,count:Number(row.win_count)||1,rounds:Array.isArray(row.rounds)?row.rounds:[]});});
-const maskNickname=value=>{const chars=[...String(value||'')];return chars.length<=2?(chars[0]||'')+'*':chars[0]+'•'.repeat(chars.length-2)+chars[chars.length-1];};
+
 const medalForRank={1:'🥇',2:'🥈',3:'🥉',4:'🏅',5:'🏅'};
 function groupedWinners(rank){
 const grouped=new Map();
@@ -1586,7 +1586,7 @@ return <div key={item.rank} className={"hall-place hall-place-"+item.rank}>
 <div className="hall-rosette"><span>{item.roman}</span></div>
 <b>{item.rank}등</b>
 {winners.length?winners.map(winner=><div className="hall-winner-entry" key={winner.nickname}>
-<span className="hall-winner-name">{maskNickname(winner.nickname)}</span>
+<span className="hall-winner-name">{winner.nickname}</span>
 <span className="hall-winner-medals" role="img" aria-label={`${winner.count}회 당첨`}>{Array.from({length:Math.min(winner.count,5)},(_,i)=><span key={i}>{medalForRank[item.rank]}</span>)}{winner.count>5&&<span className="text-xs">+{winner.count-5}</span>}</span>
 </div>):<span className="hall-winner-name">당첨자 기록 대기</span>}
 </div>
