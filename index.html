@@ -485,7 +485,7 @@ if(/^(?:https?:\/\/|\/\/|(?:m\.|qr\.)?dhlottery\.co\.kr\/)/i.test(text)){
   const host=u.hostname.toLowerCase();
   const officialHost=['m.dhlottery.co.kr','qr.dhlottery.co.kr'].includes(host);
   const officialPath=(host==='m.dhlottery.co.kr'&&u.pathname==='/qr.do'&&(!u.searchParams.get('method')||u.searchParams.get('method')==='winQr'))||(host==='qr.dhlottery.co.kr'&&u.pathname==='/');
-  if(u.protocol!=='https:'||!officialHost||!officialPath)throw Error('동행복권 공식 로또 QR 주소가 아니에요.');
+  if(!['https:','http:'].includes(u.protocol)||!officialHost||!officialPath)throw Error('동행복권 공식 로또 QR 주소가 아니에요.');
   value=u.searchParams.get('v')||'';
 }else if(/[?&]v=/i.test(text)){
   throw Error('QR 주소 형식이 올바르지 않아요. 동행복권 QR 전체 주소를 입력해 주세요.');
