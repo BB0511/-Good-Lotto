@@ -63,6 +63,9 @@ jobs:
           set -euo pipefail
           echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-key.jks
           test -s app/upload-key.jks || { echo "::error::Decoded keystore is empty"; exit 1; }
+          echo "Decoded keystore SHA-256:"
+          sha256sum app/upload-key.jks
+          echo "Key alias configured: $KEY_ALIAS"
           keytool -list -keystore app/upload-key.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null || {
             echo "::error::Keystore password, decoded keystore, or key alias is invalid"
             exit 1
