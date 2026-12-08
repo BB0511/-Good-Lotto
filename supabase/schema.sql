@@ -170,3 +170,24 @@ grant execute on function public.get_kikki_hall() to anon,authenticated;
 
 -- Only these RPCs expose data: a user can submit their own tickets, and the
 -- public Hall of Fame returns nickname + verified rank/count, never account IDs.
+
+
+-- Authenticated users may delete only their own account. Foreign-key cascades
+-- remove user_app_data, kikki_profiles, and kikki_hall_wins for this user.
+create or replace function public.delete_my_kikki_account()
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_user uuid := auth.uid();
+begin
+  if v_user is null then
+    raise exception '로그인이 필요합니다.';
+  end if;
+  delete from auth.users where id = v_user;
+end;
+$$;
+revoke all on function public.delete_my_kikki_account() from public, anon;
+grant execute on function public.delete_my_kikki_account() to authenticated;
