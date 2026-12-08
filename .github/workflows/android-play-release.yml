@@ -24,12 +24,10 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: |
           test -n "$KEYSTORE_BASE64" || { echo "::error::ANDROID_UPLOAD_KEYSTORE_BASE64 secret is missing"; exit 1; }
           test -n "$STORE_PASSWORD" || { echo "::error::ANDROID_UPLOAD_STORE_PASSWORD secret is missing"; exit 1; }
           test -n "$KEY_ALIAS" || { echo "::error::ANDROID_UPLOAD_KEY_ALIAS secret is missing"; exit 1; }
-          test -n "$KEY_PASSWORD" || { echo "::error::ANDROID_UPLOAD_KEY_PASSWORD secret is missing"; exit 1; }
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -54,12 +52,16 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
           VERSION_NAME: ${{ inputs.version_name }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
           set -euo pipefail
           echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-key.jks
+          test -s app/upload-key.jks || { echo "::error::Decoded keystore is empty"; exit 1; }
+          keytool -list -keystore app/upload-key.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null || {
+            echo "::error::Keystore password, decoded keystore, or key alias is invalid"
+            exit 1
+          }
           python3 - <<'PY'
           from pathlib import Path
           import os, re
@@ -71,20 +73,20 @@ jobs:
                       storeFile file("upload-key.jks")
                       storePassword System.getenv("STORE_PASSWORD")
                       keyAlias System.getenv("KEY_ALIAS")
-                      keyPassword System.getenv("KEY_PASSWORD")
+                      keyPassword System.getenv("STORE_PASSWORD")
                   }
               }
           """
           if "signingConfigs {" not in s:
-              s = s.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
+              s = s.replace("    buildTypes {", signing + "\\n    buildTypes {", 1)
           marker = s.index("buildTypes {")
           prefix, tail = s[:marker], s[marker:]
-          tail, n = re.subn(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", tail, count=1)
+          tail, n = re.subn(r"(release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", tail, count=1)
           if n != 1:
               raise SystemExit("Could not locate release build type in generated Gradle file")
           s = prefix + tail
-          s = re.sub(r"versionCode\s+\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
-          s = re.sub(r'versionName\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          s = re.sub(r"versionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s = re.sub(r'versionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
           p.write_text(s)
           PY
           ./gradlew bundleRelease
