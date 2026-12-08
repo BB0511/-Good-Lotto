@@ -6,7 +6,7 @@ on:
       - 'scripts/check-frontend-syntax.mjs'
       - '.github/workflows/test-frontend-syntax.yml'
   push:
-    branches: [main]
+    branches: [main, android-prep]
     paths:
       - 'index.html'
       - 'scripts/check-frontend-syntax.mjs'
