@@ -1691,7 +1691,7 @@ return <div className="space-y-5">
 <div className="space-y-4">
 {pageRounds.map(slipRound=>{
 const draw=data[slipRound]||[];
-const compareForRound=comparison?.round===slipRound?comparison.nums:null;
+const compareForRound=comparison?.nums||null;
 return <section className="card p-4 sm:p-5" key={slipRound}>
 <h2 className="flex flex-wrap justify-between items-center gap-2 mb-4"><b className="brand-text">제 {fmt(slipRound)}회 용지</b><span className="note">{dateLabel(slipRound)}</span></h2>
 <div className="grid grid-cols-7 gap-1">{ALL.map(n=>{const main=draw.slice(0,6).includes(n),bonus=draw[6]===n,compared=!!compareForRound?.includes(n);let streak=0;if(main){for(let k=0;k<rounds.length;k++){const prev=slipRound-k;if(!data[prev]||!data[prev].slice(0,6).includes(n))break;streak++;}}const prism=main&&streak>=3,repeat=main&&streak===2;return <span key={n} className={`rounded-md text-center py-2 text-[11px] border font-semibold ${compared?'ring-2 ring-amber-500 ring-offset-1 border-amber-500 shadow-md':prism?'text-slate-900 border-slate-300':repeat?'text-white border-red-700':main?'bg-brand border-brand text-white':bonus?'border-dashed border-blue-500 brand-text':'line muted'}`} style={prism?{background:'linear-gradient(125deg,#7dd3fc 0%,#c4b5fd 18%,#f9a8d4 36%,#fde68a 52%,#a7f3d0 68%,#93c5fd 84%,#e9d5ff 100%)',boxShadow:compared?'0 0 0 2px #f59e0b, inset 0 0 0 1px rgba(255,255,255,.55)':'inset 0 0 0 1px rgba(255,255,255,.55)'}:repeat?{background:'#dc2626'}:compared?{boxShadow:'0 0 0 2px #f59e0b'}:{}} title={`${n}번${compared?' · 내 비교 번호':''}${prism?` · ${streak}회 연속 출현`:repeat?' · 2회 연속 출현':''}`}>{n}</span>})}</div>
