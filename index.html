@@ -997,7 +997,8 @@ async function handleDeleteAccount(){
     }catch(storageError){console.warn('기기 내 기록 정리 일부 실패:',storageError);}
     setAuthSession(null);setHallNickname('');setHallNicknameSaved('');
     setAuthMessage('계정과 서버에 저장된 계정 데이터가 삭제됐어요.');
-    try{await supabaseClient.auth.signOut({scope:'local'});}catch{}\n    window.setTimeout(()=>window.location.reload(),500);
+    try{await supabaseClient.auth.signOut({scope:'local'});}catch{}
+    window.setTimeout(()=>window.location.reload(),500);
   }catch(error){
     console.error('계정 삭제 실패:',error);
     setAuthMessage('계정 삭제에 실패했어요. 관리자에게 문의해 주세요: '+(error?.message||'오류'));
