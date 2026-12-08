@@ -1,6 +1,11 @@
 name: Android Play release bundle
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/android-play-release.yml
   workflow_dispatch:
     inputs:
       version_name:
@@ -52,7 +57,7 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
-          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.0' }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
           set -euo pipefail
