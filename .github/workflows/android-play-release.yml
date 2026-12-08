@@ -112,4 +112,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Trigger a fresh release build with the corrected Gradle regex.
+# Trigger a fresh release build with version code 11 or higher.
