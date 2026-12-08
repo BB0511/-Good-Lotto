@@ -1,0 +1,93 @@
+name: Android Play release bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "앱 버전 이름 (예: 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  release-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Validate upload signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "::error::ANDROID_UPLOAD_KEYSTORE_BASE64 secret is missing"; exit 1; }
+          test -n "$STORE_PASSWORD" || { echo "::error::ANDROID_UPLOAD_STORE_PASSWORD secret is missing"; exit 1; }
+          test -n "$KEY_ALIAS" || { echo "::error::ANDROID_UPLOAD_KEY_ALIAS secret is missing"; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "::error::ANDROID_UPLOAD_KEY_PASSWORD secret is missing"; exit 1; }
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-36 build-tools;36.0.0
+      - name: Install Capacitor and prepare web app
+        working-directory: android-app
+        run: |
+          npm install
+          npm run android:add
+      - name: Configure upload signing and version
+        working-directory: android-app/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-key.jks
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path("app/build.gradle")
+          s = p.read_text()
+          signing = """
+              signingConfigs {
+                  release {
+                      storeFile file("upload-key.jks")
+                      storePassword System.getenv("STORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+          """
+          if "signingConfigs {" not in s:
+              s = s.replace("    buildTypes {", signing + "\\n    buildTypes {", 1)
+          s, n = re.subn(r"(release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
+          if n != 1:
+              raise SystemExit("Could not locate release build type in generated Gradle file")
+          s = re.sub(r"versionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s = re.sub(r'versionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          p.write_text(s)
+          PY
+          ./gradlew bundleRelease
+          rm -f app/upload-key.jks
+      - name: Upload Play-ready AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: kikki-pick-play-aab
+          path: android-app/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
