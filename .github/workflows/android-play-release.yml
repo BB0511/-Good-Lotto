@@ -65,11 +65,16 @@ jobs:
           test -s app/upload-key.jks || { echo "::error::Decoded keystore is empty"; exit 1; }
           echo "Decoded keystore SHA-256:"
           sha256sum app/upload-key.jks
-          echo "Key alias configured: $KEY_ALIAS"
-          keytool -list -keystore app/upload-key.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null || {
-            echo "::error::Keystore password, decoded keystore, or key alias is invalid"
+          keytool -list -keystore app/upload-key.jks -storepass "$STORE_PASSWORD" >/dev/null 2>&1 || {
+            echo "::error::STORE_PASSWORD does not unlock the matching keystore"
             exit 1
           }
+          echo "Keystore password: valid"
+          keytool -list -keystore app/upload-key.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1 || {
+            echo "::error::ANDROID_UPLOAD_KEY_ALIAS does not match an entry in this keystore"
+            exit 1
+          }
+          echo "Key alias: valid"
           python3 - <<'PY'
           from pathlib import Path
           import os, re
@@ -89,12 +94,12 @@ jobs:
               s = s.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
           marker = s.index("buildTypes {")
           prefix, tail = s[:marker], s[marker:]
-          tail, n = re.subn(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", tail, count=1)
+          tail, n = re.subn(r"(release\\s*\\{)", r"\\1\n            signingConfig signingConfigs.release", tail, count=1)
           if n != 1:
               raise SystemExit("Could not locate release build type in generated Gradle file")
           s = prefix + tail
-          s = re.sub(r"versionCode\s+\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
-          s = re.sub(r'versionName\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          s = re.sub(r"versionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s = re.sub(r'versionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
           p.write_text(s)
           PY
           ./gradlew bundleRelease
