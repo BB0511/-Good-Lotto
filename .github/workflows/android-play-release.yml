@@ -79,7 +79,7 @@ jobs:
               s = s.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
           marker = s.index("buildTypes {")
           prefix, tail = s[:marker], s[marker:]
-          tail, n = re.subn(r"(release\s*\{)", r"\\1\n            signingConfig signingConfigs.release", tail, count=1)
+          tail, n = re.subn(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", tail, count=1)
           if n != 1:
               raise SystemExit("Could not locate release build type in generated Gradle file")
           s = prefix + tail
