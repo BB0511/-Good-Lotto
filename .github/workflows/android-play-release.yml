@@ -59,9 +59,9 @@ jobs:
           permission = '    <uses-permission android:name="android.permission.CAMERA" />'
           feature = '    <uses-feature android:name="android.hardware.camera" android:required="false" />'
           if "android.permission.CAMERA" not in s:
-              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + permission, s, count=1)
+              s = re.sub(r'(<manifest\b[^>]*>)', r'\1\n' + permission, s, count=1)
           if "android.hardware.camera" not in s:
-              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + feature, s, count=1)
+              s = re.sub(r'(<manifest\b[^>]*>)', r'\1\n' + feature, s, count=1)
           p.write_text(s)
           print("Camera permission declaration:")
           print("\\n".join(line for line in s.splitlines() if "CAMERA" in line or "hardware.camera" in line))
