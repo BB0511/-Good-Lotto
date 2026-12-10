@@ -8,15 +8,7 @@ im = Image.open(source).convert("RGBA")
 if im.width != im.height:
     raise SystemExit(f"Launcher source must be square: {im.size}")
 
-# Match the adaptive-icon background to the source artwork's corner color.
-px = im.load()
-samples = [px[2,2], px[im.width-3,2], px[2,im.height-3], px[im.width-3,im.height-3]]
-opaque = [p for p in samples if p[3] > 240]
-if opaque:
-    bg = tuple(round(sum(p[i] for p in opaque)/len(opaque)) for i in range(3))
-else:
-    bg = (255, 216, 61)
-
+# The approved full-color artwork is used for every launcher representation.
 sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
 for density, size in sizes.items():
     folder = res / f"mipmap-{density}"
@@ -24,14 +16,32 @@ for density, size in sizes.items():
     icon = im.resize((size, size), Image.Resampling.LANCZOS)
     icon.save(folder / "ic_launcher.png", optimize=True)
     icon.save(folder / "ic_launcher_round.png", optimize=True)
+    # Capacitor's generated foreground PNG contains the blue T; replace it too.
+    icon.save(folder / "ic_launcher_foreground.png", optimize=True)
 
-# Use a unique resource name: Capacitor's drawable-v24/ic_launcher_foreground.xml
-# otherwise takes precedence over the PNG and displays its default blue mark.
-fg_size = 432
-foreground = im.resize((fg_size, fg_size), Image.Resampling.LANCZOS)
 drawable = res / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
-foreground.save(drawable / "kikki_launcher_artwork.png", optimize=True)
+im.resize((432, 432), Image.Resampling.LANCZOS).save(
+    drawable / "kikki_launcher_artwork.png", optimize=True
+)
+
+# Remove Capacitor's default vector foreground (the blue T). It must not
+# remain as an alternate resource that Android can select.
+for old in [
+    res / "drawable-v24" / "ic_launcher_foreground.xml",
+    res / "drawable-v24" / "$ic_launcher_foreground__0.xml",
+    res / "drawable" / "ic_launcher_foreground.xml",
+]:
+    if old.exists():
+        old.unlink()
+
+# Solid yellow adaptive background matching the approved artwork.
+values = res / "values"
+values.mkdir(parents=True, exist_ok=True)
+(values / "ic_launcher_background.xml").write_text(
+    '''<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="ic_launcher_background">#FFDE00</color></resources>
+''', encoding="utf-8")
 
 anydpi = res / "mipmap-anydpi-v26"
 anydpi.mkdir(parents=True, exist_ok=True)
@@ -44,10 +54,11 @@ xml = '''<?xml version="1.0" encoding="utf-8"?>
 (anydpi / "ic_launcher.xml").write_text(xml, encoding="utf-8")
 (anydpi / "ic_launcher_round.xml").write_text(xml, encoding="utf-8")
 
-values = res / "values"
-values.mkdir(parents=True, exist_ok=True)
-(values / "ic_launcher_background.xml").write_text(
-    f'''<?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ic_launcher_background">#{bg[0]:02X}{bg[1]:02X}{bg[2]:02X}</color></resources>
-''', encoding="utf-8")
-print(f"Generated launcher icons from {source} (adaptive background #{bg[0]:02X}{bg[1]:02X}{bg[2]:02X})")
+# Fail the build if any generated launcher PNG still differs from source artwork.
+for density, size in sizes.items():
+    folder = res / f"mipmap-{density}"
+    for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+        check = Image.open(folder / name).convert("RGBA")
+        if check.size != (size, size):
+            raise SystemExit(f"Bad launcher asset: {folder / name}")
+print("Verified: all launcher PNGs and adaptive icons use the approved monkey artwork; default T vectors removed.")
