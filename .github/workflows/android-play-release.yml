@@ -48,6 +48,24 @@ jobs:
           npm run android:add
           python3 -m pip install --user Pillow
           python3 scripts/generate-android-icons.py ../icon-512.png android/app/src/main/res
+      - name: Declare Android camera permission
+        working-directory: android-app/android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '    <uses-permission android:name="android.permission.CAMERA" />'
+          feature = '    <uses-feature android:name="android.hardware.camera" android:required="false" />'
+          if "android.permission.CAMERA" not in s:
+              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + permission, s, count=1)
+          if "android.hardware.camera" not in s:
+              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + feature, s, count=1)
+          p.write_text(s)
+          print("Camera permission declaration:")
+          print("\\n".join(line for line in s.splitlines() if "CAMERA" in line or "hardware.camera" in line))
+          PY
       - name: Configure upload signing and version
         working-directory: android-app/android
         env:
@@ -76,15 +94,15 @@ jobs:
               }
           """
           if "signingConfigs {" not in s:
-              s = s.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
+              s = s.replace("    buildTypes {", signing + "\\n    buildTypes {", 1)
           marker = s.index("buildTypes {")
           prefix, tail = s[:marker], s[marker:]
-          tail, n = re.subn(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", tail, count=1)
+          tail, n = re.subn(r"(release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", tail, count=1)
           if n != 1:
               raise SystemExit("Could not locate release build type in generated Gradle file")
           s = prefix + tail
-          s = re.sub(r"versionCode\s+\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
-          s = re.sub(r'versionName\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          s = re.sub(r"versionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s = re.sub(r'versionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
           p.write_text(s)
           PY
           ./gradlew bundleRelease
