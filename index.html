@@ -476,9 +476,9 @@ function parseLottoQr(raw){
 const text=String(raw||'').trim();
 if(!text)throw Error('QR 주소를 읽지 못했어요. 다시 스캔해 주세요.');
 let value=text;
-if(/^(?:https?:\\/\\/|\\/\\/|(?:[a-z0-9-]+\\.)?dhlottery\\.co\\.kr\\/)/i.test(text)){
+if(/^(?:https?:\/\/|\/\/|(?:[a-z0-9-]+\.)?dhlottery\.co\.kr\/)/i.test(text)){
   let u;
-  try{u=new URL(text.startsWith('//')?'https:'+text:/^https?:\\/\\//i.test(text)?text:'https://'+text);}
+  try{u=new URL(text.startsWith('//')?'https:'+text:/^https?:\/\//i.test(text)?text:'https://'+text);}
   catch{throw Error('QR 주소 형식이 올바르지 않아요.');}
   const host=u.hostname.toLowerCase();
   const officialHost=host==='dhlottery.co.kr'||host.endsWith('.dhlottery.co.kr');
@@ -487,26 +487,26 @@ if(/^(?:https?:\\/\\/|\\/\\/|(?:[a-z0-9-]+\\.)?dhlottery\\.co\\.kr\\/)/i.test(te
   if(!['https:','http:'].includes(u.protocol)||!officialHost||!officialPath||(method&&method!=='winQr'))throw Error('동행복권 공식 로또 QR 주소가 아니에요.');
   const params=new URLSearchParams(u.search);
   if(!params.get('v')&&u.hash){
-    const hash=u.hash.replace(/^#\\??/,'');
+    const hash=u.hash.replace(/^#\??/,'');
     const hashParams=new URLSearchParams(hash);
     value=hashParams.get('v')||'';
   }else value=params.get('v')||'';
 }else if(/^[?&]?v=/i.test(text)){
-  const params=new URLSearchParams(text.replace(/^\\?/,''));
+  const params=new URLSearchParams(text.replace(/^\?/,''));
   value=params.get('v')||'';
 }else if(/[?&]v=/i.test(text)){
   throw Error('QR 주소 형식이 올바르지 않아요. 동행복권 QR 전체 주소를 입력해 주세요.');
 }
-value=String(value||text).replace(/\\s/g,'');
-const head=value.match(/^(\\d{4})/);
+value=String(value||text).replace(/\s/g,'');
+const head=value.match(/^(\d{4})/);
 if(!head)throw Error('QR에서 회차 정보를 찾지 못했어요. 동행복권 로또6/45 용지의 QR인지 확인해 주세요.');
 const round=Number(head[1]);
 if(round<1)throw Error('QR의 회차 정보가 올바르지 않아요.');
 let rest=value.slice(4),games=[];
 while(rest.length>=13&&games.length<5&&/^[a-z]/i.test(rest)){
   const mode=rest[0].toLowerCase(),digits=rest.slice(1,13);
-  if(!/^\\d{12}$/.test(digits))break;
-  const nums=digits.match(/\\d{2}/g).map(Number);
+  if(!/^\d{12}$/.test(digits))break;
+  const nums=digits.match(/\d{2}/g).map(Number);
   if(nums.some(n=>n<1||n>45)||new Set(nums).size!==6)throw Error('QR 안의 번호가 올바르지 않아요.');
   games.push({mode,nums:nums.sort((a,b)=>a-b)});
   rest=rest.slice(13);
