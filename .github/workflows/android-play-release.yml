@@ -11,11 +11,11 @@ on:
       version_name:
         description: "앱 버전 이름"
         required: true
-        default: "1.0.3"
+        default: "1.0.4"
       version_code:
         description: "Play Console에서 아직 사용하지 않은 버전 코드"
         required: true
-        default: "19"
+        default: "20"
 
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-          VERSION_CODE: ${{ inputs.version_code || '19' }}
+          VERSION_CODE: ${{ inputs.version_code || '20' }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_BASE64"
@@ -42,7 +42,7 @@ jobs:
           test -n "$KEY_ALIAS"
           test -n "$KEY_PASSWORD"
           [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]
-          test "$VERSION_CODE" -gt 18 || { echo "::error::Version code must be greater than 18"; exit 1; }
+          test "$VERSION_CODE" -gt 19 || { echo "::error::Version code must be greater than 18"; exit 1; }
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -89,8 +89,8 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-          VERSION_NAME: ${{ inputs.version_name || '1.0.3' }}
-          VERSION_CODE: ${{ inputs.version_code || '19' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.4' }}
+          VERSION_CODE: ${{ inputs.version_code || '20' }}
         run: |
           set -euo pipefail
           echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-key.jks
