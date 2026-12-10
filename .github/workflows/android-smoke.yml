@@ -45,6 +45,16 @@ jobs:
         working-directory: android-app
         run: npm run android:add
 
+      - name: Generate Android launcher icons
+        working-directory: android-app
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip install Pillow
+          .venv/bin/python scripts/generate-android-icons.py ../icon-512.png android/app/src/main/res
+          test -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+
       - name: Set increasing Android version code
         working-directory: android-app/android
         run: |
