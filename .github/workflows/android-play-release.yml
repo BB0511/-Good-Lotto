@@ -1,6 +1,13 @@
 name: Android Play release bundle
 
 on:
+  push:
+    branches:
+      - android-prep
+    paths:
+      - "index.html"
+      - ".github/workflows/android-play-release.yml"
+      - "android-app/**"
   workflow_dispatch:
     inputs:
       version_name:
