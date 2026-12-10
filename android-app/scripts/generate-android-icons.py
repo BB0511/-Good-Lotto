@@ -25,12 +25,12 @@ for density, size in sizes.items():
     icon.save(folder / "ic_launcher.png", optimize=True)
     icon.save(folder / "ic_launcher_round.png", optimize=True)
 
-# Android adaptive icons use a foreground layer with safe-zone padding.
+# Keep the Play Store artwork at full scale. The source already has a solid
+# yellow background and its important artwork is centered; Android applies
+# the launcher mask to the outer corners. Shrinking the whole square into the
+# 66% safe zone made the monkey visibly too small compared with the store icon.
 fg_size = 432
-safe = round(fg_size * 0.67)
-foreground = Image.new("RGBA", (fg_size, fg_size), (0, 0, 0, 0))
-art = im.resize((safe, safe), Image.Resampling.LANCZOS)
-foreground.alpha_composite(art, ((fg_size-safe)//2, (fg_size-safe)//2))
+foreground = im.resize((fg_size, fg_size), Image.Resampling.LANCZOS)
 drawable = res / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
 foreground.save(drawable / "ic_launcher_foreground.png", optimize=True)
