@@ -46,6 +46,8 @@ jobs:
         run: |
           npm install
           npm run android:add
+          python3 -m pip install --user Pillow
+          python3 scripts/generate-android-icons.py ../icon-512.png android/app/src/main/res
       - name: Configure upload signing and version
         working-directory: android-app/android
         env:
