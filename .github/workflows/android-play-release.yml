@@ -29,10 +29,12 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
         run: |
           test -n "$KEYSTORE_BASE64" || { echo "::error::ANDROID_UPLOAD_KEYSTORE_BASE64 secret is missing"; exit 1; }
           test -n "$STORE_PASSWORD" || { echo "::error::ANDROID_UPLOAD_STORE_PASSWORD secret is missing"; exit 1; }
           test -n "$KEY_ALIAS" || { echo "::error::ANDROID_UPLOAD_KEY_ALIAS secret is missing"; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "::error::ANDROID_UPLOAD_KEY_PASSWORD secret is missing"; exit 1; }
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -61,6 +63,7 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
           VERSION_NAME: ${{ inputs.version_name || '1.0.1' }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
@@ -82,30 +85,44 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os, re
+
           p = Path("app/build.gradle")
           s = p.read_text()
-          signing = """
-              signingConfigs {
-                  release {
-                      storeFile file("upload-key.jks")
-                      storePassword System.getenv("STORE_PASSWORD")
-                      keyAlias System.getenv("KEY_ALIAS")
-                      keyPassword System.getenv("STORE_PASSWORD")
-                  }
-              }
-          """
-          if "signingConfigs {" not in s:
-              s = s.replace("    buildTypes {", signing + "\\n    buildTypes {", 1)
-          marker = s.index("buildTypes {")
-          prefix, tail = s[:marker], s[marker:]
-          tail, n = re.subn(r"(release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", tail, count=1)
-          if n != 1:
+
+          # Insert signing config immediately before the generated buildTypes block.
+          build_types = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", s)
+          if not build_types:
+              raise SystemExit("Could not locate buildTypes block in generated Gradle file")
+
+          if not re.search(r"(?m)^\\s*signingConfigs\\s*\\{", s):
+              indent = build_types.group(1)
+              signing = (
+                  f"{indent}signingConfigs {{\\n"
+                  f"{indent}    release {{\\n"
+                  f"{indent}        storeFile file(\\"upload-key.jks\\")\\n"
+                  f"{indent}        storePassword System.getenv(\\"STORE_PASSWORD\\")\\n"
+                  f"{indent}        keyAlias System.getenv(\\"KEY_ALIAS\\")\\n"
+                  f"{indent}        keyPassword System.getenv(\\"KEY_PASSWORD\\")\\n"
+                  f"{indent}    }}\\n"
+                  f"{indent}}}\\n"
+              )
+              s = s[:build_types.start()] + signing + s[build_types.start():]
+
+          build_types = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", s)
+          release = re.search(r"(?m)^(\\s*)release\\s*\\{", s[build_types.end():])
+          if not release:
               raise SystemExit("Could not locate release build type in generated Gradle file")
-          s = prefix + tail
-          s = re.sub(r"versionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
-          s = re.sub(r'versionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          release_pos = build_types.end() + release.end()
+          release_indent = release.group(1) + "    "
+          if "signingConfig signingConfigs.release" not in s[release_pos:release_pos + 300]:
+              s = s[:release_pos] + "\\n" + release_indent + "signingConfig signingConfigs.release" + s[release_pos:]
+
+          s, n_code = re.subn(r"\\bversionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s, n_name = re.subn(r'\\bversionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          if n_code != 1 or n_name != 1:
+              raise SystemExit("Could not set versionCode/versionName in generated Gradle file")
           p.write_text(s)
-          PY
+          PYY
           ./gradlew bundleRelease
           rm -f app/upload-key.jks
       - name: Upload Play-ready AAB
