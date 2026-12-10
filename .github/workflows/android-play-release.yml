@@ -84,45 +84,45 @@ jobs:
           echo "Key alias: valid"
           python3 - <<'PY'
           from pathlib import Path
-          import os, re
+          import os
+          import re
 
           p = Path("app/build.gradle")
           s = p.read_text()
 
-          # Insert signing config immediately before the generated buildTypes block.
-          build_types = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", s)
+          build_types = re.search(r"(?m)^(\s*)buildTypes\s*\{", s)
           if not build_types:
-              raise SystemExit("Could not locate buildTypes block in generated Gradle file")
+              raise SystemExit("Could not locate buildTypes block")
 
-          if not re.search(r"(?m)^\\s*signingConfigs\\s*\\{", s):
+          if not re.search(r"(?m)^\s*signingConfigs\s*\{", s):
               indent = build_types.group(1)
               signing = (
-                  f"{indent}signingConfigs {{\\n"
-                  f"{indent}    release {{\\n"
-                  f"{indent}        storeFile file(\\"upload-key.jks\\")\\n"
-                  f"{indent}        storePassword System.getenv(\\"STORE_PASSWORD\\")\\n"
-                  f"{indent}        keyAlias System.getenv(\\"KEY_ALIAS\\")\\n"
-                  f"{indent}        keyPassword System.getenv(\\"KEY_PASSWORD\\")\\n"
-                  f"{indent}    }}\\n"
-                  f"{indent}}}\\n"
+                  f"{indent}signingConfigs {{\n"
+                  f"{indent}    release {{\n"
+                  f"{indent}        storeFile file('upload-key.jks')\n"
+                  f"{indent}        storePassword System.getenv('STORE_PASSWORD')\n"
+                  f"{indent}        keyAlias System.getenv('KEY_ALIAS')\n"
+                  f"{indent}        keyPassword System.getenv('KEY_PASSWORD')\n"
+                  f"{indent}    }}\n"
+                  f"{indent}}}\n"
               )
               s = s[:build_types.start()] + signing + s[build_types.start():]
 
-          build_types = re.search(r"(?m)^(\\s*)buildTypes\\s*\\{", s)
-          release = re.search(r"(?m)^(\\s*)release\\s*\\{", s[build_types.end():])
+          build_types = re.search(r"(?m)^(\s*)buildTypes\s*\{", s)
+          release = re.search(r"(?m)^(\s*)release\s*\{", s[build_types.end():])
           if not release:
-              raise SystemExit("Could not locate release build type in generated Gradle file")
+              raise SystemExit("Could not locate release build type")
           release_pos = build_types.end() + release.end()
           release_indent = release.group(1) + "    "
           if "signingConfig signingConfigs.release" not in s[release_pos:release_pos + 300]:
-              s = s[:release_pos] + "\\n" + release_indent + "signingConfig signingConfigs.release" + s[release_pos:]
+              s = s[:release_pos] + "\n" + release_indent + "signingConfig signingConfigs.release" + s[release_pos:]
 
-          s, n_code = re.subn(r"\\bversionCode\\s+\\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
-          s, n_name = re.subn(r'\\bversionName\\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
+          s, n_code = re.subn(r"\bversionCode\s+\d+", f"versionCode {os.environ['VERSION_CODE']}", s, count=1)
+          s, n_name = re.subn(r'\bversionName\s+"[^"]+"', f'versionName "{os.environ["VERSION_NAME"]}"', s, count=1)
           if n_code != 1 or n_name != 1:
-              raise SystemExit("Could not set versionCode/versionName in generated Gradle file")
+              raise SystemExit("Could not set versionCode/versionName")
           p.write_text(s)
-          PYY
+          PY
           ./gradlew bundleRelease
           rm -f app/upload-key.jks
       - name: Upload Play-ready AAB
