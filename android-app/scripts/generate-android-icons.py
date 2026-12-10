@@ -1,5 +1,5 @@
 from pathlib import Path
-from PIL import Image, ImageStat
+from PIL import Image
 import sys
 
 source = Path(sys.argv[1])
@@ -25,22 +25,20 @@ for density, size in sizes.items():
     icon.save(folder / "ic_launcher.png", optimize=True)
     icon.save(folder / "ic_launcher_round.png", optimize=True)
 
-# Keep the Play Store artwork at full scale. The source already has a solid
-# yellow background and its important artwork is centered; Android applies
-# the launcher mask to the outer corners. Shrinking the whole square into the
-# 66% safe zone made the monkey visibly too small compared with the store icon.
+# Use a unique resource name: Capacitor's drawable-v24/ic_launcher_foreground.xml
+# otherwise takes precedence over the PNG and displays its default blue mark.
 fg_size = 432
 foreground = im.resize((fg_size, fg_size), Image.Resampling.LANCZOS)
 drawable = res / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
-foreground.save(drawable / "ic_launcher_foreground.png", optimize=True)
+foreground.save(drawable / "kikki_launcher_artwork.png", optimize=True)
 
 anydpi = res / "mipmap-anydpi-v26"
 anydpi.mkdir(parents=True, exist_ok=True)
 xml = '''<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background"/>
-    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <foreground android:drawable="@drawable/kikki_launcher_artwork"/>
 </adaptive-icon>
 '''
 (anydpi / "ic_launcher.xml").write_text(xml, encoding="utf-8")
