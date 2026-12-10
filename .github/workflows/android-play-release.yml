@@ -1,16 +1,21 @@
 name: Android Play release bundle
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android-play-release.yml"
   workflow_dispatch:
     inputs:
       version_name:
         description: "앱 버전 이름"
         required: true
-        default: "1.0.2"
+        default: "1.0.3"
       version_code:
         description: "Play Console에서 아직 사용하지 않은 버전 코드"
         required: true
-        default: "18"
+        default: "19"
 
 permissions:
   contents: read
@@ -29,14 +34,15 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          VERSION_CODE: ${{ inputs.version_code || '19' }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_BASE64"
           test -n "$STORE_PASSWORD"
           test -n "$KEY_ALIAS"
           test -n "$KEY_PASSWORD"
-          [[ "${{ inputs.version_code }}" =~ ^[0-9]+$ ]]
-          test "${{ inputs.version_code }}" -gt 17 || { echo "::error::Version code must be greater than 17"; exit 1; }
+          [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]
+          test "$VERSION_CODE" -gt 18 || { echo "::error::Version code must be greater than 18"; exit 1; }
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -59,6 +65,23 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install Pillow
           .venv/bin/python scripts/generate-android-icons.py ../icon-512.png android/app/src/main/res
+      - name: Declare Android camera permission
+        working-directory: android-app/android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '    <uses-permission android:name="android.permission.CAMERA" />'
+          feature = '    <uses-feature android:name="android.hardware.camera" android:required="false" />'
+          if "android.permission.CAMERA" not in s:
+              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + permission, s, count=1)
+          if "android.hardware.camera" not in s:
+              s = re.sub(r'(<manifest\\b[^>]*>)', r'\\1\\n' + feature, s, count=1)
+          p.write_text(s)
+          print("Camera permission declared")
+          PY
       - name: Configure signing and version
         working-directory: android-app/android
         env:
@@ -66,8 +89,8 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-          VERSION_NAME: ${{ inputs.version_name }}
-          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.3' }}
+          VERSION_CODE: ${{ inputs.version_code || '19' }}
         run: |
           set -euo pipefail
           echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-key.jks
