@@ -134,3 +134,4 @@ jobs:
           retention-days: 30
 
 # Release source is android-prep; launcher artwork is generated from the Play Store icon.
+# Rebuild trigger: allocate the next GitHub run number for a fresh Play versionCode.
