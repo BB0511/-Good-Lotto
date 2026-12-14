@@ -1,6 +1,6 @@
 /* KkiKki Pick service worker: keep only this app's caches under management. */
 const CACHE_PREFIX = 'kikki-pick-';
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = `${CACHE_PREFIX}v12`;
 const LEGACY_APP_CACHES = new Set(['lotto-v7']);
 const CORE_ASSETS = [
   './',
@@ -62,7 +62,7 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(CACHE_NAME);
       const cacheKey = new Request(new URL(path, self.location.origin).href, { method: 'GET' });
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: 'no-store' });
         // Never replace a good cached response with 404/error HTML or an invalid JSON response.
         if (response.ok && response.type === 'basic') {
           const contentType = response.headers.get('content-type') || '';
