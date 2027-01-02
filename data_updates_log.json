@@ -14502,5 +14502,61 @@
       "date": "20261226",
       "sales": 123779558000
     }
+  },
+  {
+    "round": 1257,
+    "kind": "new_draw",
+    "reason": "신규 회차 공식 결과 반영",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2027-01-02T13:36:54.760108+00:00",
+    "new": [
+      3,
+      6,
+      15,
+      25,
+      35,
+      42,
+      21
+    ]
+  },
+  {
+    "round": 1257,
+    "kind": "prize_data_added",
+    "reason": "동행복권 등위별 당첨금 공개 자료 반영 또는 재조회 변경",
+    "source": "dhlottery_lt645",
+    "appliedAt": "2027-01-02T13:36:54.760108+00:00",
+    "old": {},
+    "new": {
+      "rank1": {
+        "perGame": 3171148650,
+        "winners": 10,
+        "total": 31711486500
+      },
+      "rank2": {
+        "perGame": 69542734,
+        "winners": 76,
+        "total": 5285247784
+      },
+      "rank3": {
+        "perGame": 1345875,
+        "winners": 3927,
+        "total": 5285251125
+      },
+      "rank4": {
+        "perGame": 50000,
+        "winners": 187138,
+        "total": 9356900000
+      },
+      "rank5": {
+        "perGame": 5000,
+        "winners": 3028051,
+        "total": 15140255000
+      },
+      "auto": 9,
+      "manual": 1,
+      "semi": 0,
+      "date": "20270102",
+      "sales": 133558274000
+    }
   }
 ]
